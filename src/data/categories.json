@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "aeo",
+    "name": "AEO",
+    "path": "/aeo",
+    "description": ""
+  },
+  {
+    "slug": "agency-operation",
+    "name": "Agency Operation",
+    "path": "/seo-agency-academy/agency-operation",
+    "description": ""
+  },
+  {
+    "slug": "ai-agents",
+    "name": "AI Agents",
+    "path": "/ai-agents",
+    "description": ""
+  },
+  {
+    "slug": "ai-and-automation",
+    "name": "AI and Automation",
+    "path": "/ai-and-automation",
+    "description": ""
+  },
+  {
+    "slug": "case-studies",
+    "name": "Case Studies",
+    "path": "/case-studies",
+    "description": ""
+  },
+  {
+    "slug": "client-acquisition",
+    "name": "Client Acquisition",
+    "path": "/seo-agency-academy/client-acquisition",
+    "description": ""
+  },
+  {
+    "slug": "client-onboarding",
+    "name": "Client Onboarding",
+    "path": "/seo-agency-academy/client-onboarding",
+    "description": ""
+  },
+  {
+    "slug": "client-retention",
+    "name": "Client Retention",
+    "path": "/seo-agency-academy/client-retention",
+    "description": ""
+  },
+  {
+    "slug": "competitors",
+    "name": "Competitors",
+    "path": "/competitors",
+    "description": ""
+  },
+  {
+    "slug": "domain-factors",
+    "name": "Domain Factors",
+    "path": "/seo-ranking-factors/domain-factors",
+    "description": "Uncover essential domain ranking factors for SEO, including age, authority, and keyword use, to boost your site's search visibility and performance."
+  },
+  {
+    "slug": "new",
+    "name": "New",
+    "path": "/new",
+    "description": ""
+  },
+  {
+    "slug": "off-site-webspam-factors",
+    "name": "Off Site Webspam Factors",
+    "path": "/seo-ranking-factors/off-site-webspam-factors",
+    "description": ""
+  },
+  {
+    "slug": "onpage-seo",
+    "name": "Onpage SEO",
+    "path": "/onpage-seo",
+    "description": ""
+  },
+  {
+    "slug": "page-level-factors",
+    "name": "Page Level Factors",
+    "path": "/seo-ranking-factors/page-level-factors",
+    "description": ""
+  },
+  {
+    "slug": "pitching-proposals",
+    "name": "Pitching & Proposals",
+    "path": "/seo-agency-academy/pitching-proposals",
+    "description": ""
+  },
+  {
+    "slug": "product-updates",
+    "name": "Product Updates",
+    "path": "/product-updates",
+    "description": ""
+  },
+  {
+    "slug": "resources",
+    "name": "Resources",
+    "path": "/resources",
+    "description": ""
+  },
+  {
+    "slug": "seo-agency-academy",
+    "name": "SEO Agency Academy",
+    "path": "/seo-agency-academy",
+    "description": ""
+  },
+  {
+    "slug": "seo-glossary",
+    "name": "SEO Glossary",
+    "path": "/seo-glossary",
+    "description": ""
+  },
+  {
+    "slug": "seo-ranking-factors",
+    "name": "SEO Ranking Factors",
+    "path": "/seo-ranking-factors",
+    "description": "Explore the ultimate guide to SEO with our comprehensive hub, featuring 205 detailed blogs on every SEO ranking factor. Dive into expert insights, actionable tips, and the latest trends to enhance your website's visibility and performance."
+  },
+  {
+    "slug": "service-delivery",
+    "name": "Service Delivery",
+    "path": "/seo-agency-academy/service-delivery",
+    "description": ""
+  },
+  {
+    "slug": "site-level-factors",
+    "name": "Site Level Factors",
+    "path": "/seo-ranking-factors/site-level-factors",
+    "description": ""
+  },
+  {
+    "slug": "special-google-algorithm-rules",
+    "name": "Special Google Algorithm Rules",
+    "path": "/seo-ranking-factors/special-google-algorithm-rules",
+    "description": ""
+  },
+  {
+    "slug": "upselling-growth",
+    "name": "Upselling & Growth",
+    "path": "/seo-agency-academy/upselling-growth",
+    "description": ""
+  },
+  {
+    "slug": "user-interaction-factors",
+    "name": "User Interaction Factors",
+    "path": "/seo-ranking-factors/user-interaction-factors",
+    "description": ""
+  }
+]

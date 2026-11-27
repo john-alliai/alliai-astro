@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { posts: CollectionEntry<'posts'>[] }
+const { posts } = Astro.props;
+const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
+---
+
+<ul class="posts">
+  {posts.map((p) => (
+    <li>
+      <a href={p.data.path}>{p.data.title}</a>
+      <time class="muted" datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .posts { list-style: none; padding: 0; }
+  .posts li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
+</style>

@@ -1,0 +1,86 @@
+# WordPress → Astro migration checklist
+
+## Done
+- 497 posts imported to `src/content/posts/*.md` at their original URL paths (`npm run import:wp`).
+- 24 category archives at their original paths (from `src/data/categories.json`).
+- 611 images referenced by posts copied to `public/wp-content/uploads/` (same paths as WordPress).
+- Sitemap (`/sitemap-index.xml`), canonical, Open Graph, 404 page.
+
+## Not done yet
+- [ ] Rebuild the Elementor pages below as `.astro` files in `src/pages/`. Keep each path exactly.
+- [ ] Forms (demo, contact, partner application). WordPress handled these. Pick a replacement (HubSpot embed, or a Worker with Turnstile).
+- [ ] RSS feed at `/feed` (`@astrojs/rss`), if anyone subscribes to it.
+- [ ] Export the full redirect list from WP Engine (Web Rules / redirect rules) into `public/_redirects`. Only 11 known redirects are there now.
+- [ ] Redirects for WordPress URLs we drop (for example `/category/page/2`, `/feed`).
+- [ ] Fix `/niche-links`. Posts link to it, but it is a 404 on the live site too.
+- [ ] Analytics and tag-manager snippets from the WordPress theme.
+- [ ] Point the `www.alliai.com` custom domain at the Worker only after the pages below exist.
+
+## Elementor pages to rebuild (67)
+- [ ] `/platform-partner-survey` — Platform Partner Survey
+- [ ] `/platform-partner-offer` — Platform Partner Offer
+- [ ] `/autopto-flow-qualification` — Autopto Flow – Qualification
+- [ ] `/ai-search-platform-new-offer` — AI Search Platform New Offer
+- [ ] `/demo-reminder` — Demo Reminder
+- [ ] `/new-autopto-flow-thank-you` — New Autopto Flow — Thank You
+- [ ] `/thank-you-demo` — Thank You Demo
+- [ ] `/ai-search-platform-offer` — AI Search Platform Offer
+- [ ] `/ai-seo-software` — AI SEO Software
+- [ ] `/` — Alli AI » AI Search Visibility Platform & AEO/GEO/SEO Automation
+- [ ] `/alli-ai-vs-writesonic` — Alli AI vs Writesonic
+- [ ] `/alli-ai-vs-scrunch-ai` — Alli AI vs Scrunch.ai
+- [ ] `/alli-ai-vs-profound` — Alli AI vs Profound
+- [ ] `/alli-ai-vs-otterly-ai` — Alli AI vs Otterly.ai
+- [ ] `/alli-ai-vs-peec-ai` — Alli AI vs Peec.ai
+- [ ] `/alli-ai-vs-search-atlas` — Alli AI vs Search Atlas
+- [ ] `/prerender-io-alternatives` — Prerender.io Alternatives
+- [ ] `/ai-search-visibility-chrome-extension` — AI Search Visibility Chrome Extension
+- [ ] `/media-kit` — Media Kit
+- [ ] `/wordpress-plugin` — WordPress Plugin
+- [ ] `/ai-transparency` — AI transparency
+- [ ] `/bot-traffic-monitor` — AI Bot Traffic Live Monitor
+- [ ] `/partnership-call` — Partnership Call
+- [ ] `/partnership` — Partnership
+- [ ] `/ai-search-impact-calculator` — AI Search Revenue Impact Calculator
+- [ ] `/ai-crawler-enablement-platform` — AI Crawler Enablement Platform
+- [ ] `/small-business-case-study` — Small Business Case Study
+- [ ] `/alli-ai-alternatives` — Alli AI Alternatives
+- [ ] `/features/white-label-seo-reporting` — White Label SEO Reporting
+- [ ] `/crawler` — Crawler
+- [ ] `/premium-support` — Premium Support
+- [ ] `/seo-ai-agent` — SEO AI Agent
+- [ ] `/affiliates` — Affiliates
+- [ ] `/ai-saas-seo-automation` — SaaS SEO Automation Using AI
+- [ ] `/ai-real-estate-seo-automation` — Real Estate SEO Automation Using AI
+- [ ] `/ai-squarespace-seo-automation` — Squarespace SEO Automation Using AI
+- [ ] `/ai-wix-seo-automation` — Wix SEO Automation Using AI
+- [ ] `/ai-shopify-seo-automation` — Shopify SEO Automation Using AI
+- [ ] `/ai-wordpress-seo-automation` — WordPress SEO Automation Using AI
+- [ ] `/seo-automation-for-dev-agencies` — SEO Automation For Dev Agencies
+- [ ] `/enterprise-seo-tool` — Enterprise SEO Tool
+- [ ] `/ecommerce-seo-tool` — Ecommerce SEO Tool
+- [ ] `/affiliates-assets` — Affiliates Assets
+- [ ] `/agency-seo-tool` — Agency SEO Tool
+- [ ] `/features` — Features
+- [ ] `/features/seo-a-b-testing` — SEO A/B Testing
+- [ ] `/features/keyword-rank-tracking` — Keyword Rank Tracking
+- [ ] `/features/ai-internal-linking-automation` — AI Internal Linking Automation
+- [ ] `/features/ai-schema-markup-generator` — AI Schema Markup Generator
+- [ ] `/features/visual-seo-editor` — Visual SEO Editor
+- [ ] `/features/ai-seo-automation-software` — AI SEO Automation Software
+- [ ] `/features/website-speed-optimizer` — Website Speed Optimizer
+- [ ] `/thank-you` — Thank You
+- [ ] `/agency-partners` — Agency Partners
+- [ ] `/reviews` — Reviews
+- [ ] `/contact` — Contact
+- [ ] `/cost-saving-calculator` — Cost Saving Calculator
+- [ ] `/faq` — FAQ
+- [ ] `/careers` — Careers
+- [ ] `/agency-partner-application` — Agency Partner Application
+- [ ] `/about` — About
+- [ ] `/demo` — Demo
+- [ ] `/pricing` — Pricing
+- [ ] `/support` — Support
+- [ ] `/blog` — Updates
+- [ ] `/privacy-policy` — Privacy Policy
+- [ ] `/terms-of-service` — Terms of Service

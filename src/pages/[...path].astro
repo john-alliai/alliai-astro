@@ -1,0 +1,42 @@
+---
+// Serves every migrated post and category archive at its original WordPress path.
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import categories from '../data/categories.json';
+
+type Category = (typeof categories)[number];
+type Props = { post: CollectionEntry<'posts'> } | { category: Category; posts: CollectionEntry<'posts'>[] };
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date);
+  const postPaths = posts.map((post) => ({ params: { path: post.data.path.slice(1) }, props: { post } }));
+  const catPaths = categories
+    .map((category) => ({ category, posts: posts.filter((p) => p.data.categories.includes(category.slug)) }))
+    .filter((c) => c.posts.length)
+    .map((props) => ({ params: { path: props.category.path.slice(1) }, props }));
+  return [...postPaths, ...catPaths];
+}
+
+const props = Astro.props as Props;
+const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });
+const post = 'post' in props ? props.post : undefined;
+const { Content } = post ? await render(post) : { Content: undefined };
+---
+
+{post && Content ? (
+  <Base title={post.data.title} description={post.data.description} image={post.data.image} type="article">
+    <article>
+      <h1>{post.data.title}</h1>
+      <p class="muted"><time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time></p>
+      {post.data.image && <img src={post.data.image} alt={post.data.imageAlt ?? ''} />}
+      <Content />
+    </article>
+  </Base>
+) : 'category' in props && (
+  <Base title={`${props.category.name} | Alli AI`} description={props.category.description}>
+    <h1>{props.category.name}</h1>
+    {props.category.description && <p>{props.category.description}</p>}
+    <PostList posts={props.posts} />
+  </Base>
+)}

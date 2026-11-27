@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+
+// ponytail: one page with every post. Add pagination if the list gets slow to scan.
+const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date);
+---
+
+<Base title="Blog | Alli AI" description="SEO, AI search, and agency growth articles from Alli AI.">
+  <h1>Blog</h1>
+  <PostList posts={posts} />
+</Base>

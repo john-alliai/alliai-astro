@@ -1,0 +1,13 @@
+# 301 redirects copied from the live WordPress site (found from links inside posts).
+# ponytail: partial list. Export the full list from WP Engine and add it here (see MIGRATION.md).
+/agency-seo-automation-software /agency-seo-tool 301
+/ai-ecommerce-seo-automation /ecommerce-seo-tool 301
+/ai-search-visibility-engine /ai-crawler-enablement-platform 301
+/features/live-editor /features/visual-seo-editor 301
+/features/automated-a-b-testing /features/seo-a-b-testing 301
+/features/schema-markup /seo-glossary/schema-markup 301
+/features/interlinks /features/ai-internal-linking-automation 301
+/features/onpage-seo-automation-software /features/ai-seo-automation-software 301
+/features/internal-linking-automation /features/ai-internal-linking-automation 301
+/users/* https://app.alliai.com/users/:splat 301
+/account/* https://app.alliai.com/account/:splat 301
