@@ -4,10 +4,79 @@ interface Props {
   description?: string;
   image?: string;
   type?: 'website' | 'article';
+  /** Full-width page (home, landing pages). Default: a narrow reading column. */
+  wide?: boolean;
 }
-const { title, description = '', image, type = 'website' } = Astro.props;
+const { title, description = '', image, type = 'website', wide = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site) : undefined;
+
+// Same menu as the WordPress header.
+const menus = [
+  { label: 'Features', href: '/features', items: [
+    ['AI Crawler Enablement', '/ai-crawler-enablement-platform'],
+    ['Bulk Onpage SEO Automation', '/features/ai-seo-automation-software'],
+    ['Visual SEO Editor', '/features/visual-seo-editor'],
+    ['Site Speed Optimizer', '/features/website-speed-optimizer'],
+    ['Keyword Rank Tracking', '/features/keyword-rank-tracking'],
+    ['AI Schema Markup Generator', '/features/ai-schema-markup-generator'],
+    ['AI Internal Linking Automation', '/features/ai-internal-linking-automation'],
+    ['SEO A/B Testing', '/features/seo-a-b-testing'],
+  ]},
+  { label: 'Solutions', items: [
+    ['Marketing Agency', '/agency-seo-tool'],
+    ['Enterprise', '/enterprise-seo-tool'],
+    ['Ecommerce', '/ecommerce-seo-tool'],
+    ['Real Estate', '/ai-real-estate-seo-automation'],
+    ['SaaS', '/ai-saas-seo-automation'],
+    ['Dev Agency', '/seo-automation-for-dev-agencies'],
+  ]},
+  { label: 'Platforms', items: [
+    ['WordPress SEO Automation', '/ai-wordpress-seo-automation'],
+    ['Shopify SEO Automation', '/ai-shopify-seo-automation'],
+    ['Wix SEO Automation', '/ai-wix-seo-automation'],
+    ['Squarespace SEO Automation', '/ai-squarespace-seo-automation'],
+  ]},
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Company', items: [
+    ['Resources', '/resources'],
+    ['Product Updates', '/blog'],
+    ['Case Studies', '/case-studies'],
+    ['About', '/about'],
+    ['Media Kit', '/media-kit'],
+    ['Affiliates', '/affiliates'],
+    ['Careers', '/careers'],
+    ['Agency Partners', '/agency-partners'],
+  ]},
+  { label: 'Request a Demo', href: '/demo' },
+] as { label: string; href?: string; items?: [string, string][] }[];
+
+const footer: [string, [string, string][]][] = [
+  ['Product', [
+    ['Login', 'https://app.alliai.com/'], ['Demo', '/demo'], ['Features', '/features'], ['Pricing', '/pricing'],
+    ['Cost Saving Calculator', '/cost-saving-calculator'],
+    ['AI Search Revenue Impact Calculator', '/ai-search-impact-calculator'],
+    ['Helpdesk', 'https://help.alliai.com/en/'],
+  ]],
+  ['Agencies', [
+    ['Agency Partners', '/agency-partners'], ['Affiliates', '/affiliates'], ['Marketing Agency', '/agency-seo-tool'],
+  ]],
+  ['Info', [['Contact', '/contact'], ['FAQ', '/faq'], ['Reviews', '/reviews']]],
+  ['Key Resources', [
+    ['AI Search Visibility Chrome Extension', '/ai-search-visibility-chrome-extension'],
+    ['AI Bot Traffic Live Monitor', '/bot-traffic-monitor'],
+    ['AI Agents', '/ai-agents'], ['AI and Automation', '/ai-and-automation'],
+    ['SEO Ranking Factors', '/seo-ranking-factors'], ['Onpage SEO Checklist', '/onpage-seo/onpage-seo-checklist'],
+    ['SEO Glossary', '/seo-glossary'], ['SEO Agency Academy', '/seo-agency-academy'],
+  ]],
+  ['Alternatives', [
+    ['Alli AI Alternatives', '/alli-ai-alternatives'],
+    ['Otto SEO Review', '/competitors/otto-seo-review'],
+    ['Search Atlas Review', '/competitors/search-atlas-review'],
+    ['Search Atlas Alternatives', '/competitors/search-atlas-alternatives'],
+    ['OTTO SEO Alternatives', '/competitors/otto-seo-alternatives'],
+  ]],
+];
 ---
 
 <html lang="en">
@@ -20,6 +89,9 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
@@ -29,51 +101,153 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <nav aria-label="Main">
-        <a href="/" class="brand">Alli AI</a>
-        <a href="/blog">Blog</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/demo">Book a demo</a>
-      </nav>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a href="/" class="brand"><img src="/wp-content/uploads/2022/08/Alli-AI-logo.svg" alt="Alli AI" width="100" height="32" /></a>
+        <details class="menu" id="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Main">
+            <ul class="nav">
+              {menus.map((m) => m.items ? (
+                <li>
+                  <details name="nav" class="drop">
+                    <summary>{m.label}</summary>
+                    <ul>
+                      {m.href && <li><a href={m.href}>All {m.label.toLowerCase()}</a></li>}
+                      {m.items.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+                    </ul>
+                  </details>
+                </li>
+              ) : <li><a href={m.href}>{m.label}</a></li>)}
+            </ul>
+            <div class="auth">
+              <a href="https://app.alliai.com/">Login</a>
+              <a class="btn btn-primary btn-sm" href="https://app.alliai.com/">Sign up</a>
+            </div>
+          </nav>
+        </details>
+      </div>
     </header>
-    <main id="main"><slot /></main>
-    <footer>
-      <p>© {new Date().getFullYear()} Alli AI</p>
-      <nav aria-label="Legal">
-        <a href="/privacy-policy">Privacy policy</a>
-        <a href="/terms-of-service">Terms of service</a>
-      </nav>
+    <main id="main" class={wide ? undefined : 'wrap narrow'}><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-top">
+          <div class="contact">
+            <img src="/wp-content/uploads/2022/08/Alli-AI-logo.svg" alt="Alli AI" width="100" height="32" />
+            <p><a href="tel:+18889009638">+1-888-900-9638</a><br /><a href="mailto:support@alliai.com">support@AlliAI.com</a></p>
+            <address>18585 Coastal Highway,<br />U10 #376,<br />Rehoboth Beach, DE 19971</address>
+          </div>
+          {footer.map(([heading, links]) => (
+            <nav aria-label={heading}>
+              <h2>{heading}</h2>
+              <ul>{links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+            </nav>
+          ))}
+        </div>
+        <div class="foot-bottom">
+          <p>© {new Date().getFullYear()} Alli AI, Inc.</p>
+          <ul>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms-of-service">Terms &amp; Conditions</a></li>
+            <li><a href="/ai-transparency">AI Transparency</a></li>
+            <li><a href="https://www.instagram.com/alliaiseo/">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/company/alliai/">LinkedIn</a></li>
+            <li><a href="https://www.youtube.com/@alliai9732">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
     </footer>
+    <script is:inline>
+      // Open the menu on desktop. Close a dropdown on outside click or Escape.
+      const menu = document.getElementById('menu');
+      const mq = matchMedia('(min-width: 1000px)');
+      const sync = () => { menu.open = mq.matches; };
+      sync(); mq.addEventListener('change', sync);
+      const closeAll = () => document.querySelectorAll('details.drop[open]').forEach((d) => d.open = false);
+      document.addEventListener('click', (e) => { if (!e.target.closest('details.drop')) closeAll(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+    </script>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --text: #1a1a2e;
-    --muted: #5a5a6e;
-    --bg: #fff;
-    --accent: #3b3bd6;
-    --line: #e4e4ec;
+    --ink: #060606;
+    --text: #18232a;
+    --muted: #626262;
+    --line: #eeeeee;
+    --bg: #ffffff;
+    --soft: #f7f8fa;
+    --accent: #0c7ff2;
+    --accent-ink: #0a66c2;
+    --highlight: #ffce00;
+    --green: #12b76a;
+    --green-ink: #027a48;
+    --dark: #0b1220;
     color-scheme: light;
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.6;
     color: var(--text);
     background: var(--bg);
   }
+  * { box-sizing: border-box; }
   body { margin: 0; }
-  header, main, footer { max-width: 72ch; margin: 0 auto; padding: 0 1rem; }
-  header nav { display: flex; gap: 1.25rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-  .brand { font-weight: 700; margin-right: auto; }
-  footer { margin-top: 4rem; padding: 2rem 1rem; border-top: 1px solid var(--line); color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-  footer nav { display: flex; gap: 1rem; }
-  a { color: var(--accent); }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  a { color: var(--accent-ink); }
+  a:focus-visible, summary:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   img, video, iframe { max-width: 100%; height: auto; }
+  h1, h2, h3 { color: var(--ink); line-height: 1.15; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+  .narrow { max-width: 760px; }
+  main.narrow { padding-top: 2rem; }
   table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
   th, td { border: 1px solid var(--line); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
-  pre { overflow-x: auto; padding: 1rem; background: #f6f6fa; }
+  pre { overflow-x: auto; padding: 1rem; background: var(--soft); }
   .muted { color: var(--muted); }
   .skip { position: absolute; left: -999px; }
-  .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem; }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem; z-index: 10; }
+  ul { margin: 0; }
+
+  .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.8rem 1.3rem; border-radius: 8px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-ink); }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: #d9dde3; }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-sm { padding: 0.45rem 0.9rem; }
+
+  /* Header */
+  .site-header { position: sticky; top: 0; z-index: 5; background: rgb(255 255 255 / 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 1rem; }
+  .brand img { display: block; }
+  .menu > summary { cursor: pointer; font-weight: 600; padding: 0.5rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; list-style: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu nav { position: absolute; left: 0; right: 0; top: 64px; background: #fff; border-bottom: 1px solid var(--line); padding: 1rem 16px; max-height: calc(100vh - 64px); overflow-y: auto; }
+  .nav { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+  .nav a, .drop > summary { display: block; padding: 0.45rem 0; color: var(--ink); text-decoration: none; font-weight: 500; cursor: pointer; }
+  .drop > summary { list-style: none; }
+  .drop > summary::after { content: ' ▾'; font-size: 0.75em; color: var(--muted); }
+  .drop ul { list-style: none; padding: 0 0 0.5rem 1rem; }
+  .drop ul a { font-weight: 400; color: var(--text); }
+  .nav a:hover, .drop ul a:hover { color: var(--accent-ink); }
+  .auth { display: flex; gap: 1rem; align-items: center; margin-top: 0.75rem; }
+  .auth a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 500; }
+  @media (min-width: 1000px) {
+    .menu > summary { display: none; }
+    .menu nav { position: static; padding: 0; border: 0; display: flex; align-items: center; gap: 2rem; max-height: none; overflow: visible; background: none; }
+    .nav { flex-direction: row; gap: 1.5rem; }
+    .auth { margin: 0; }
+    .drop { position: relative; }
+    .drop ul { position: absolute; top: 100%; left: -1rem; min-width: 260px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 1rem; box-shadow: 0 12px 32px rgb(0 0 0 / 0.08); }
+  }
+
+  /* Footer */
+  .site-footer { margin-top: 5rem; background: var(--soft); border-top: 1px solid var(--line); padding: 3rem 0 2rem; font-size: 0.9rem; }
+  .foot-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; }
+  .site-footer h2 { font-size: 0.95rem; margin: 0 0 0.75rem; }
+  .site-footer ul { list-style: none; padding: 0; }
+  .site-footer li { margin: 0.35rem 0; }
+  .site-footer a { color: var(--text); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent-ink); text-decoration: underline; }
+  .site-footer address { font-style: normal; color: var(--muted); }
+  .foot-bottom { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e3e5e8; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--muted); }
+  .foot-bottom ul { display: flex; flex-wrap: wrap; gap: 1.25rem; }
 </style>

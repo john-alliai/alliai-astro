@@ -5,6 +5,7 @@
 - 24 category archives at their original paths (from `src/data/categories.json`).
 - 611 images referenced by posts copied to `public/wp-content/uploads/` (same paths as WordPress).
 - Sitemap (`/sitemap-index.xml`), canonical, Open Graph, 404 page.
+- Site header and footer with the full WordPress menus (`src/layouts/Base.astro`).
 
 ## Not done yet
 - [ ] Rebuild the Elementor pages below as `.astro` files in `src/pages/`. Keep each path exactly.
@@ -14,6 +15,7 @@
 - [ ] Redirects for WordPress URLs we drop (for example `/category/page/2`, `/feed`).
 - [ ] Fix `/niche-links`. Posts link to it, but it is a 404 on the live site too.
 - [ ] Analytics and tag-manager snippets from the WordPress theme.
+- [ ] Live chat widget and the "Ask ChatGPT about us" pop-up from the WordPress home page.
 - [ ] Point the `www.alliai.com` custom domain at the Worker only after the pages below exist.
 
 ## Elementor pages to rebuild (67)
@@ -26,7 +28,7 @@
 - [ ] `/thank-you-demo` — Thank You Demo
 - [ ] `/ai-search-platform-offer` — AI Search Platform Offer
 - [ ] `/ai-seo-software` — AI SEO Software
-- [ ] `/` — Alli AI » AI Search Visibility Platform & AEO/GEO/SEO Automation
+- [x] `/` — Home (static rebuild in `src/pages/index.astro`)
 - [ ] `/alli-ai-vs-writesonic` — Alli AI vs Writesonic
 - [ ] `/alli-ai-vs-scrunch-ai` — Alli AI vs Scrunch.ai
 - [ ] `/alli-ai-vs-profound` — Alli AI vs Profound
