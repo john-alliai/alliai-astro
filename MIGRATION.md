@@ -81,7 +81,7 @@
 - [ ] `/agency-partner-application` — Agency Partner Application
 - [ ] `/about` — About
 - [ ] `/demo` — Demo
-- [ ] `/pricing` — Pricing
+- [x] `/pricing` — Pricing (`src/pages/pricing.astro`, same signup forms and price IDs)
 - [ ] `/support` — Support
 - [ ] `/blog` — Updates
 - [ ] `/privacy-policy` — Privacy Policy

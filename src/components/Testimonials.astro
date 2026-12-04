@@ -1,0 +1,54 @@
+---
+// Review-site logos and customer testimonials, from the WordPress home and pricing pages.
+const U = '/wp-content/uploads';
+const reviewSites = [['capterra', 'Capterra'], ['getapp', 'GetApp'], ['crowd', 'G2 Crowd'], ['facebook', 'Facebook']];
+
+const testimonials = [
+  ['I manage all my clients with Alli AI.', "I manage all my clients with Alli AI. There's simply no faster way to optimize a website. We've gone from taking months to get tasks done manually to seeing the changes live instantly. Alli AI automates thousands of hours of manual work in minutes, and you can do it all from one dashboard without having to learn and train staff for different CMS for every client.", 'Lauren Mabra', 'laurenlabeled.com', '2023/09/Rectangle-952.png'],
+  ['Your own in-house SEO director!', 'I love SEO, but it takes time. Your software is like having an SEO director in-house!', 'Vincent Lambert', 'Tactick Media', '2023/09/Rectangle-952.jpg'],
+  ['17,000,000 code fixes done instantly!', 'We were looking for an affordable way to SEO our site fast. We found Alli and within minutes made 17 million code changes. I’m a full supporter!', 'Peter A.', 'TrivoShop', '2023/09/review2.jpg'],
+  ['Dramatically improved organic traffic!', 'It’s called Alli AI, and by using it I have dramatically improved the organic traffic to my sites.', 'Ryan Buckley', 'MightySignal', '2023/09/review7.jpg'],
+  ['Alli AI has improved our organic traffic by 300%', 'Now getting better with AI implementations, about 2 years with this service, can’t say enough about the service and support 👌', 'Ramon Diaz', 'PTI Office Furniture', '2023/09/review5.jpg'],
+  ['Great solution to automate SEO for your website', 'It was cheaper and provided realtime SEO Changes for over 20,000 recommendations. It would take months to make these changes manually.', 'IT Director', 'Coreslab International', '2023/09/review1.jpg'],
+  ['Game changer for SEO!', 'Before I would spend all my time reading blogs and watching YouTube vids. I was never sure where to start. Alli gives you an action plan to follow.', 'Maarten Schot', 'YourProfessionals', '2023/09/review6.jpg'],
+  ['Jumped to the number three spot!', 'Alli AI is great! I had a client at the bottom of page one for a long time…Within seven days he jumped to the number three spot!', 'Bill Mabra', 'BuyPlaya.com', '2023/09/review4.jpg'],
+  ['We have been climbing in the rankings', 'They deliver a winning service and I highly recommend you give Alli AI a try.', 'Luke Anderson', 'Social Security Branch', '2022/09/luke.jpg'],
+  ['Alli AI is a great SEO coach!', 'I landed a customer last week. He followed one of the backlinks that Alli told me to create right back to my website!', 'Todd', 'Anonymous', '2022/09/benjamin.jpg'],
+  ['Now ranking 1st for our most important keywords!', 'Alli has taken all the confusion out of SEO. It made it very simple to know exactly what to execute.', 'Arie Lindenburg', 'SurveySwap', '2022/09/arie.jpg'],
+  ['Fun platform to explore', 'It’s fun platform to explore, with a compelling design. Good SEO takes a tremendous amount of work, but this platform somehow “gamifies” it and makes it far less daunting.', 'Eric G', 'Facebook', '2022/09/eric.jpg'],
+  ['Alli AI makes SEO friendly and enjoyable', 'My favourite part was step-by-step instructions on getting backlinks! I definitely recommend Alli. :)', 'Marie Campbell Beausoleil', 'JustPlainMarie', '2022/09/marie.jpg'],
+  ['Game changer for SEO consultants and agencies', 'My favorite thing is how enjoyable it is to go through the suggested tasks, and how they prioritize their tasks to have the biggest impact on your SEO.', 'Benjamin A.', 'G2', '2022/09/benjamin.jpg'],
+  ['Use an algorithm to match an algorithm.', 'Some of our keywords have moved 60 places, all generic. We have page one rankings. Compared to our previous SEO spend, this is fantastic value for the money.', 'Ian Allen', 'Rustbuster', '2022/12/ian.jpg'],
+];
+---
+
+<section class="soft">
+  <div class="wrap section">
+    <ul class="logos review-sites" aria-label="Review sites">
+      {reviewSites.map(([f, alt]) => <li><img src={`${U}/2024/09/${f}.svg`} alt={alt} height="28" loading="lazy" /></li>)}
+    </ul>
+    <p class="eyebrow">Testimonials</p>
+    <h2 class="big">Don't just take our word for it, <mark>Our Partners Know Best.</mark></h2>
+    <div class="quotes">
+      {testimonials.slice(0, 6).map(([h, q, name, org, img]) => (
+        <figure class="card quote">
+          <h3>{h}</h3>
+          <blockquote>“{q}”</blockquote>
+          <figcaption><img src={`${U}/${img}`} alt="" width="40" height="40" loading="lazy" /><span><b>{name}</b><br />{org}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+    <details class="more">
+      <summary class="btn btn-ghost">Show more</summary>
+      <div class="quotes">
+        {testimonials.slice(6).map(([h, q, name, org, img]) => (
+          <figure class="card quote">
+            <h3>{h}</h3>
+            <blockquote>“{q}”</blockquote>
+            <figcaption><img src={`${U}/${img}`} alt="" width="40" height="40" loading="lazy" /><span><b>{name}</b><br />{org}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </details>
+  </div>
+</section>
