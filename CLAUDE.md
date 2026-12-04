@@ -10,6 +10,7 @@ npm run dev        # Astro dev server, http://localhost:4321
 npm run build      # static build to dist/
 npm run preview    # build, then serve dist/ with wrangler dev (same routing as production)
 npm run import:wp  # re-import posts and images from the live WordPress REST API (overwrites src/content/posts)
+node scripts/import-pages.mjs  # re-import Elementor pages (overwrites src/content/pages, skips paths with a file in src/pages)
 ```
 
 ## Deploy
@@ -26,8 +27,11 @@ npm run import:wp  # re-import posts and images from the live WordPress REST API
 - `src/pages/[...path].astro` — renders every post and category archive at its WordPress path.
 - `src/layouts/Base.astro` — the only layout. It holds the `<head>` SEO tags and global CSS.
 - `public/wp-content/uploads/` — images copied from WordPress at their original paths.
-- `scripts/import-wordpress.mjs` — the one-time import.
-- `MIGRATION.md` — what is left to migrate (Elementor pages, forms, analytics).
+- `src/content/pages/*.json` — Elementor pages imported as HTML (`html` field). To rebuild one by hand, add `src/pages/<path>.astro` and delete its JSON file.
+- `src/pages/index.astro`, `src/pages/pricing.astro` — hand-built pages. Shared parts: `src/components/Testimonials.astro`, `src/data/logos.ts`.
+- `src/components/Tracking.astro`, `TrackingFooter.astro` — VWO, Segment, GTM, Reditus, Alli AI widget, UTM cookie. Copied as-is from WordPress.
+- `scripts/import-wordpress.mjs`, `scripts/import-pages.mjs` — the one-time imports.
+- `MIGRATION.md` — what is left to migrate.
 
 ## URL rules (SEO: this is an SEO company, rankings must not drop)
 

@@ -1,0 +1,7 @@
+{
+ "title": "Wordpress Plugin – Alli AI",
+ "description": "",
+ "path": "/wordpress-plugin",
+ "noindex": false,
+ "html": "<section class=\"wrap block\"><div class=\"cols\"><div><h1>AI Visibility Engine plugin for WordPress</h1>\n<p>The Alli AI Visibility Engine plugin makes WordPress sites accessible to AI search crawlers. It serves pre-rendered HTML to GPTBot, ClaudeBot, PerplexityBot, and 50+ other AI crawlers, so content built on modern themes and page builders shows up in ChatGPT, Claude, Perplexity, and Gemini responses.</p></div><div><figure><img src=\"/wp-content/uploads/2026/05/image-1.png\" alt=\"image (1)\" loading=\"lazy\"></figure><figure><img src=\"/wp-content/uploads/2026/05/image.png\" alt=\"image\" loading=\"lazy\"></figure></div></div></section>"
+}

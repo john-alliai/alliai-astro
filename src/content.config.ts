@@ -16,4 +16,17 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// Elementor pages, imported by scripts/import-pages.mjs. `html` is the page body.
+const pages = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    path: z.string().startsWith('/'),
+    image: z.string().optional(),
+    noindex: z.boolean(),
+    html: z.string(),
+  }),
+});
+
+export const collections = { posts, pages };

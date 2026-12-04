@@ -1,0 +1,7 @@
+{
+ "title": "Partnership Call – Alli AI",
+ "description": "",
+ "path": "/partnership-call",
+ "noindex": false,
+ "html": "<section class=\"wrap block\"><h1>Schedule Your <br>Partnership Call</h1>\n<div class=\"get-demo-form\"><div class=\"raw\">\n\t\t\t\t\t<!-- Start of Meetings Embed Script -->\n    <div class=\"meetings-iframe-container\" data-src=\"https://meetings.hubspot.com/sebastiaan-jooste?embed=true\"></div>\n    <script type=\"text/javascript\" src=\"https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js\" defer=\"defer\"></script>\n  <!-- End of Meetings Embed Script -->\t\t\t\t</div></div></section>"
+}

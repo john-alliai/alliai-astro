@@ -7,7 +7,21 @@
 /features/automated-a-b-testing /features/seo-a-b-testing 301
 /features/schema-markup /seo-glossary/schema-markup 301
 /features/interlinks /features/ai-internal-linking-automation 301
+/features/ai-schema-markup /features/ai-schema-markup-generator 301
 /features/onpage-seo-automation-software /features/ai-seo-automation-software 301
 /features/internal-linking-automation /features/ai-internal-linking-automation 301
 /users/* https://app.alliai.com/users/:splat 301
 /account/* https://app.alliai.com/account/:splat 301
+
+# WordPress URLs that this site does not rebuild.
+/support https://help.alliai.com/en/ 301
+/comments/feed /feed 301
+/:a/feed /feed 301
+/:a/:b/feed /feed 301
+/page/:n /blog 301
+/:a/page/:n /:a 301
+/:a/:b/page/:n /:a/:b 301
+/author/* /blog 301
+
+# Broken on WordPress too: the comparison pages link here. Temporary target until a real check page exists.
+/ai-visibility-check /ai-search-visibility-chrome-extension 302

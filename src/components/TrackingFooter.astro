@@ -1,0 +1,89 @@
+---
+// Scripts that WordPress put at the end of <body>: the UTM cookie (it adds saved UTM and ref
+// parameters to sign-up and demo links) and the status badge in the footer.
+---
+
+<script is:inline>
+(function () {
+    const isUTM = function () {
+      const url = window.location.href;
+      const utm_params = ['utm_campaign', 'utm_source', 'utm_medium', 'utm_term', 'utm_content', 'ref'];
+      const params = new URLSearchParams(url.split('?')[1]);
+      const keys = [...params.keys()];
+
+      return utm_params.some(value => keys.includes(value));
+    }
+    const setCookie = (name, value, days) => {
+      let expires = "";
+
+      if (days) {
+        const date = new Date();
+
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+
+        expires = "; expires=" + date.toUTCString();
+      }
+
+      document.cookie = name + "=" + (value || "") + expires + "; path=/";
+    }
+
+    window.AlliAI = {
+      setCookie,
+      isUTM
+    }
+    // check if we have utm or ref options in url link
+    if (isUTM()) {
+      // save params to coockie
+      setCookie('_alli_utm', window.location.search, 30);
+    }
+
+    const getCookie = (name) => {
+      const value = `; ${ document.cookie }`;
+      const parts = value.split(`; ${ name }=`);
+      if (parts.length === 2) return parts.pop().split(';').shift();
+    }
+
+    // in future put this value "app.alliai.com/users/sign_" inside the wp admin like an option
+
+    const updateUrl = (item, queryString) => {
+      if ((item.href.includes('app.alliai.com/users/sign_')  && item.innerText) || item.href.includes('alliai.com/demo')) {
+        item.href += item.href.includes('?') ? queryString.replace(/\?/, '&') : queryString;
+      }
+    }
+
+    const checkIsUtmPresent = () => {
+      let queryString = window.location.search;
+      // check coockie params
+      const utmRefParams = getCookie('_alli_utm');
+      const isUtmOptions = window.AlliAI.isUTM && window.AlliAI.isUTM()
+      // check if we have utm or ref options in url link
+      if (utmRefParams && !isUtmOptions) {
+        // refill params
+        queryString = utmRefParams;
+      }
+      if (queryString) {
+
+        document.querySelectorAll('a')?.forEach(item => updateUrl(item, queryString));
+      }
+
+    }
+    document.addEventListener('DOMContentLoaded', checkIsUtmPresent);
+  })();
+</script>
+<script is:inline>
+document.addEventListener("DOMContentLoaded", function () {
+  setTimeout(() => {
+    const container = document.querySelector(".status-badge-container");
+    if (!container) return;
+ 
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://status.alliai.com/badge?theme=dark";
+    iframe.width = "250";
+    iframe.height = "30";
+    iframe.frameBorder = "0";
+    iframe.scrolling = "no";
+ 
+    container.appendChild(iframe);
+  }, 2000);
+});
+</script>

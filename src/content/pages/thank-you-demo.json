@@ -1,0 +1,7 @@
+{
+ "title": "Thank You Demo – Alli AI",
+ "description": "",
+ "path": "/thank-you-demo",
+ "noindex": false,
+ "html": "<section class=\"wrap block\"><div class=\"get-demo-form\"><div class=\"raw\">\n\t\t\t\t\t<!-- Start of Meetings Embed Script -->\n    <div class=\"meetings-iframe-container\" data-src=\"https://meetings.hubspot.com/alli-ai?embed=true\"></div>\n    <script type=\"text/javascript\" src=\"https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js\" defer=\"defer\"></script>\n  <!-- End of Meetings Embed Script -->\n  <!-- Redirect to demo reminder after a HubSpot meeting is booked -->\n  <script type=\"text/javascript\">\n    window.addEventListener('message', function (e) {\n      if (!/^https:\\/\\/meetings(-[a-z0-9]+)?\\.hubspot\\.com$/.test(e.origin)) return;\n      if (e.data && e.data.meetingBookSucceeded) {\n        window.location.href = '/demo-reminder';\n      }\n    });\n  </script>\t\t\t\t</div></div></section>"
+}

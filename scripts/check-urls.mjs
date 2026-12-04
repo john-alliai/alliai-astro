@@ -1,5 +1,5 @@
 // Runs after `npm run build` (postbuild). Fails the build, and so the deploy,
-// if any post or category URL from WordPress has no HTML file in dist/.
+// if any post, category, or page URL from WordPress has no HTML file in dist/.
 import { readdir, readFile, access } from 'node:fs/promises';
 
 const cats = JSON.parse(await readFile('src/data/categories.json', 'utf8'));
@@ -9,6 +9,11 @@ for (const f of await readdir('src/content/posts')) {
   if (!m) throw new Error(`${f}: no path in frontmatter`);
   paths.push(m[1]);
 }
+for (const f of await readdir('src/content/pages')) {
+  paths.push(JSON.parse(await readFile(`src/content/pages/${f}`, 'utf8')).path);
+}
+// Hand-built pages. dist/index.html is the home page.
+paths.push('/index', '/pricing', '/blog', '/404');
 // Categories with zero posts have no page on WordPress either.
 const empty = new Set(['/new']);
 const missing = [];
