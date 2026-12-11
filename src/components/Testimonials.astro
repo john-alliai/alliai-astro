@@ -22,16 +22,17 @@ const testimonials = [
 ];
 ---
 
-<section class="soft">
-  <div class="wrap section">
-    <ul class="logos review-sites" aria-label="Review sites">
+<section class="wrap testi">
+  <div class="testi-box section">
+    <ul class="logos review-sites center-row" aria-label="Review sites">
       {reviewSites.map(([f, alt]) => <li><img src={`${U}/2024/09/${f}.svg`} alt={alt} height="28" loading="lazy" /></li>)}
     </ul>
     <p class="eyebrow">Testimonials</p>
-    <h2 class="big">Don't just take our word for it, <mark>Our Partners Know Best.</mark></h2>
+    <h2 class="big testi-h">Don't just take our word for it, <mark>Our Partners Know Best.</mark></h2>
     <div class="quotes">
       {testimonials.slice(0, 6).map(([h, q, name, org, img]) => (
         <figure class="card quote">
+          <img class="stars" src="/wp-content/uploads/2023/09/five-star.svg" alt="5 out of 5 stars" width="116" height="20" loading="lazy" />
           <h3>{h}</h3>
           <blockquote>“{q}”</blockquote>
           <figcaption><img src={`${U}/${img}`} alt="" width="40" height="40" loading="lazy" /><span><b>{name}</b><br />{org}</span></figcaption>
@@ -43,6 +44,7 @@ const testimonials = [
       <div class="quotes">
         {testimonials.slice(6).map(([h, q, name, org, img]) => (
           <figure class="card quote">
+            <img class="stars" src="/wp-content/uploads/2023/09/five-star.svg" alt="5 out of 5 stars" width="116" height="20" loading="lazy" />
             <h3>{h}</h3>
             <blockquote>“{q}”</blockquote>
             <figcaption><img src={`${U}/${img}`} alt="" width="40" height="40" loading="lazy" /><span><b>{name}</b><br />{org}</span></figcaption>
@@ -52,3 +54,13 @@ const testimonials = [
     </details>
   </div>
 </section>
+
+<style>
+  /* Same look as the live testimonials block: cream rounded panel, centered heading, white cards with stars. */
+  .testi-box { background: #fff6d4; border-radius: 32px; padding-inline: clamp(16px, 4vw, 48px); text-align: center; }
+  .center-row { justify-content: center; }
+  .testi-h { font-size: clamp(2rem, 5vw, 4rem); font-weight: 600; max-width: 20ch; margin-inline: auto; }
+  .quotes { text-align: left; }
+  .quote { padding: 2.5rem; border-color: #eee; box-shadow: none; }
+  .stars { display: block; margin-bottom: 1rem; }
+</style>

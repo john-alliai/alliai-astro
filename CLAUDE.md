@@ -29,6 +29,7 @@ node scripts/import-pages.mjs  # re-import Elementor pages (overwrites src/conte
 - `public/wp-content/uploads/` — images copied from WordPress at their original paths.
 - `src/content/pages/*.json` — Elementor pages imported as HTML (`html` field). To rebuild one by hand, add `src/pages/<path>.astro` and delete its JSON file.
 - `src/pages/index.astro`, `src/pages/pricing.astro` — hand-built pages. Shared parts: `src/components/Testimonials.astro`, `src/data/logos.ts`.
+- `src/home/*.html`, `src/home/home.css` — the animated homepage sections, ported as-is from the live WordPress embed. `home.css` is wrapped in `@scope (.alli-homepage)` so it cannot style other pages.
 - `src/components/Tracking.astro`, `TrackingFooter.astro` — VWO, Segment, GTM, Reditus, Alli AI widget, UTM cookie. Copied as-is from WordPress.
 - `scripts/import-wordpress.mjs`, `scripts/import-pages.mjs` — the one-time imports.
 - `MIGRATION.md` — what is left to migrate.

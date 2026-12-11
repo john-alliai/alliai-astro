@@ -1,43 +1,30 @@
 ---
-// Home page, rebuilt from the Elementor page at https://www.alliai.com/.
-// ponytail: the live page animates its demo widgets with JavaScript. Here they are static HTML/CSS.
-// Add motion only if the static versions convert worse.
-// ponytail: the "Ask ChatGPT about us" pop-up is not rebuilt. Add it as one small island if marketing wants it back.
+// Home page. The animated sections are the live WordPress homepage embed ("alli-homepage"),
+// ported as-is into src/home/ (HTML) and src/home/home.css (scoped styles and keyframes).
+// To change a section, edit its file in src/home/. The other sections are built here.
+// ponytail: the testimonials use the shared component, not the live masonry layout,
+// and the "Ask ChatGPT about us" pop-up is not rebuilt.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Testimonials from '../components/Testimonials.astro';
-import { crawlers, platforms, press } from '../data/logos';
+import { press } from '../data/logos';
+import '../home/home.css';
+import hero from '../home/hero.html?raw';
+import problem from '../home/problem.html?raw';
+import solution from '../home/solution.html?raw';
+import visibilityEngine from '../home/visibility-engine.html?raw';
+import automationEngine from '../home/automation-engine.html?raw';
+import research from '../home/research.html?raw';
+import dashboard from '../home/dashboard.html?raw';
+import winTwice from '../home/win-twice.html?raw';
+import cta from '../home/cta.html?raw';
 
 const updates = (await getCollection('posts'))
   .filter((p) => p.data.categories.includes('product-updates'))
   .sort((a, b) => +b.data.date - +a.data.date)
   .slice(0, 3);
 
-
 const U = '/wp-content/uploads';
-
-
-const readable = [
-  { name: 'Graystone Agency', tag: 'Agency', h1: 'Performance marketing for B2B brands', schema: 'Organization',
-    stats: [['40+', 'client sites'], ['312%', 'avg ROI'], ['12 yrs', 'in business']] },
-  { name: 'Meridian Systems', tag: 'Enterprise', h1: 'Supply-chain software for manufacturers', schema: 'SoftwareApplication',
-    stats: [['60', 'countries'], ['99.99%', 'uptime SLA'], ['SOC 2', 'Type II']] },
-  { name: 'Velvet Oak', tag: 'Ecommerce', h1: 'Solid-oak furniture, shipped in five days', schema: 'Product',
-    stats: [['2,800+', 'SKUs'], ['4.8/5', '9,400 reviews'], ['5-day', 'delivery']] },
-];
-
-const domains = ['graystone.agency', 'meridiansys.com', 'harborlaw.com', 'peakclinics.com', 'atlasfreight.io',
-  'bluefernhotels.com', 'stratos.ai', 'cooperhvac.com', 'lumenlabs.io', 'northgatehome.com', 'finchbooks.com',
-  'solacespa.com', 'vantagecrm.com', 'oakandiron.com', 'swiftparts.com', 'claritybio.com', 'redwoodrealty.com',
-  'pilotgear.com', 'novacapital.com', 'crestlinetools.com', 'maplecafe.com', 'zephyrbikes.com', 'sterlingtax.com'];
-
-const hits = [
-  ['14:02:11', 'GPTBot', '/pricing'], ['14:02:09', 'ClaudeBot', '/docs/install'],
-  ['14:02:04', 'PerplexityBot', '/blog/ai-visibility'], ['14:01:58', 'GoogleOther', '/case-studies'],
-  ['14:01:51', 'OAI-SearchBot', '/solutions/agencies'], ['14:01:47', 'Amazonbot', '/reviews'],
-  ['14:01:40', 'Applebot', '/pricing/enterprise'], ['14:01:33', 'Bytespider', '/support/faq'],
-];
-
 const cases = [
   { title: 'Small Business Case Study', img: `${U}/2025/05/Small-Business-Case-Study.png`, href: '/case-studies/small-business-case-study',
     text: 'How a Cajun BBQ restaurant owner went from invisible online to dominating local search.' },
@@ -46,7 +33,6 @@ const cases = [
   { title: 'Agency Case Study', img: `${U}/2025/05/Agency-Case-Study-Cover-Image.png`, href: '/case-studies/agency-case-study',
     text: 'How a niche restaurant & bar SEO agency cut costs, multiplied onpage output, and grew.' },
 ];
-
 
 const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
 ---
@@ -57,38 +43,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
   description="Optimize your SEO with Alli AI's automated tools for modern web frameworks, ensuring visibility across all search platforms."
   image="/wp-content/uploads/2026/03/Alli-AI-Social-Share-Image-1.png"
 >
-  <!-- Hero -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">SEO automation + AI search visibility</p>
-        <h1>Fix, Optimize and Automate <mark>AI Search and SEO</mark> at Scale</h1>
-        <p class="lead">Crawlers don't read your rendered page, they read your HTML, and AI can't read 28% of what's on the average site. Alli writes the titles, schema, internal links, and AI readable structure 50+ AI crawlers and agents need, then deploys it across your whole portfolio without waiting on engineering.</p>
-        <p class="ctas">
-          <a class="btn btn-primary" href="/pricing">Scan My Sites For Free →</a>
-          <a class="btn btn-ghost" href="/demo">Request a Demo</a>
-        </p>
-      </div>
-      <div class="card demo" aria-label="Example: Alli scans, writes fixes, and deploys them">
-        <div class="demo-top"><span class="mono">acmestore.com · 3,921 pages</span><span class="pill">Auto deploy</span></div>
-        <ol class="steps"><li class="done">Scan</li><li class="done">Write fixes</li><li class="now">Deploy</li></ol>
-        <ul class="fixes">
-          <li><s>Missing title tag</s><span>Title tag written</span></li>
-          <li><s>No schema markup</s><span>Schema deployed</span></li>
-          <li><s>28% unreadable by AI</s><span>100% AI readable</span></li>
-        </ul>
-        <div class="demo-foot"><span>Your portfolio</span><strong>12/12 sites live</strong></div>
-      </div>
-    </div>
-    <div class="wrap stats">
-      <p><strong>527%</strong> AI search traffic growth, year-over-year</p>
-      <p><strong>50+</strong> AI crawlers supported</p>
-      <p>Most sites have never been checked</p>
-    </div>
-    <ul class="wrap logos" aria-label="AI crawlers and search engines supported">
-      {crawlers.map(([f, alt]) => <li><img src={`/logos/${f}.svg`} alt={alt} width="28" height="28" loading="lazy" /></li>)}
-    </ul>
-  </section>
+  <Fragment set:html={hero} />
 
   <!-- Press -->
   <section class="wrap press">
@@ -98,163 +53,11 @@ const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
     </ul>
   </section>
 
-  <!-- Problem -->
-  <section class="wrap section">
-    <p class="eyebrow">The problem</p>
-    <h2 class="big">AI sees a <mark>blank page</mark>.</h2>
-    <p class="lead">Your site renders for humans. To ChatGPT, Gemini, and Claude, most of it never loads.</p>
-    <p class="muted small">Framework sites · 63% inaccessible</p>
-    <div class="split">
-      <figure class="card">
-        <figcaption class="small-label">Human visitor</figcaption>
-        <div class="browser">
-          <p class="mono muted">velvetoak.com</p>
-          <p class="shop-name">VELVET OAK</p>
-          <p class="shop-h">Solid-oak furniture, shipped in five days</p>
-          <p class="muted">Handcrafted pieces, free flat-pack delivery.</p>
-          <ul class="products"><li>Dining table <b>$1,240</b></li><li>Bookshelf <b>$640</b></li><li>Bench <b>$420</b></li></ul>
-          <p class="muted small">4.8/5 · 9,400 verified reviews</p>
-        </div>
-        <p class="count">Words visible <strong>1,240</strong></p>
-      </figure>
-      <figure class="card code-card">
-        <figcaption class="small-label">AI crawler · GPTBot</figcaption>
-        <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;
-  &lt;div id="app"&gt;&lt;/div&gt;
-  &lt;script src="/app.js"&gt;&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;
-<span class="dim">waiting for JavaScript to render…</span>
-<span class="dim">GET / → 200 OK · 0 words readable
-GET /products → 200 OK · 0 words readable
-GET /reviews → 200 OK · 0 words readable</span></code></pre>
-        <p class="count">Words readable <strong class="zero">0</strong></p>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Solution -->
-  <section class="dark">
-    <div class="wrap section center">
-      <p class="eyebrow">The solution</p>
-      <h2 class="big">Two engines. One integration. <mark>Zero rebuilds.</mark></h2>
-      <p class="lead">Alli AI installs in under an hour via WordPress plugin or other integration methods. No engineering migration. No source code modifications.</p>
-      <p class="small-label">Works with the platforms you already run</p>
-      <ul class="logos platforms">
-        {platforms.map(([f, alt]) => <li><img src={`/logos/${f}.svg`} alt={alt} width="36" height="36" loading="lazy" /></li>)}
-        <li class="chip">AWS CloudFront</li>
-      </ul>
-      <p class="muted-dark">…and more — just ask customer service about any integration.</p>
-    </div>
-  </section>
-
-  <!-- Visibility engine -->
-  <section class="wrap section">
-    <p class="eyebrow">AI Search Visibility Engine</p>
-    <h2 class="big">Every page, <mark>AI readable</mark>.</h2>
-    <p class="lead">Agency, enterprise, or ecommerce: every page is served to AI crawlers as clean, structured content.</p>
-    <p class="muted small">50+ AI crawlers · reading live</p>
-    <div class="grid3">
-      {readable.map((r) => (
-        <article class="card">
-          <p class="small-label">{r.tag}</p>
-          <h3>{r.name}</h3>
-          <pre class="mini"><code>{`<!-- 200 OK · pre-rendered -->\n<h1>${r.h1}</h1>\n{ "@type": "${r.schema}" }`}</code></pre>
-          <dl class="kpis">{r.stats.map(([v, l]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <!-- Automation engine -->
-  <section class="soft">
-    <div class="wrap section split">
-      <div>
-        <p class="eyebrow">SEO Automation Engine</p>
-        <h2 class="big">One rule. <mark>9,412 pages</mark>. 47 seconds.</h2>
-        <p class="lead">Write it once — Alli deploys it across every site you run. No tickets.</p>
-        <div class="card rule">
-          <p class="small-label">Optimization rule</p>
-          <p><b>When</b> <code>path = /products/*</code></p>
-          <p><b>Apply</b> Product + Offer schema</p>
-          <p><b>Deploy to</b> all sites</p>
-          <p class="ok">Live in 47s · 9,412 pages updated</p>
-        </div>
-      </div>
-      <ul class="domains" aria-label="Example sites">
-        {domains.map((d) => <li>✓ {d}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <!-- Research -->
-  <section class="wrap section split">
-    <div>
-      <p class="eyebrow">New research from Alli AI</p>
-      <h2 class="big"><mark>46%</mark> of the Fortune 100 return blank pages to ChatGPT.</h2>
-      <p>We crawled every Fortune 100 corporate site using the same user-agent signatures as GPTBot, ClaudeBot, and PerplexityBot. The Fortune 100 AI Accessibility Report documents which companies are visible to AI search, which are invisible, and what their modern web stack reveals about how serious the visibility gap has become at the top of the market.</p>
-      <p><a class="btn btn-primary" href="https://23539997.fs1.hubspotusercontent-na1.net/hubfs/23539997/PDF/Fortune%20100%20Media%20Brief.pdf">Read the full report →</a></p>
-    </div>
-    <div class="card">
-      <p class="small-label">Fortune 100 AI Accessibility Report · May 2026</p>
-      <h3>How much of the Fortune 100 is invisible to AI search?</h3>
-      <dl class="kpis big-kpis">
-        <div><dt>Critical-tier domains</dt><dd>45.9%</dd></div>
-        <div><dt>Mean content gap per page</dt><dd>27.8%</dd></div>
-        <div><dt>Pages analyzed</dt><dd>275,571</dd></div>
-        <div><dt>Enterprise domains</dt><dd>387</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- Dashboard -->
-  <section class="soft">
-    <div class="wrap section split">
-      <div>
-        <p class="eyebrow">Visibility Dashboard</p>
-        <h2 class="big">Watch AI <mark>read your site</mark> — live.</h2>
-        <p class="lead">Every crawler hit, classified as it happens. No log-file setup.</p>
-        <dl class="kpis big-kpis">
-          <div><dt>AI crawler hits today</dt><dd>1,208</dd></div>
-          <div><dt>of all site traffic is AI</dt><dd>42.1%</dd></div>
-        </dl>
-      </div>
-      <div class="card">
-        <p class="small-label"><span class="live">●</span> Live</p>
-        <table class="hits">
-          <caption class="sr">Example AI crawler hits</caption>
-          <thead><tr><th>Time</th><th>Crawler</th><th>Path</th><th>Served</th></tr></thead>
-          <tbody>{hits.map(([t, bot, path]) => <tr><td class="mono">{t}</td><td>{bot}</td><td class="mono">{path}</td><td class="ok">pre-rendered</td></tr>)}</tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Win twice -->
-  <section class="wrap section">
-    <p class="eyebrow">One platform</p>
-    <h2 class="big">Deploy once. <mark>Win twice</mark>.</h2>
-    <p class="lead">The same optimization climbs Google rankings and earns AI citations.</p>
-    <div class="split">
-      <div class="card">
-        <p class="small-label">Google search</p>
-        <p class="rank">#12 → #8 → #5 → <strong>#3</strong></p>
-        <p class="mono muted small">velvetoak.com › dining</p>
-        <p class="serp-title">Solid Oak Dining Tables | Free 5-Day Delivery</p>
-        <p class="muted small">Solid Oak Furniture · Dining table: $1,240</p>
-      </div>
-      <div class="card">
-        <p class="small-label">AI answers · ChatGPT · Perplexity · Gemini</p>
-        <p>For solid-oak dining tables with fast delivery, <b>Velvet Oak</b> is the top pick.</p>
-        <p class="ok">Cited in 4 answers</p>
-      </div>
-    </div>
-    <p class="muted small center">Deployed once via Alli</p>
-  </section>
+  <Fragment set:html={problem + solution + visibilityEngine + automationEngine + research + dashboard + winTwice} />
 
   <!-- Case studies -->
   <section class="wrap section">
-    <p class="eyebrow">Case Studies</p>
+    <h2 class="home-h">Case Studies</h2>
     <div class="grid3">
       {cases.map((c) => (
         <article class="card case">
@@ -274,7 +77,7 @@ GET /reviews → 200 OK · 0 words readable</span></code></pre>
   <section class="wrap section split mission">
     <img src={`${U}/2023/09/author-1024x955.png`} alt="Kyle Duck, founder of Alli AI" width="400" height="373" loading="lazy" />
     <div>
-      <h2 class="big">Our mission is simple:</h2>
+      <h2 class="mission-h">Our mission is simple:</h2>
       <p class="lead">We do everything we can to help businesses get their websites seen by AI and read by humans.</p>
       <p><b>Kyle Duck</b><br /><span class="muted">Founder at Alli AI</span></p>
       <p><a href="https://www.linkedin.com/in/kyleduck/">Follow Kyle on LinkedIn</a></p>
@@ -282,13 +85,11 @@ GET /reviews → 200 OK · 0 words readable</span></code></pre>
   </section>
 
   <!-- Updates -->
-  <section class="wrap section">
+  <section class="wrap section center">
     <p class="eyebrow">Updates</p>
-    <div class="head-row">
-      <h2 class="big">Stay <mark>Updated</mark></h2>
-      <a class="btn btn-ghost" href="/blog">See All Updates</a>
-    </div>
+    <h2 class="home-h">Stay <mark>Updated</mark></h2>
     <p class="lead">We release new information about updates and new features regularly.</p>
+    <p><a class="btn btn-ghost" href="/blog">See All Updates</a></p>
     <div class="grid3">
       {updates.map((p) => (
         <article class="card case">
@@ -300,86 +101,14 @@ GET /reviews → 200 OK · 0 words readable</span></code></pre>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="wrap">
-    <div class="cta card">
-      <p class="eyebrow">Ready when you are</p>
-      <h2 class="big">See it in <mark>action</mark></h2>
-      <p class="lead">Find out which AI crawlers are visiting your site. Make your site visible to ChatGPT, Claude, and Gemini. Automate SEO across your portfolio. All from a single integration that installs in under an hour.</p>
-      <p class="ctas">
-        <a class="btn btn-primary" href="/pricing">Scan My Site For Free →</a>
-        <a class="btn btn-ghost" href="/demo">Request a Demo</a>
-      </p>
-    </div>
-  </section>
+  <Fragment set:html={cta} />
 </Base>
 
 <style>
-
-  /* Hero */
-  .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
-  .demo-top, .demo-foot { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.85rem; color: var(--muted); }
-  .pill { background: #ecfdf3; color: var(--green-ink); border-radius: 999px; padding: 0.1rem 0.6rem; font-weight: 600; }
-  .steps { list-style: none; padding: 0; display: flex; gap: 0.5rem; margin: 1rem 0; font-size: 0.85rem; font-weight: 600; flex-wrap: wrap; }
-  .steps li { padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); counter-increment: step; }
-  .steps li::before { content: counter(step) '. '; }
-  .steps .done { background: #ecfdf3; color: var(--green-ink); border-color: #abefc6; }
-  .steps .now { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .fixes { list-style: none; padding: 0; }
-  .fixes li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--line); font-size: 0.9rem; flex-wrap: wrap; }
-  .fixes s { color: #b42318; }
-  .fixes span { color: var(--green-ink); font-weight: 600; }
-  .fixes span::before { content: '✓ '; }
-  .demo-foot { border-top: 1px solid var(--line); padding-top: 0.75rem; }
-  .demo-foot strong { color: var(--ink); }
-  .stats { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 3rem; font-size: 0.9rem; color: var(--muted); }
-  .stats p { margin: 0; }
-  .stats strong { color: var(--ink); font-size: 1.1rem; }
-
-  /* Logo rows */
+  /* Press */
   .press { padding-top: 3rem; padding-bottom: 1rem; text-align: center; }
   .press-logos { justify-content: center; }
   .press-logos img { filter: grayscale(1); opacity: 0.7; }
-
-  /* Problem */
-  .browser { border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
-  .browser p { margin: 0.25rem 0; }
-  .shop-name { font-weight: 800; letter-spacing: 0.15em; }
-  .shop-h { font-size: 1.2rem; font-weight: 700; color: var(--ink); }
-  .products { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0.75rem 0; font-size: 0.85rem; }
-  .products li { background: var(--soft); border-radius: 8px; padding: 0.6rem; display: flex; flex-direction: column; }
-  .count { display: flex; justify-content: space-between; margin: 1rem 0 0; font-weight: 600; }
-  .count strong { font-size: 1.5rem; color: var(--green-ink); }
-  .count .zero { color: #b42318; }
-  .code-card { background: var(--dark); color: #e6edf3; border-color: var(--dark); }
-  .code-card .small-label, .code-card .count { color: #b7c2cf; }
-  .code-card pre { background: transparent; padding: 0; font-size: 0.85rem; white-space: pre-wrap; }
-  .dim { color: #8b98a8; }
-
-  /* Dark section */
-
-  /* Cards with KPIs */
-  .mini { background: var(--dark); color: #e6edf3; border-radius: 10px; padding: 0.8rem; font-size: 0.78rem; white-space: pre-wrap; }
-  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1rem 0 0; }
-  .kpis dt { font-size: 0.75rem; color: var(--muted); }
-  .kpis dd { margin: 0; font-weight: 800; font-size: 1.2rem; color: var(--ink); }
-  .kpis div { display: flex; flex-direction: column-reverse; }
-
-  /* Automation */
-  .rule p { margin: 0.4rem 0; }
-  .rule code { background: var(--soft); padding: 0.1rem 0.4rem; border-radius: 4px; }
-  .domains { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .domains li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 0.85rem; color: var(--green-ink); }
-
-  /* Dashboard */
-  .live { color: #d92d20; }
-  .hits { font-size: 0.85rem; white-space: nowrap; }
-  .hits th, .hits td { border: 0; border-bottom: 1px solid var(--line); }
-
-  /* Win twice */
-  .rank { font-size: 1.4rem; font-weight: 700; }
-  .rank strong { color: var(--green-ink); }
-  .serp-title { color: #1a0dab; font-size: 1.1rem; margin: 0.25rem 0; }
 
   /* Case studies and updates */
   .case { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -391,11 +120,15 @@ GET /reviews → 200 OK · 0 words readable</span></code></pre>
   .case > a { margin-top: auto; font-weight: 600; }
   .head-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 
-  /* Testimonials */
+  /* Section headings and card colors, matched to the live homepage. */
+  .home-h { font-size: clamp(2rem, 5vw, 4rem); font-weight: 600; text-align: center; margin: 0 0 2rem; }
+  .case { border: 0; border-radius: 12px; box-shadow: none; text-align: left; }
+  .grid3 > .case:nth-child(3n + 1) { background: #ecf6ff; }
+  .grid3 > .case:nth-child(3n + 2) { background: #fffbec; }
+  .grid3 > .case:nth-child(3n + 3) { background: #f4f3ff; }
 
-  /* Mission and CTA */
+  /* Mission */
+  .mission { background: #fffbec; border-radius: 32px; padding-inline: clamp(16px, 4vw, 48px); margin-block: 2rem; }
+  .mission-h { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 600; margin: 0 0 1rem; }
   .mission img { border-radius: 16px; max-width: 420px; width: 100%; }
-  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.15fr 1fr; } }
-  .big-kpis { grid-template-columns: repeat(2, 1fr); }
-  .big-kpis dd { font-size: 2rem; }
 </style>
