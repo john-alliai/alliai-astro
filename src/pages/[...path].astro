@@ -29,8 +29,8 @@ const { Content } = post ? await render(post) : { Content: undefined };
 ---
 
 {'page' in props ? (
-  <Base wide title={props.page.data.title} description={props.page.data.description} image={props.page.data.image} noindex={props.page.data.noindex} bare={props.page.data.canvas}>
-    <div class="page" set:html={props.page.data.html} />
+  <Base wide title={props.page.data.title} description={props.page.data.description} image={props.page.data.image} noindex={props.page.data.noindex} bare={props.page.data.canvas} styles={props.page.data.css}>
+    {props.page.data.css.length ? <Fragment set:html={props.page.data.html} /> : <div class="page" set:html={props.page.data.html} />}
   </Base>
 ) : post && Content ? (
   <Base title={post.data.title} description={post.data.description} image={post.data.image} type="article">

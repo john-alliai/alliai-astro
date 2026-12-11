@@ -2,6 +2,8 @@
 # ponytail: partial list. Export the full list from WP Engine and add it here (see MIGRATION.md).
 /agency-seo-automation-software /agency-seo-tool 301
 /ai-ecommerce-seo-automation /ecommerce-seo-tool 301
+/ecommerce-ai-seo-automation-service /ecommerce-seo-tool 301
+/enterprise-seo-solution /enterprise-seo-tool 301
 /ai-search-visibility-engine /ai-crawler-enablement-platform 301
 /features/live-editor /features/visual-seo-editor 301
 /features/automated-a-b-testing /features/seo-a-b-testing 301

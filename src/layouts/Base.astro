@@ -12,8 +12,10 @@ interface Props {
   noindex?: boolean;
   /** No site header or footer, like the WordPress "Elementor Canvas" template (ad landing pages). */
   bare?: boolean;
+  /** Extra stylesheets (the copied Elementor CSS of an imported page). */
+  styles?: string[];
 }
-const { title, description = '', image, type = 'website', wide = false, noindex = false, bare = false } = Astro.props;
+const { title, description = '', image, type = 'website', wide = false, noindex = false, bare = false, styles = [] } = Astro.props;
 // build.format 'file' makes the build-time pathname end in .html (and "/" is /index.html).
 // The public URL has no extension, so strip it.
 const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/', Astro.site);
@@ -100,6 +102,7 @@ const footer: [string, [string, string][]][] = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    {styles.map((href) => <link rel="stylesheet" href={href} />)}
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
@@ -169,8 +172,10 @@ const footer: [string, [string, string][]][] = [
         </div>
       </div>
     </footer>}
-    <script is:inline>
+    {!bare && <script is:inline>
       // Open the menu on desktop. Close a dropdown on outside click or Escape.
+      // A block, so these names do not clash with globals in imported page scripts.
+      {
       const menu = document.getElementById('menu');
       const mq = matchMedia('(min-width: 1000px)');
       const sync = () => { menu.open = mq.matches; };
@@ -178,7 +183,8 @@ const footer: [string, [string, string][]][] = [
       const closeAll = () => document.querySelectorAll('details.drop[open]').forEach((d) => d.open = false);
       document.addEventListener('click', (e) => { if (!e.target.closest('details.drop')) closeAll(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
-    </script>
+      }
+    </script>}
     <TrackingFooter />
   </body>
 </html>
@@ -278,24 +284,8 @@ const footer: [string, [string, string][]][] = [
   .more .quotes { text-align: left; }
   .cta { text-align: center; padding: 4rem 1.5rem; background: linear-gradient(180deg, #fffbec, #fff); }
 
-  /* Imported Elementor pages (src/content/pages). The "to (.embed)" limit keeps these rules
-     out of the custom-code embeds, which bring their own scoped CSS. */
-  @scope (.page) to (.embed) {
-    :scope { overflow-x: clip; }
-    :scope .block { padding: 2.5rem 16px; }
-    :scope h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 1rem; }
-    :scope h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -0.01em; }
-    :scope p, :scope li { max-width: 75ch; }
-    :scope .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; }
-    :scope .cols > * { min-width: 0; }
-    :scope .gallery { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin: 1rem 0; }
-    :scope .gallery img { height: 40px; width: auto; }
-    :scope iframe { border: 0; max-width: 100%; }
-    :scope .video iframe, :scope video { width: 100%; aspect-ratio: 16 / 9; height: auto; }
-    :scope .quote { margin: 0 0 1rem; }
-    :scope details { border-bottom: 1px solid var(--line); padding: 0.75rem 0; }
-    :scope summary { cursor: pointer; font-weight: 600; color: var(--ink); }
-  }
+  /* Imported embed pages (src/content/pages). The embeds bring their own scoped CSS. */
+  .page { overflow-x: clip; }
 
   /* Header */
   .site-header { position: sticky; top: 0; z-index: 5; background: rgb(255 255 255 / 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }

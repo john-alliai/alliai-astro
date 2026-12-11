@@ -1,0 +1,8 @@
+/* Imported Elementor pages do not load Elementor's JavaScript (see scripts/import-pages.mjs).
+   Toggles use <details> instead: these rules do what the .elementor-active class did. */
+.elementor-toggle details > summary { list-style: none; cursor: pointer; }
+.elementor-toggle details > summary::-webkit-details-marker { display: none; }
+.elementor-toggle details[open] > .elementor-tab-content { display: block; }
+.elementor-toggle details[open] .elementor-tab-title { border-block-end: none; }
+.elementor-toggle details[open] .elementor-tab-title .elementor-toggle-icon-closed { display: none; }
+.elementor-toggle details[open] .elementor-tab-title .elementor-toggle-icon-opened { display: block; }

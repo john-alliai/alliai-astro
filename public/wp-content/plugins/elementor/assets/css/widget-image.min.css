@@ -1,0 +1,8 @@
+/* Copied from https://www.alliai.com/wp-content/plugins/elementor/assets/css/widget-image.min.css by scripts/import-pages.mjs, scoped to the Elementor kit wrapper. */
+
+@scope (.elementor-kit-554) {
+.elementor-widget-image {text-align:center}
+.elementor-widget-image a {display:inline-block}
+.elementor-widget-image a img[src$=".svg"] {width:48px}
+.elementor-widget-image img {display:inline-block;vertical-align:middle}
+}

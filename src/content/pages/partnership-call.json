@@ -3,5 +3,26 @@
  "description": "",
  "path": "/partnership-call",
  "noindex": false,
- "html": "<section class=\"wrap block\"><h1>Schedule Your <br>Partnership Call</h1>\n<div class=\"get-demo-form\"><div class=\"embed\"><!-- Start of Meetings Embed Script -->\n    <div class=\"meetings-iframe-container\" data-src=\"https://meetings.hubspot.com/sebastiaan-jooste?embed=true\"></div>\n    <script type=\"text/javascript\" src=\"https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js\" defer=\"defer\"></script>\n  <!-- End of Meetings Embed Script --></div></div></section>"
+ "css": [
+  "/wp-content/themes/hello-elementor/assets/css/reset.css",
+  "/wp-content/plugins/elementor/assets/css/frontend.min.css",
+  "/wp-content/uploads/elementor/css/post-554.css",
+  "/wp-content/plugins/elementor/assets/css/widget-image.min.css",
+  "/wp-content/plugins/elementor-pro/assets/css/modules/sticky.min.css",
+  "/wp-content/plugins/elementor/assets/css/widget-divider.min.css",
+  "/wp-content/plugins/elementor/assets/css/widget-icon-list.min.css",
+  "/wp-content/plugins/elementor/assets/css/widget-heading.min.css",
+  "/wp-content/uploads/elementor/css/post-6764.css",
+  "/wp-content/uploads/elementor/css/base-desktop.css",
+  "/wp-content/uploads/elementor/css/base-mobile.css",
+  "/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css",
+  "/wp-content/plugins/elementor/assets/lib/font-awesome/css/font-awesome.min.css",
+  "/wp-content/uploads/elementor/google-fonts/css/robotoslab.css",
+  "/wp-content/uploads/elementor/google-fonts/css/roboto.css",
+  "/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css",
+  "/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css",
+  "/wp-content/uploads/elementor/css/inline-055ce943.css",
+  "/elementor-static.css"
+ ],
+ "html": "<div class=\"elementor-default elementor-template-full-width elementor-kit-554 elementor-page elementor-page-6764\"><div data-elementor-type=\"wp-page\" data-elementor-id=\"6764\" class=\"elementor elementor-6764\" data-elementor-settings=\"{&quot;ha_cmc_init_switcher&quot;:&quot;no&quot;}\" data-elementor-post-type=\"page\">\n\t\t\t\t<div class=\"elementor-element elementor-element-a929af8 e-flex e-con-boxed e-con e-parent\" data-id=\"a929af8\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t<div class=\"elementor-element elementor-element-bb5b34c e-con-full e-flex e-con e-child\" data-id=\"bb5b34c\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;,&quot;position&quot;:&quot;absolute&quot;}\">\n\t\t\t\t</div>\n\t\t<div class=\"elementor-element elementor-element-16648a9 e-con-full e-flex e-con e-child\" data-id=\"16648a9\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t<div class=\"elementor-element elementor-element-75deb98 e-con-full e-flex e-con e-child\" data-id=\"75deb98\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t<div class=\"elementor-element elementor-element-0429b5c elementor-widget elementor-widget-heading\" data-id=\"0429b5c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h1 class=\"elementor-heading-title elementor-size-default\">Schedule Your <br>Partnership Call</h1>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-23e142e get-demo-form elementor-widget__width-initial elementor-widget elementor-widget-html\" data-id=\"23e142e\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"html.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<!-- Start of Meetings Embed Script -->\n    <div class=\"meetings-iframe-container\" data-src=\"https://meetings.hubspot.com/sebastiaan-jooste?embed=true\"></div>\n    <script type=\"text/javascript\" src=\"https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js\" defer=\"defer\"></script>\n  <!-- End of Meetings Embed Script -->\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t</div></div>"
 }

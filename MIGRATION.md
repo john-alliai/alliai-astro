@@ -7,12 +7,13 @@
 - Sitemap (`/sitemap-index.xml`), canonical, Open Graph, 404 page, RSS feed at `/feed`.
 - Site header and footer with the full WordPress menus (`src/layouts/Base.astro`).
 - Home and pricing rebuilt by hand (`src/pages/index.astro`, `src/pages/pricing.astro`).
-- The other 68 WordPress pages imported to `src/content/pages/*.json` (`node scripts/import-pages.mjs`).
-  Custom HTML widgets (landing pages, comparison pages, forms, calculators) are kept as-is, like the homepage
-  sections: full width, with their CSS inside `@scope` so it cannot style the header, footer, or other pages.
-  The 3 "Elementor Canvas" funnel pages (`/ai-search-platform-offer`, `/agency-platform-book`,
-  `/agency-platform-booked`) have no site header or footer, as on WordPress.
-  Native Elementor widgets become plain HTML in stacked sections and column grids. Elementor background images are not kept.
+- The other 68 WordPress pages imported to `src/content/pages/*.json` (`node scripts/import-pages.mjs`), with the live design:
+  - 26 embed pages (custom HTML widgets: landing, comparison, and funnel pages) are kept as-is, like the homepage
+    sections: full width, with their CSS inside `@scope`. The 3 "Elementor Canvas" funnel pages have no site header or footer.
+  - 42 native Elementor pages keep the Elementor markup. Their stylesheets are copied to the same paths in `public/`
+    and scoped to the Elementor kit wrapper, so they cannot style the Astro header and footer. Elementor's JavaScript
+    is not loaded: toggles use `<details>`, videos are YouTube iframes, entrance animations are off. Pages with jQuery
+    code (testimonial masonry, logo marquee, carousel, before/after slider) load WordPress's own jQuery.
 - `noindex` kept on the 4 pages that had it (offer and survey landing pages). They are left out of the sitemap.
 - Tracking from the WordPress theme: VWO, Segment, Google Tag Manager (which loads Intercom chat), Reditus,
   the Alli AI widget, the UTM cookie script, and the status badge (`src/components/Tracking*.astro`).
@@ -24,11 +25,7 @@
 - [ ] Export the full redirect list from WP Engine (Web Rules / redirect rules) into `public/_redirects`.
 - [ ] `/niche-links` and `/ai-visibility-check` are 404 on WordPress too. `/ai-visibility-check` has a temporary 302 to the Chrome extension page. Pick real targets.
 - [ ] Add the site domain to Intercom's allowed domains if chat does not show on the new host.
-- [ ] On www.alliai.com, 58 of 72 Elementor page stylesheets (`/wp-content/uploads/elementor/css/post-*.css`) return 404,
-  so most native Elementor pages (features, solutions, about, FAQ) show no layout on WordPress now. Their design
-  cannot be copied from the live site. In WordPress, run Elementor → Tools → "Regenerate Files & Data", purge the
-  WP Engine cache, and then the design can be ported the same way as the custom HTML pages.
-- [ ] Review the imported pages that need the full design (the import simplifies layout). Rebuild the important ones as `.astro` files. The importer skips any path that has a file in `src/pages`.
+- [ ] To change an imported page, edit it in WordPress and rerun the importer, or rebuild it as an `.astro` file. The importer skips any path that has a file in `src/pages`.
 - [ ] Point the `www.alliai.com` custom domain at the Worker (Workers → alliai-site → Settings → Domains & Routes). Do this last, after a review of the pages on the workers.dev URL.
 
 ## Elementor pages (67)

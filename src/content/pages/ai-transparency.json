@@ -3,5 +3,26 @@
  "description": "",
  "path": "/ai-transparency",
  "noindex": false,
- "html": "<section class=\"wrap block\"><img src=\"/wp-content/uploads/elementor/thumbs/Alli-Ai-icon-final-01-rixhq1kkpeurhdztzht4ffi3vd4agoz74mo38rj94w.png\" alt=\"Alli Ai icon final-01\" loading=\"lazy\">\n<h1>AI Transparency</h1>\n<p>Alli AI may use third-party AI services, including OpenAI, Anthropic, Google, or similar providers, to generate or optimize content based on publicly available information from user websites.<br>We do not share any sensitive data, including data obtained via Google APIs or other connected user accounts, with these AI services. Such data is processed exclusively within our platform in accordance with our <a href=\"/privacy-policy\">Privacy Policy</a>.</p></section>"
+ "css": [
+  "/wp-content/themes/hello-elementor/assets/css/reset.css",
+  "/wp-content/plugins/elementor/assets/css/frontend.min.css",
+  "/wp-content/uploads/elementor/css/post-554.css",
+  "/wp-content/plugins/elementor/assets/css/widget-image.min.css",
+  "/wp-content/plugins/elementor-pro/assets/css/modules/sticky.min.css",
+  "/wp-content/plugins/elementor/assets/css/widget-divider.min.css",
+  "/wp-content/plugins/elementor/assets/css/widget-icon-list.min.css",
+  "/wp-content/plugins/elementor/assets/css/widget-heading.min.css",
+  "/wp-content/uploads/elementor/css/post-6905.css",
+  "/wp-content/uploads/elementor/css/base-desktop.css",
+  "/wp-content/uploads/elementor/css/base-mobile.css",
+  "/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css",
+  "/wp-content/plugins/elementor/assets/lib/font-awesome/css/font-awesome.min.css",
+  "/wp-content/uploads/elementor/google-fonts/css/robotoslab.css",
+  "/wp-content/uploads/elementor/google-fonts/css/roboto.css",
+  "/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css",
+  "/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css",
+  "/wp-content/uploads/elementor/css/inline-055ce943.css",
+  "/elementor-static.css"
+ ],
+ "html": "<div class=\"elementor-default elementor-template-full-width elementor-kit-554 elementor-page elementor-page-6905\"><div data-elementor-type=\"wp-page\" data-elementor-id=\"6905\" class=\"elementor elementor-6905\" data-elementor-settings=\"{&quot;ha_cmc_init_switcher&quot;:&quot;no&quot;}\" data-elementor-post-type=\"page\">\n\t\t\t\t\t\t<section class=\"elementor-section elementor-inner-section elementor-element elementor-element-2f51e5de elementor-section-boxed elementor-section-height-default elementor-section-height-default\" data-id=\"2f51e5de\" data-element_type=\"section\" data-e-type=\"section\">\n\t\t\t\t\t\t<div class=\"elementor-container elementor-column-gap-default\">\n\t\t\t\t\t<div class=\"elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-f2de264\" data-id=\"f2de264\" data-element_type=\"column\" data-e-type=\"column\">\n\t\t\t<div class=\"elementor-widget-wrap elementor-element-populated\">\n\t\t\t\t\t\t<div class=\"elementor-element elementor-element-0c122b4 elementor-widget elementor-widget-image\" data-id=\"0c122b4\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<img decoding=\"async\" src=\"/wp-content/uploads/elementor/thumbs/Alli-Ai-icon-final-01-rixhq1kkpeurhdztzht4ffi3vd4agoz74mo38rj94w.png\" title=\"Alli Ai icon final-01\" alt=\"Alli Ai icon final-01\" loading=\"lazy\">\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-5e770beb elementor-widget elementor-widget-heading\" data-id=\"5e770beb\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t<h1 class=\"elementor-heading-title elementor-size-default\">AI Transparency\n</h1>\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"elementor-element elementor-element-42c36474 elementor-widget elementor-widget-text-editor\" data-id=\"42c36474\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t\t\t<p>Alli AI may use third-party AI services, including OpenAI, Anthropic, Google, or similar providers, to generate or optimize content based on publicly available information from user websites.<br>We do not share any sensitive data, including data obtained via Google APIs or other connected user accounts, with these AI services. Such data is processed exclusively within our platform in accordance with our <a href=\"/privacy-policy\">Privacy Policy</a>.</p>\t\t\t\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t</div>\n\t\t</section>\n\t\t\t\t</div></div>"
 }

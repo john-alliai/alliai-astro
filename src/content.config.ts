@@ -27,6 +27,8 @@ const pages = defineCollection({
     noindex: z.boolean(),
     /** WordPress "Elementor Canvas" template: no site header or footer. */
     canvas: z.boolean().default(false),
+    /** Native Elementor page: its stylesheets, copied from WordPress and scoped to the page. */
+    css: z.array(z.string()).default([]),
     html: z.string(),
   }),
 });

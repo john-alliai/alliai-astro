@@ -1,0 +1,95 @@
+/* Copied from https://www.alliai.com/wp-content/uploads/elementor/css/post-4639.css by scripts/import-pages.mjs, scoped to the Elementor kit wrapper. */
+
+@scope (.elementor-kit-554) {
+.elementor-4639 .elementor-element.elementor-element-52c5f1b1 {--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--gap:0px 0px;--row-gap:0px;--column-gap:0px;--overflow:hidden;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}
+.elementor-widget-heading .elementor-heading-title {font-family:var( --e-global-typography-primary-font-family ), Sans-serif;font-weight:var( --e-global-typography-primary-font-weight );line-height:var( --e-global-typography-primary-line-height );color:var( --e-global-color-primary );}
+.elementor-4639 .elementor-element.elementor-element-58204f26 > .elementor-widget-container {padding:0px 0px 0px 0px;}
+.elementor-4639 .elementor-element.elementor-element-58204f26 {text-align:center;}
+.elementor-4639 .elementor-element.elementor-element-58204f26 .elementor-heading-title {font-family:"Inter", Sans-serif;font-size:48px;font-weight:600;line-height:1.2em;color:var( --e-global-color-9fd92bc );}
+.elementor-widget-image-gallery .gallery-item .gallery-caption {font-family:var( --e-global-typography-accent-font-family ), Sans-serif;font-weight:var( --e-global-typography-accent-font-weight );line-height:var( --e-global-typography-accent-line-height );}
+.elementor-4639 .elementor-element.elementor-element-352a469e > .elementor-widget-container {margin:50px 0px 100px 0px;}
+.elementor-4639 .elementor-element.elementor-element-352a469e .gallery-item .gallery-caption {display:none;}
+@media(max-width:1024px) {.elementor-widget-heading .elementor-heading-title{line-height:var( --e-global-typography-primary-line-height );}.elementor-4639 .elementor-element.elementor-element-58204f26 .elementor-heading-title{font-size:48px;}.elementor-widget-image-gallery .gallery-item .gallery-caption{line-height:var( --e-global-typography-accent-line-height );}.elementor-4639 .elementor-element.elementor-element-352a469e > .elementor-widget-container{margin:60px 0px 60px 0px;}}
+@media(max-width:767px) {.elementor-widget-heading .elementor-heading-title{line-height:var( --e-global-typography-primary-line-height );}.elementor-4639 .elementor-element.elementor-element-58204f26 .elementor-heading-title{font-size:38px;}.elementor-widget-image-gallery .gallery-item .gallery-caption{line-height:var( --e-global-typography-accent-line-height );}.elementor-4639 .elementor-element.elementor-element-352a469e > .elementor-widget-container{margin:50px 0px 0px 0px;}}
+.elementor-4639 .elementor-element.elementor-element-58204f26 .c-und:after {
+    width: 98%;
+    left: 2%;
+    background-image: url("/wp-content/uploads/2023/09/und.svg");
+}
+.elementor-4639 .elementor-element.elementor-element-352a469e {
+    user-select: none;
+    position: relative;
+}
+.elementor-4639 .elementor-element.elementor-element-352a469e .elementor-image-gallery {
+    display: flex;
+    flex-wrap: nowrap;
+	overflow: hidden;
+}
+.elementor-4639 .elementor-element.elementor-element-352a469e .gallery {
+	flex-shrink: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    gap: 64px;
+    cursor: grab;
+}
+.elementor-4639 .elementor-element.elementor-element-352a469e .gallery-item {
+    pointer-events: none;
+	max-width: none;
+	width: max-content;
+}
+.elementor-4639 .elementor-element.elementor-element-352a469e .gallery-item img {
+    height: 60px;   
+    width: auto;
+    object-fit: contain;
+    object-position: center center;
+}
+.elementor-4639 .elementor-element.elementor-element-352a469e:before, .elementor-4639 .elementor-element.elementor-element-352a469e:after {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 456px;
+    max-width: 25%;
+    z-index: 1;
+    pointer-events: none;
+}
+.elementor-4639 .elementor-element.elementor-element-352a469e:before {
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, #FFF 15%, rgba(255, 255, 255, 0.00) 100%);
+}
+.elementor-4639 .elementor-element.elementor-element-352a469e:after {
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(270deg, #FFF 15%, rgba(255, 255, 255, 0.00) 100%);
+}
+@media (max-width: 1024px) {
+    .elementor-4639 .elementor-element.elementor-element-352a469e .gallery {
+    	gap: 42px;
+    }
+    
+    .elementor-4639 .elementor-element.elementor-element-352a469e .gallery-item img {
+        height: 40px;   
+    }
+
+    
+    .elementor-4639 .elementor-element.elementor-element-352a469e:before, .elementor-4639 .elementor-element.elementor-element-352a469e:after { 
+        width: 200px;
+    }
+}
+@media (max-width: 767px) {
+    .elementor-4639 .elementor-element.elementor-element-352a469e .gallery {
+    	gap: 32px;
+    }
+    
+    .elementor-4639 .elementor-element.elementor-element-352a469e .gallery-item img {
+        height: 30px;   
+    }
+    
+    .elementor-4639 .elementor-element.elementor-element-352a469e:before, .elementor-4639 .elementor-element.elementor-element-352a469e:after { 
+        width: 60px;
+    }
+}
+}

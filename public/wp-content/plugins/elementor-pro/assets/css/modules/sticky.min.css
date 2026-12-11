@@ -1,0 +1,7 @@
+/* Copied from https://www.alliai.com/wp-content/plugins/elementor-pro/assets/css/modules/sticky.min.css by scripts/import-pages.mjs, scoped to the Elementor kit wrapper. */
+
+@scope (.elementor-kit-554) {
+.elementor-sticky--active {z-index:99}
+.elementor-sticky__spacer .e-n-menu .e-n-menu-content {display:none}
+.e-con.elementor-sticky--active {z-index:var(--z-index,99)}
+}

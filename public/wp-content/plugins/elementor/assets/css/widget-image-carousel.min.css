@@ -1,0 +1,8 @@
+/* Copied from https://www.alliai.com/wp-content/plugins/elementor/assets/css/widget-image-carousel.min.css by scripts/import-pages.mjs, scoped to the Elementor kit wrapper. */
+
+@scope (.elementor-kit-554) {
+.elementor-widget-image-carousel .swiper {position:static}
+.elementor-widget-image-carousel .swiper .swiper-slide figure {line-height:inherit}
+.elementor-widget-image-carousel .swiper-slide {text-align:center}
+.elementor-image-carousel-wrapper:not(.swiper-initialized) .swiper-slide {max-width:calc(100% / var(--e-image-carousel-slides-to-show, 3))}
+}

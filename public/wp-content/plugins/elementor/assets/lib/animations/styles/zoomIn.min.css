@@ -1,0 +1,5 @@
+/* Copied from https://www.alliai.com/wp-content/plugins/elementor/assets/lib/animations/styles/zoomIn.min.css by scripts/import-pages.mjs, scoped to the Elementor kit wrapper. */
+@keyframes zoomIn {0%{opacity:0;transform:scale3d(.3,.3,.3)}50%{opacity:1}}
+@scope (.elementor-kit-554) {
+.zoomIn {animation-name:zoomIn}
+}
