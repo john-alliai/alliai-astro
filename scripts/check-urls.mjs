@@ -26,3 +26,11 @@ if (missing.length) {
   process.exit(1);
 }
 console.log(`URL check: all ${paths.length - empty.size} WordPress URLs built.`);
+
+// Canonical tags must be the public URL: no .html, no trailing slash (except the home page).
+{
+  const { readFileSync } = await import('node:fs');
+  const bad = ['index', 'about', 'pricing', 'blog'].filter((f) => !/<link rel="canonical" href="https:\/\/www\.alliai\.com\/(?:[a-z-]+[a-z])?">/.test(readFileSync(`dist/${f}.html`, 'utf8')));
+  if (bad.length) { console.error(`Canonical check failed: ${bad.join(', ')}`); process.exit(1); }
+  console.log('Canonical check: OK.');
+}

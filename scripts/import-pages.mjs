@@ -85,6 +85,8 @@ function widget(w) {
     case 'spacer': case 'divider': case 'icon': return '';
     case 'template': return kids(box).map(render).join('');
     case 'html': return embed(box);
+    // Some funnel pages paste raw HTML (CSS and a HubSpot form) into a text editor widget.
+    case 'text-editor': return box.querySelector('style, script') ? embed(box) : clean(box);
     case 'heading': {
       const h = box.querySelector('.elementor-heading-title');
       const tag = /^H[1-6]$/.test(h?.tagName) ? h.tagName.toLowerCase() : 'p';
@@ -149,6 +151,8 @@ function embed(box) {
   }
   // A second <title> or meta tag in the body would confuse search engines.
   for (const el of Array.from(box.querySelectorAll('meta, title'))) el.remove();
+  // The live Cloudflare zone injects its bot-challenge script into some embeds. It is not page code.
+  for (const el of Array.from(box.querySelectorAll('script'))) if (el.textContent.includes('__CF$cv$params')) el.remove();
   let css = '';
   for (const st of Array.from(box.querySelectorAll('style'))) { css += st.textContent + '\n'; st.remove(); }
   const global = [], scoped = [];
@@ -222,7 +226,7 @@ for (const path of paths) {
   const noindex = Array.from(doc.querySelectorAll('meta[name="robots"]')).some((m) => /noindex/.test(m.getAttribute('content')));
   // Each top-level box becomes one section. A box that holds only custom-code widgets is
   // full width, as on the live site.
-  const onlyEmbeds = (el) => Array.from(el.querySelectorAll('[data-widget_type]')).every((w) => w.matches(HIDE) || /^html\./.test(w.getAttribute('data-widget_type')));
+  const onlyEmbeds = (el) => Array.from(el.querySelectorAll('[data-widget_type]')).every((w) => w.matches(HIDE) || /^html\./.test(w.getAttribute('data-widget_type')) || (/^text-editor\./.test(w.getAttribute('data-widget_type')) && w.querySelector('style, script')));
   let html = kids(root).map((el) => { const h = render(el).trim(); return !h ? '' : onlyEmbeds(el) ? h : `<section class="wrap block">${h}</section>`; }).filter(Boolean).join('\n');
   html = html.replace(/<p>\s*<\/p>/g, '');
   // The 35 MB original is over the 25 MiB Workers asset limit. The 2026/10 upload is the same video, smaller.

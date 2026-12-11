@@ -14,7 +14,9 @@ interface Props {
   bare?: boolean;
 }
 const { title, description = '', image, type = 'website', wide = false, noindex = false, bare = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// build.format 'file' makes the build-time pathname end in .html (and "/" is /index.html).
+// The public URL has no extension, so strip it.
+const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/', Astro.site);
 const ogImage = image ? new URL(image, Astro.site) : undefined;
 
 // Same menu as the WordPress header.
