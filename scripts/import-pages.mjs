@@ -1,6 +1,7 @@
 // One-time import of the Elementor pages into src/content/pages/<slug>.json.
 // Usage: node scripts/import-pages.mjs
-// Re-runnable: it overwrites src/content/pages and downloads missing images.
+// Re-runnable: it overwrites the pages it imports and downloads missing images. It keeps
+// the JSON of a page it skips, so a page that changes template on WordPress does not vanish.
 // It skips pages that have a hand-built .astro file in src/pages, and the paths in SKIP.
 //
 // How it works: it reads the live HTML (as a browser, because bots get a pre-rendered copy
@@ -8,7 +9,7 @@
 // "HTML" widgets (custom code: forms, calculators, embeds) are kept as they are.
 // ponytail: layout is simplified to stacked sections and column grids, and Elementor
 // background images are dropped. Rebuild a page by hand as .astro if it needs the full design.
-import { mkdir, writeFile, rm, access } from 'node:fs/promises';
+import { mkdir, writeFile, access } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import domino from '@mixmark-io/domino';
@@ -83,9 +84,7 @@ function widget(w) {
   switch (type) {
     case 'spacer': case 'divider': case 'icon': return '';
     case 'template': return kids(box).map(render).join('');
-    case 'html':
-      // Custom code from the page editor. jQuery is gone, so its ready() becomes a load listener.
-      return `<div class="raw">${localize(box.innerHTML).replace(/jQuery\(document\)\.ready\(/g, "window.addEventListener('load', ")}</div>`;
+    case 'html': return embed(box);
     case 'heading': {
       const h = box.querySelector('.elementor-heading-title');
       const tag = /^H[1-6]$/.test(h?.tagName) ? h.tagName.toLowerCase() : 'p';
@@ -123,6 +122,50 @@ function widget(w) {
   }
 }
 
+// Splits top-level CSS into [prelude, {body}] pairs, with brace matching.
+function cssBlocks(css) {
+  const out = [];
+  for (let i = 0, j; (j = css.indexOf('{', i)) >= 0; ) {
+    let depth = 1, k = j + 1;
+    for (; depth && k < css.length; k++) depth += css[k] === '{' ? 1 : css[k] === '}' ? -1 : 0;
+    out.push([css.slice(i, j).trim(), css.slice(j, k)]);
+    i = k;
+  }
+  return out;
+}
+
+// "HTML" widgets are custom code from the page editor (landing pages, forms, calculators).
+// They are kept as they are, like the homepage sections. Their CSS was written for one page and
+// styles html, body, h1, .wrap, and so on. A prelude-less @scope limits it to the .embed div,
+// so it cannot style the header, footer, or other pages. @keyframes, @property, @font-face, and
+// @import cannot be scoped and stay global. Rules for Elementor wrappers are dropped.
+// A canvas page is only its embed, as on WordPress, so its CSS stays unscoped: it styles the
+// page body and hides the chat widgets, as it does on the live site.
+let canvasPage = false;
+function embed(box) {
+  // Base.astro already loads Inter. Links for other font families stay.
+  for (const el of Array.from(box.querySelectorAll('link[href*="fonts.g"]'))) {
+    if (/family=Inter[:&]|^https:\/\/fonts\.g[a-z]+\.com\/?$/.test(el.getAttribute('href'))) el.remove();
+  }
+  // A second <title> or meta tag in the body would confuse search engines.
+  for (const el of Array.from(box.querySelectorAll('meta, title'))) el.remove();
+  let css = '';
+  for (const st of Array.from(box.querySelectorAll('style'))) { css += st.textContent + '\n'; st.remove(); }
+  const global = [], scoped = [];
+  for (const [pre, body] of cssBlocks(css.replace(/\/\*[\s\S]*?\*\//g, ''))) {
+    if (/^@(keyframes|-webkit-keyframes|property|font-face|import|charset)/.test(pre)) global.push(`${pre} ${body}`);
+    else if (/\.elementor|\.e-con|\.wp-|\.entry-content|\.site-main|\.page-content|#content\b/.test(pre)) continue;
+    else scoped.push(`${pre} ${body}`);
+  }
+  // Page-level selectors now mean the embed box.
+  const inner = scoped.join('\n').replace(/(^|[{},]\s*)(?:html\s+body|html|body|:root)(?=[\s,{:.\[>~+]|$)/gm, '$1:scope');
+  global.sort((a, b) => /^@(import|charset)/.test(b) - /^@(import|charset)/.test(a)); // @import must come first
+  const style = !css.trim() ? '' : canvasPage ? `<style>${css.trim()}</style>` : `<style>${global.join('\n')}\n@scope {\n${inner}\n}</style>`;
+  // jQuery is gone, so its ready() becomes a load listener.
+  const html = localize(box.innerHTML).replace(/jQuery\(document\)\.ready\(/g, "window.addEventListener('load', ").trim();
+  return `<div class="embed">${style}${html}</div>`;
+}
+
 const isWidget = (el) => el.hasAttribute('data-widget_type');
 const isBox = (el) => el.classList.contains('e-con') || el.classList.contains('elementor-column') || el.classList.contains('elementor-section');
 // The nearest widgets and layout boxes under an element.
@@ -149,7 +192,6 @@ function layout(el) {
 }
 
 const images = new Set();
-await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 const report = [];
 
@@ -157,11 +199,31 @@ for (const path of paths) {
   const r = await fetch(SITE + path, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(60_000) });
   if (!r.ok || new URL(r.url).pathname.replace(/\/$/, '') !== path) { report.push(`SKIPPED ${path}: HTTP ${r.status} at ${r.url}`); continue; }
   const doc = domino.createDocument(await r.text());
-  const root = doc.querySelector('[data-elementor-type="wp-page"]');
+  const canvas = doc.body.classList.contains('page-template-elementor_canvas');
+  canvasPage = canvas;
+  let root = doc.querySelector('[data-elementor-type="wp-page"]');
+  if (!root && canvas) {
+    // A canvas page with no Elementor data is raw HTML in the body: from its first <link> or
+    // <style> up to the WordPress footer scripts, which start at the speculation rules.
+    const parts = Array.from(doc.body.children);
+    const from = parts.findIndex((el) => /^(LINK|STYLE)$/.test(el.tagName));
+    const to = parts.findIndex((el) => el.getAttribute('type') === 'speculationrules');
+    if (from >= 0 && to > from) {
+      root = doc.createElement('div');
+      const w = root.appendChild(doc.createElement('div'));
+      w.setAttribute('data-widget_type', 'html.default');
+      for (const el of parts.slice(from, to)) w.appendChild(el);
+    }
+  }
   if (!root) { report.push(`SKIPPED ${path}: no Elementor body`); continue; }
+  // Read before render(): embed() removes meta tags that some embeds put in the body.
   const meta = (sel) => doc.querySelector(sel)?.getAttribute('content') ?? '';
-  // Each top-level box becomes one section.
-  let html = kids(root).map((el) => { const h = render(el).trim(); return h ? `<section class="wrap block">${h}</section>` : ''; }).filter(Boolean).join('\n');
+  const description = meta('meta[name="description"]') || meta('meta[property="og:description"]');
+  const noindex = Array.from(doc.querySelectorAll('meta[name="robots"]')).some((m) => /noindex/.test(m.getAttribute('content')));
+  // Each top-level box becomes one section. A box that holds only custom-code widgets is
+  // full width, as on the live site.
+  const onlyEmbeds = (el) => Array.from(el.querySelectorAll('[data-widget_type]')).every((w) => w.matches(HIDE) || /^html\./.test(w.getAttribute('data-widget_type')));
+  let html = kids(root).map((el) => { const h = render(el).trim(); return !h ? '' : onlyEmbeds(el) ? h : `<section class="wrap block">${h}</section>`; }).filter(Boolean).join('\n');
   html = html.replace(/<p>\s*<\/p>/g, '');
   // The 35 MB original is over the 25 MiB Workers asset limit. The 2026/10 upload is the same video, smaller.
   html = html.replaceAll('/2026/09/IMG_3134.mp4', '/2026/10/IMG_3134-1.mp4');
@@ -179,10 +241,11 @@ for (const path of paths) {
   if (image.startsWith('/wp-content/')) images.add(image);
   const data = {
     title: doc.title.trim(),
-    description: meta('meta[name="description"]') || meta('meta[property="og:description"]'),
+    description,
     path,
     ...(image && { image }),
-    noindex: Array.from(doc.querySelectorAll('meta[name="robots"]')).some((m) => /noindex/.test(m.getAttribute('content'))),
+    noindex,
+    ...(canvas && { canvas }),
     html,
   };
   const slug = path.slice(1).replace(/\//g, '--');

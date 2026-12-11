@@ -25,6 +25,8 @@ const pages = defineCollection({
     path: z.string().startsWith('/'),
     image: z.string().optional(),
     noindex: z.boolean(),
+    /** WordPress "Elementor Canvas" template: no site header or footer. */
+    canvas: z.boolean().default(false),
     html: z.string(),
   }),
 });
