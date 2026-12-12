@@ -6,7 +6,7 @@
 - Images referenced by posts and pages copied to `public/wp-content/uploads/` (same paths as WordPress).
 - Sitemap (`/sitemap-index.xml`), canonical, Open Graph, 404 page, RSS feed at `/feed`.
 - Site header and footer with the full WordPress menus (`src/layouts/Base.astro`).
-- Home and pricing rebuilt by hand (`src/pages/index.astro`, `src/pages/pricing.astro`).
+- Home rebuilt by hand (`src/pages/index.astro`). Pricing is imported as a native Elementor page, with its live animations.
 - The other 68 WordPress pages imported to `src/content/pages/*.json` (`node scripts/import-pages.mjs`), with the live design:
   - 26 embed pages (custom HTML widgets: landing, comparison, and funnel pages) are kept as-is, like the homepage
     sections: full width, with their CSS inside `@scope`. The 3 "Elementor Canvas" funnel pages have no site header or footer.
@@ -91,7 +91,7 @@
 - [x] `/agency-partner-application` — Agency Partner Application
 - [x] `/about` — About
 - [x] `/demo` — Demo
-- [x] `/pricing` — Pricing (`src/pages/pricing.astro`, same signup forms and price IDs)
+- [x] `/pricing` — Pricing (imported native Elementor page, same signup forms and price IDs)
 - [x] `/support` — Support (redirects to help.alliai.com)
 - [x] `/blog` — Updates (post list, `src/pages/blog.astro`)
 - [x] `/privacy-policy` — Privacy Policy

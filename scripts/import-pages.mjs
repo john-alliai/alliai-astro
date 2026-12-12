@@ -1,5 +1,5 @@
 // One-time import of the WordPress pages into src/content/pages/<slug>.json.
-// Usage: node scripts/import-pages.mjs
+// Usage: node scripts/import-pages.mjs [/path ...]   (no paths: every page)
 // Re-runnable: it overwrites the pages it imports and downloads missing files. It keeps
 // the JSON of a page it skips, so a page that changes template on WordPress does not vanish.
 // It skips pages that have a hand-built .astro file in src/pages, and the paths in SKIP.
@@ -35,11 +35,17 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 const attr = (s) => esc(s).replace(/"/g, '&quot;');
 const get = (url) => fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(60_000) });
 
+// Pages with no meta description on WordPress. Every page must have one (SEO).
+const DESCRIPTIONS = {
+  '/pricing': 'Alli AI pricing: Business, Agency, and Enterprise plans for AI search visibility and SEO automation. All plans include a 10 day free trial.',
+};
+
 const res = await fetch(`${SITE}/wp-json/wp/v2/pages?per_page=100&_fields=link`);
 if (!res.ok) throw new Error(`pages: HTTP ${res.status}`);
 const paths = (await res.json())
   .map((p) => new URL(p.link).pathname.replace(/\/$/, '') || '/')
-  .filter((p) => !SKIP.has(p) && !existsSync(`src/pages${p}.astro`));
+  .filter((p) => !SKIP.has(p) && !existsSync(`src/pages${p}.astro`))
+  .filter((p) => process.argv.length < 3 || process.argv.includes(p));
 
 async function replaceAsync(s, re, fn) {
   const parts = await Promise.all(Array.from(s.matchAll(re), (m) => fn(...m)));
@@ -216,7 +222,8 @@ for (const path of paths) {
   const canvas = doc.body.classList.contains('page-template-elementor_canvas');
   // Read before the page code is changed: some embeds put meta tags in the body.
   const meta = (sel) => doc.querySelector(sel)?.getAttribute('content') ?? '';
-  const description = meta('meta[name="description"]') || meta('meta[property="og:description"]');
+  const description = meta('meta[name="description"]') || meta('meta[property="og:description"]')
+    || DESCRIPTIONS[path];
   const noindex = Array.from(doc.querySelectorAll('meta[name="robots"]')).some((m) => /noindex/.test(m.getAttribute('content')));
   let root = doc.querySelector('[data-elementor-type="wp-page"]');
   let html, css;
