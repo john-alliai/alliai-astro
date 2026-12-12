@@ -30,7 +30,8 @@ node scripts/import-pages.mjs  # re-import Elementor pages (overwrites src/conte
 - `src/content/pages/*.json` — Elementor pages imported as HTML (`html` field). To rebuild one by hand, add `src/pages/<path>.astro` and delete its JSON file.
   Custom HTML widgets are kept as-is in `<div class="embed">` with their CSS in `@scope`. `canvas: true` pages have no header or footer.
   Native Elementor pages keep their markup. Their `css` field lists Elementor stylesheets copied to `public/wp-content/`, scoped to the kit wrapper div.
-- `src/pages/index.astro` — the hand-built homepage. Shared parts: `src/components/Testimonials.astro`, `src/data/logos.ts`.
+- `src/pages/index.astro` — the hand-built homepage. Its testimonials are the shared Elementor template `src/templates/4601.html`.
+- `src/templates/<id>.html` — Elementor templates (testimonials, "As Seen On", ...) that many pages share, written by the page importer. Imported pages hold a `<!--template:<id>-->` marker, and `src/pages/[...path].astro` puts the file there. Edit the file once to change every page.
 - `src/home/*.html`, `src/home/home.css` — the animated homepage sections, ported as-is from the live WordPress embed. `home.css` is wrapped in `@scope (.alli-homepage)` so it cannot style other pages.
 - `src/components/Tracking.astro`, `TrackingFooter.astro` — VWO, Segment, GTM, Reditus, Alli AI widget, UTM cookie. Copied as-is from WordPress.
 - `scripts/import-wordpress.mjs`, `scripts/import-pages.mjs` — the one-time imports.

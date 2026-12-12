@@ -26,11 +26,18 @@ const props = Astro.props as Props;
 const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });
 const post = 'post' in props ? props.post : undefined;
 const { Content } = post ? await render(post) : { Content: undefined };
+// Elementor templates shared by many pages (see scripts/import-pages.mjs).
+const templates = import.meta.glob<string>('../templates/*.html', { query: '?raw', import: 'default', eager: true });
+const html = 'page' in props ? props.page.data.html.replace(/<!--template:(\d+)-->/g, (_, id) => {
+  const t = templates[`../templates/${id}.html`];
+  if (t === undefined) throw new Error(`Missing src/templates/${id}.html: run scripts/import-pages.mjs`);
+  return t;
+}) : '';
 ---
 
 {'page' in props ? (
   <Base wide title={props.page.data.title} description={props.page.data.description} image={props.page.data.image} noindex={props.page.data.noindex} bare={props.page.data.canvas} styles={props.page.data.css}>
-    {props.page.data.css.length ? <Fragment set:html={props.page.data.html} /> : <div class="page" set:html={props.page.data.html} />}
+    {props.page.data.css.length ? <Fragment set:html={html} /> : <div class="page" set:html={html} />}
   </Base>
 ) : post && Content ? (
   <Base title={post.data.title} description={post.data.description} image={post.data.image} type="article">

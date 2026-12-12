@@ -204,6 +204,15 @@ async function native(doc, root) {
     const label = box.querySelector('button .elementor-button-text')?.textContent.trim() || 'Contact us';
     box.innerHTML = `<div class="elementor-button-wrapper"><a class="elementor-button" href="/contact"><span class="elementor-button-text">${esc(label)}</span></a></div><!-- FORM -->`;
   }
+  // Saved Elementor templates (testimonials, "As Seen On", ...) are shared by many pages on
+  // WordPress. Each is written once to src/templates/<id>.html. The page keeps a marker that
+  // src/pages/[...path].astro replaces. WordPress sets loading="lazy" by position on the page,
+  // so it is set on every image here to keep one copy.
+  for (const t of Array.from(root.querySelectorAll('.elementor-widget-template [data-elementor-post-type="elementor_library"]'))) {
+    for (const img of Array.from(t.querySelectorAll('img'))) img.setAttribute('loading', 'lazy');
+    templates.set(t.getAttribute('data-elementor-id'), localize(t.outerHTML));
+    t.replaceWith(doc.createComment(`template:${t.getAttribute('data-elementor-id')}`));
+  }
   // The body classes that Elementor CSS depends on (kit, page id) go on the wrapper.
   const classes = Array.from(doc.body.classList).filter((c) => /^elementor-/.test(c)).join(' ');
   const html = `${jquery ? `<script src="${JQUERY}"></script>` : ''}<div class="${classes}">${localize(root.outerHTML)}</div>${compare}`;
@@ -214,6 +223,8 @@ async function native(doc, root) {
 const isEmbed = (w) => /^html\./.test(w.getAttribute('data-widget_type')) || (/^text-editor\./.test(w.getAttribute('data-widget_type')) && w.querySelector('style, script'));
 await mkdir(OUT, { recursive: true });
 const report = [];
+const templates = new Map();
+const UPLOAD = /["'(\s,](\/wp-content\/uploads\/[^\s"'()<>?#,]+)/g;
 
 for (const path of paths) {
   const r = await get(SITE + path);
@@ -223,7 +234,7 @@ for (const path of paths) {
   // Read before the page code is changed: some embeds put meta tags in the body.
   const meta = (sel) => doc.querySelector(sel)?.getAttribute('content') ?? '';
   const description = meta('meta[name="description"]') || meta('meta[property="og:description"]')
-    || DESCRIPTIONS[path];
+    || DESCRIPTIONS[path] || '';
   const noindex = Array.from(doc.querySelectorAll('meta[name="robots"]')).some((m) => /noindex/.test(m.getAttribute('content')));
   let root = doc.querySelector('[data-elementor-type="wp-page"]');
   let html, css;
@@ -257,7 +268,7 @@ for (const path of paths) {
     await writeFile(`public${url}`, Buffer.from(b64, 'base64'));
     return url;
   });
-  for (const m of html.matchAll(/["'(\s,](\/wp-content\/uploads\/[^\s"'()<>?#,]+)/g)) files.add(m[1]);
+  for (const m of html.matchAll(UPLOAD)) files.add(m[1]);
   const image = localize(meta('meta[property="og:image"]'));
   if (image.startsWith('/wp-content/')) files.add(image);
   const data = {
@@ -275,6 +286,12 @@ for (const path of paths) {
   report.push(`${path}  ${css ? 'native' : 'embed'}  ${Math.round(html.length / 1000)}k${noindex ? '  noindex' : ''}${html.includes('<!-- FORM -->') ? '  ELEMENTOR FORM' : ''}${description ? '' : '  no description'}`);
 }
 console.log(report.join('\n'));
+await mkdir('src/templates', { recursive: true });
+for (const [id, html] of templates) {
+  await writeFile(`src/templates/${id}.html`, html + '\n');
+  for (const m of html.matchAll(UPLOAD)) files.add(m[1]);
+}
+console.log(`Templates: ${[...templates.keys()].join(', ')}`);
 
 // Download files that are not on disk yet. 8 at a time.
 const queue = [...files].filter((p) => !p.endsWith('/2026/09/IMG_3134.mp4')).map((p) => p.replace(/&amp;/g, '&'));

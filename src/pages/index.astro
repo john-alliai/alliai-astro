@@ -2,11 +2,11 @@
 // Home page. The animated sections are the live WordPress homepage embed ("alli-homepage"),
 // ported as-is into src/home/ (HTML) and src/home/home.css (scoped styles and keyframes).
 // To change a section, edit its file in src/home/. The other sections are built here.
-// ponytail: the testimonials use the shared component, not the live masonry layout,
-// and the "Ask ChatGPT about us" pop-up is not rebuilt.
+// The testimonials are the Elementor template shared with other pages (src/templates/4601.html).
+// ponytail: the "Ask ChatGPT about us" pop-up is not rebuilt.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Testimonials from '../components/Testimonials.astro';
+import testimonials from '../templates/4601.html?raw';
 import { press } from '../data/logos';
 import '../home/home.css';
 import hero from '../home/hero.html?raw';
@@ -35,6 +35,17 @@ const cases = [
 ];
 
 const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
+
+// The testimonials section is the Elementor template shared with 22 other pages (src/templates/).
+// These are the stylesheets it needs, as on the live homepage.
+const E = '/wp-content/plugins/elementor/assets/css';
+const C = '/wp-content/uploads/elementor/css';
+const styles = [
+  '/wp-content/themes/hello-elementor/assets/css/reset.css', `${E}/frontend.min.css`, `${C}/post-554.css`,
+  `${E}/widget-heading.min.css`, `${E}/widget-icon-list.min.css`, `${E}/widget-image-gallery.min.css`, `${E}/widget-testimonial.min.css`,
+  // ponytail: the inline-<hash> name changes if the WordPress head CSS changes. Update it after a re-import.
+  `${C}/base-desktop.css`, `${C}/base-mobile.css`, `${C}/post-4601.css`, `${C}/inline-055ce943.css`,
+];
 ---
 
 <Base
@@ -42,6 +53,7 @@ const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
   title="Alli AI – AI Search Visibility Platform & AEO/GEO/SEO Automation"
   description="Optimize your SEO with Alli AI's automated tools for modern web frameworks, ensuring visibility across all search platforms."
   image="/wp-content/uploads/2026/03/Alli-AI-Social-Share-Image-1.png"
+  styles={styles}
 >
   <Fragment set:html={hero} />
 
@@ -71,7 +83,8 @@ const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
   </section>
 
   <!-- Testimonials -->
-  <Testimonials />
+  <script is:inline src="/wp-includes/js/jquery/jquery.min.js"></script>
+  <div class="elementor-default elementor-kit-554" set:html={testimonials} />
 
   <!-- Mission -->
   <section class="wrap section split mission">

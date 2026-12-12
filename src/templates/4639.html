@@ -1,0 +1,241 @@
+<div data-elementor-type="container" data-elementor-id="4639" class="elementor elementor-4639" data-elementor-settings="{&quot;ha_cmc_init_switcher&quot;:&quot;no&quot;}" data-elementor-post-type="elementor_library">
+				<div class="elementor-element elementor-element-52c5f1b1 e-con-full e-flex e-con e-parent" data-id="52c5f1b1" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-58204f26 elementor-widget elementor-widget-heading" data-id="58204f26" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default"><span class="c-und">As Seen On</span></h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-5299ebe5 elementor-widget elementor-widget-html" data-id="5299ebe5" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<script>
+jQuery(document).ready(function($) {
+	const marqueeBoxes = document.querySelectorAll(".marquee-logos .elementor-image-gallery");
+	marqueeBoxes.forEach(marqueeBox => {
+		if (marqueeBox) {
+		    const assetsSelector = ".gallery-item";
+			const box = marqueeBox.querySelector(".gallery");
+			let assets = Array.from(box.querySelectorAll(assetsSelector));
+			let x = 0;
+			const speed = 1;
+			let dragSpeed = 0;
+			let isDragging = false;
+			let dragXStart = 0;
+			let dragYStart = 0;
+			let ticking = false;
+			let loop = 0;
+
+
+			function setup() {
+				const marqueeBoxWidth = marqueeBox.offsetWidth;
+				const boxWidth = box.offsetWidth;
+				const repeatCount = roundToHalfOrInteger(marqueeBoxWidth / boxWidth);
+				const count = assets.length;
+				const fullRepeats = Math.floor(repeatCount);
+				const halfRepeat = repeatCount - fullRepeats;
+
+				for (let i = 0; i < count * fullRepeats; i++) {
+					const clonedImg = assets[i % count].cloneNode(true);
+					box.appendChild(clonedImg);
+				}
+
+				for (let i = 0; i < Math.ceil(count * halfRepeat); i++) {
+					const clonedImg = assets[i % count].cloneNode(true);
+					box.appendChild(clonedImg);
+				}
+
+				const nRepeat = assets.length;
+				assets = Array.from(box.querySelectorAll(assetsSelector));
+				loop = assets[nRepeat].offsetLeft - box.offsetLeft;
+			}
+
+			let isIntersecting = false;
+			const observer = new IntersectionObserver(entries => {
+				entries.forEach(entry => {
+					if (entry.isIntersecting && !isIntersecting) {
+						isIntersecting = true;
+						init();
+					}
+				}
+				);
+			}, {
+				root: null,
+				rootMargin: '150px 0px 150px 0px'
+			});
+
+			observer.observe(box);
+
+			function tick() {
+				x += speed;
+				x += dragSpeed;
+				dragSpeed *= 0.92;
+				if (x >= loop) {
+					x = 1;
+				} else if (x < 1) {
+					x = loop;
+				}
+				box.style.transform = `translate3d(${-x}px, 0, 0)`;
+				if (ticking) {
+					requestAnimationFrame(tick);
+				}
+			}
+
+			function roundToHalfOrInteger(number) {
+				const rounded = Math.round(number);
+				const remainder = number - rounded;
+
+				if (remainder <= 0.1) {
+					return rounded;
+				} else if (remainder <= 0.75) {
+					return rounded + 0.5;
+				} else {
+					return rounded + 1;
+				}
+			}
+
+			function onDragStart(t) {
+				isDragging = true;
+				const e = t.touches;
+				dragXStart = e ? e[0].clientX : t.clientX;
+				dragYStart = e ? e[0].clientY : t.clientY;
+				box.style.cursor = 'grabbing';
+			}
+
+			function onDragEnd() {
+				isDragging = false;
+				box.style.cursor = '';
+			}
+
+			function onDrag(t) {
+				if (isDragging) {
+					const c = t.touches ? t.touches[0].clientX : t.clientX;
+					const l = t.touches ? t.touches[0].clientY : t.clientY;
+					if (Math.abs(dragYStart - l) > 5) {
+						t.preventDefault();
+					}
+					dragSpeed = dragXStart - c;
+					dragXStart = c;
+				}
+			}
+
+			function attachEventListeners() {
+				box.addEventListener('mousedown', onDragStart);
+				box.addEventListener('mouseup', onDragEnd);
+				box.addEventListener('mouseout', onDragEnd);
+				box.addEventListener('mousemove', onDrag);
+				box.addEventListener('touchstart', onDragStart);
+				box.addEventListener('touchend', onDragEnd);
+				box.addEventListener('touchmove', onDrag);
+			}
+
+			function init() {
+				let loadedImagesCount = 0;
+				let assetsLoaded = false;
+				for (let i = 0; i < assets.length; i++) {
+					const asset = assets[i].tagName === 'IMG' ? assets[i] : assets[i].querySelector('img');
+					if (assets[0] && assets[0].tagName === 'IMG') {
+						asset.removeAttribute("loading");
+						if (asset.complete && asset.naturalWidth !== 0) {
+							checkAllImagesLoaded();
+						} else {
+							asset.addEventListener('load', checkAllImagesLoaded);
+							asset.addEventListener('error', checkAllImagesLoaded);
+						}
+					} else {
+						asset.removeAttribute("loading");
+						if (asset.complete && asset.naturalWidth !== 0) {
+							checkAllImagesLoaded();
+						} else {
+							asset.addEventListener('load', checkAllImagesLoaded);
+							asset.addEventListener('error', checkAllImagesLoaded);
+						}
+					}
+				}
+
+				function checkAllImagesLoaded() {
+					loadedImagesCount++;
+					if (loadedImagesCount === assets.length && !assetsLoaded) {
+						assetsLoaded = true;
+						setup();
+						x = 1;
+						ticking = true;
+						attachEventListeners();
+						tick();
+					}
+				}
+
+			}
+
+		}
+	});
+});
+</script>				</div>
+				</div>
+				<div class="elementor-element elementor-element-352a469e marquee-logos elementor-widget elementor-widget-image-gallery" data-id="352a469e" data-element_type="widget" data-e-type="widget" data-widget_type="image-gallery.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-image-gallery">
+			<div id="gallery-1" class="gallery galleryid-5440 gallery-columns-4 gallery-size-full"><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="263" height="60" src="/wp-content/uploads/2023/09/Logo-Saas.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="240" height="40" src="/wp-content/uploads/2023/10/Logo-howtogeek.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="154" height="40" src="/wp-content/uploads/2023/10/Logo-Forbes.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="69" height="60" src="/wp-content/uploads/2023/09/logo6.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="292" height="60" src="/wp-content/uploads/2023/09/logo5.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="277" height="60" src="/wp-content/uploads/2023/09/logo4.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="256" height="60" src="/wp-content/uploads/2023/09/logo3.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="188" height="60" src="/wp-content/uploads/2023/09/logo2.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="139" height="60" src="/wp-content/uploads/2023/09/logo1.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="188" height="25" src="/wp-content/uploads/2024/09/backlinko-gs.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="244" height="60" src="/wp-content/uploads/2024/09/clickup-gs-1.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="193" height="65" src="/wp-content/uploads/2024/09/dorik-gs-1.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="230" height="60" src="/wp-content/uploads/2024/09/HubSpot-Logo-gs-1.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="274" height="60" src="/wp-content/uploads/2024/09/influencer-hub-gs-1.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="278" height="60" src="/wp-content/uploads/2024/09/Jasper-gs-1.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="130" height="60" src="/wp-content/uploads/2024/09/logotransparent-header-dark-gs-1.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="239" height="60" src="/wp-content/uploads/2024/09/webfx-logo-gs-1.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="193" height="60" src="/wp-content/uploads/2024/09/Wordlift-gs-1.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="426" height="60" src="/wp-content/uploads/2024/09/yahoo-gs-1.svg" class="attachment-full size-full" alt="">
+			</div></figure><figure class="gallery-item">
+			<div class="gallery-icon landscape">
+				<img loading="lazy" decoding="async" width="832" height="60" src="/wp-content/uploads/2024/09/exploding-topics-gs-2.svg" class="attachment-full size-full" alt="">
+			</div></figure>
+		</div>
+		</div>
+						</div>
+				</div>
+				</div>
+				</div>
