@@ -37,7 +37,70 @@ const get = (url) => fetch(url, { headers: { 'user-agent': UA }, signal: AbortSi
 
 // Pages with no meta description on WordPress. Every page must have one (SEO).
 const DESCRIPTIONS = {
-  '/pricing': 'Alli AI pricing: Business, Agency, and Enterprise plans for AI search visibility and SEO automation. All plans include a 10 day free trial.',
+  '/about':
+    "Alli AI automates SEO at scale for agencies and in-house teams. Learn who we are and why we built software that deploys optimizations on 13K sites.",
+  '/aeo-playbook':
+    "Get the free 6-step AEO playbook that took our AI search visits from 24,805 to 65,700 a month in 4 months. Sent to your inbox.",
+  '/aeo-playbook-thank-you':
+    "Your free 6-step AEO playbook is on its way. Want us to do all 6 steps for you? Book a free 20-minute call with Alli AI.",
+  '/affiliates':
+    "Join the Alli AI affiliate program. Earn 30% recurring commission for 24 months on every customer you refer to AI search visibility and SEO automation.",
+  '/affiliates-assets':
+    "Alli AI affiliate assets: tutorial videos and pre-approved graphics for ads, banners, and blog posts to share Alli AI with your audience.",
+  '/agency-partner-application':
+    "Alli AI Agency and Enterprise subscribers can apply to the Agency Partner Program and get listed as an agency partner on our website.",
+  '/agency-partners':
+    "Find an Alli AI agency partner. These agencies use Alli AI to automate SEO and AI search visibility for their clients.",
+  '/agency-platform-book':
+    "Pick a time for a 30-minute walk-through of your own branded AEO/SEO platform with the Alli AI team.",
+  '/agency-platform-booked':
+    "Your Alli AI platform call is booked. Check your email for the invite, and help us prepare your platform before the call.",
+  '/ai-search-platform-offer':
+    "Launch your agency's own branded AEO/SEO platform this week. See how on a free 30-minute call with Alli AI.",
+  '/ai-seo-software':
+    "Alli AI is AI SEO software that deploys fixes, not only recommendations. Ship optimizations live across thousands of pages in under 60 seconds.",
+  '/ai-transparency':
+    "How Alli AI uses third-party AI services such as OpenAI, Anthropic, and Google, and how we protect your data when we generate or optimize content.",
+  '/autopto-flow-qualification':
+    "Answer four quick questions about how your agency sells and keeps clients, and Alli AI shapes your white-label AEO/SEO platform around it.",
+  '/careers':
+    "Work at Alli AI. Join a driven team that changes how agencies and teams do SEO. See our benefits and current job openings.",
+  '/contact':
+    "Contact Alli AI about sales, support, or anything else. Use the form or the chat, and we reply within one business day.",
+  '/cost-saving-calculator':
+    "Estimate how much time and money your company can save on SEO with Alli AI automation. Based on SEO industry averages and our usage data.",
+  '/crawler':
+    "Information about the Alli AI web crawler: what it is, why it crawls websites, and its user-agent details.",
+  '/demo':
+    "Book a demo of Alli AI and see how it automates SEO and AI search visibility for your website or agency.",
+  '/demo-reminder':
+    "Add your phone number and Alli AI sends you a text reminder before your demo call.",
+  '/faq':
+    "Answers to frequently asked questions about Alli AI: setup, recommendations, SEO automation, billing, and support.",
+  '/media-kit':
+    "The Alli AI media kit: boilerplate copy, brand assets, original research, headshots, and direct access to founder Kyle Duck.",
+  '/new-autopto-flow-thank-you':
+    "Check your inbox for the link to launch your branded AEO/SEO platform. The link is valid for 24 hours, or book a 15-minute launch session.",
+  '/partnership':
+    "Launch your own white-label SEO platform with Alli AI. Your branding, fully managed infrastructure, no development, live in 2 to 4 weeks.",
+  '/partnership-call':
+    "Schedule a call with Alli AI about a white-label SEO platform partnership.",
+  '/premium-support':
+    "Book a one-on-one Alli AI premium support session, or call us at +1-888-900-9638.",
+  '/pricing':
+    "Alli AI pricing: Business, Agency, and Enterprise plans for AI search visibility and SEO automation. All plans include a 10 day free trial.",
+  '/privacy-policy':
+    "Read the Alli AI privacy policy: the information we collect, how we collect it, and how we use, hold, and disclose it.",
+  '/reviews':
+    "Read what customers say about Alli AI and how it helped their SEO. Reviews from agencies, businesses, and SEO teams.",
+  '/terms-of-service':
+    "The Alli AI terms of use, including the terms for our text message programs.",
+  '/thank-you':
+    "You are in. Check your inbox for the one-click link to set up your Alli AI preview platform, or book a 15-minute launch session.",
+  '/thank-you-demo':
+    "Thank you for your interest in Alli AI. Pick a time for your demo call, and see how Alli AI automates SEO and AI search visibility.",
+  '/wordpress-plugin':
+    "The Alli AI Visibility Engine plugin for WordPress serves pre-rendered HTML to GPTBot, ClaudeBot, PerplexityBot, and 50+ AI crawlers.",
 };
 
 const res = await fetch(`${SITE}/wp-json/wp/v2/pages?per_page=100&_fields=link`);

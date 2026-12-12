@@ -49,7 +49,7 @@ const html = 'page' in props ? props.page.data.html.replace(/<!--template:(\d+)-
     </article>
   </Base>
 ) : 'category' in props && (
-  <Base title={`${props.category.name} | Alli AI`} description={props.category.description}>
+  <Base title={`${props.category.name} | Alli AI`} description={props.category.description || `${props.category.name}: articles from the Alli AI blog about SEO, AI search visibility, and SEO automation.`}>
     <h1>{props.category.name}</h1>
     {props.category.description && <p>{props.category.description}</p>}
     <PostList posts={props.posts} />

@@ -1,6 +1,6 @@
 {
  "title": "Crawler – Alli AI",
- "description": "",
+ "description": "Information about the Alli AI web crawler: what it is, why it crawls websites, and its user-agent details.",
  "path": "/crawler",
  "noindex": false,
  "css": [

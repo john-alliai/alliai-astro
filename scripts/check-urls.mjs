@@ -13,7 +13,7 @@ for (const f of await readdir('src/content/pages')) {
   paths.push(JSON.parse(await readFile(`src/content/pages/${f}`, 'utf8')).path);
 }
 // Hand-built pages. dist/index.html is the home page.
-paths.push('/index', '/pricing', '/blog', '/404');
+paths.push('/index', '/blog', '/404');
 // Categories with zero posts have no page on WordPress either.
 const empty = new Set(['/new']);
 const missing = [];
@@ -33,4 +33,12 @@ console.log(`URL check: all ${paths.length - empty.size} WordPress URLs built.`)
   const bad = ['index', 'about', 'pricing', 'blog'].filter((f) => !/<link rel="canonical" href="https:\/\/www\.alliai\.com\/(?:[a-z-]+[a-z])?">/.test(readFileSync(`dist/${f}.html`, 'utf8')));
   if (bad.length) { console.error(`Canonical check failed: ${bad.join(', ')}`); process.exit(1); }
   console.log('Canonical check: OK.');
+}
+
+// Every page needs a meta description (SEO).
+{
+  const { readFileSync } = await import('node:fs');
+  const bad = paths.filter((p) => !empty.has(p) && !/<meta name="description" content="[^"]/.test(readFileSync(`dist${p}.html`, 'utf8')));
+  if (bad.length) { console.error(`Description check failed:\n${bad.join('\n')}`); process.exit(1); }
+  console.log('Description check: OK.');
 }

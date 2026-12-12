@@ -1,6 +1,6 @@
 {
  "title": "Wordpress Plugin – Alli AI",
- "description": "",
+ "description": "The Alli AI Visibility Engine plugin for WordPress serves pre-rendered HTML to GPTBot, ClaudeBot, PerplexityBot, and 50+ AI crawlers.",
  "path": "/wordpress-plugin",
  "noindex": false,
  "css": [
