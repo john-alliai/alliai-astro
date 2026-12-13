@@ -1,0 +1,77 @@
+{
+  "title": "Contact – Alli AI",
+  "description": "Contact Alli AI about sales, support, or anything else. Use the form or the chat, and we reply within one business day.",
+  "path": "/contact",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "The only SEO tool your team will need",
+        "tone": "green"
+      },
+      "title": "Get in Touch *with US*",
+      "text": "Use the form below to get in touch with us about sales, support or whatever. For support, you can also use the chat on the bottom right. We typically reply within one business day.",
+      "buttons": [
+        {
+          "label": "Start a Free Trial",
+          "href": "/pricing",
+          "style": "primary"
+        }
+      ],
+      "logos": {
+        "title": "Used by 20k+ companies",
+        "rating": true,
+        "images": [
+          {
+            "src": "../../assets/uploads/2023/09/getapp.svg",
+            "alt": "GetApp"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/capterra.svg",
+            "alt": "Capterra"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/crowd.svg",
+            "alt": "G2 Crowd"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/facebook.svg",
+            "alt": "Facebook"
+          }
+        ]
+      }
+    },
+    {
+      "type": "embed",
+      "title": "Send us a message",
+      "html": "<script charset=\"utf-8\" src=\"https://js.hsforms.net/forms/embed/v2.js\"></script>\n<script>hbspt.forms.create({ region: \"na1\", portalId: \"23539997\", formId: \"5ae1524a-7d4a-4b67-ad44-6f41b575316f\" });</script>"
+    },
+    {
+      "type": "image",
+      "src": "../../assets/uploads/2022/08/cms_compatible-a729238301d990d96c2505a6bc7d30812904cd7eaadc9a061f4af978050c47c9.webp",
+      "alt": "Alli AI works with WordPress, Shopify, Wix, Squarespace, Webflow, and any other CMS"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Used by More Than 10K Companies",
+        "tone": "yellow"
+      },
+      "title": "The World’s Only OnPage Automation Software",
+      "text": "Built to plug into any CMS or system and bulk optimize every piece of code on your website.",
+      "buttons": [
+        {
+          "label": "Start a Free Trial",
+          "href": "/pricing",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

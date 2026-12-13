@@ -1,0 +1,322 @@
+---
+// AI Search Revenue Impact Calculator. The calculator is a hand-written widget ported from WordPress as-is.
+import Landing from '../layouts/Landing.astro';
+import Hero from '../components/sections/Hero.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import AsSeenOn from '../components/sections/AsSeenOn.astro';
+import Cta from '../components/sections/Cta.astro';
+import { reviewLogos } from '../data/review-logos';
+---
+<Landing title="AI Search Revenue Impact Calculator – Alli AI" description="Calculate how much revenue you're missing from the rapidly growing AI search market.">
+  <Hero badge={{ text: "Discover your AI search revenue gap", tone: 'green' }} title="*AI Search*\\nRevenue Impact Calculator" text="Use our calculator below to discover how much revenue you're losing \nbecause ChatGPT and Perplexity can't see your website. Our projections \nare based on 2025 AI search adoption data, industry specific traffic \npatterns, and real time growth metrics. Calculate your invisible losses \nand see how Alli AI's visibility engine can capture your share of the \nAI search revolution!" buttons={[]} logos={reviewLogos} />
+  <section class="p-ai-search-impact-calculator">
+<!-- AI Search Revenue Loss Calculator -->
+<div class="ai-calculator-container" style="max-width: 1200px; margin: 0 auto; background: #ffffff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; font-family: var(--font), sans-serif;">
+    
+    <div class="calculator-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem;">
+      
+      <!-- Input Section -->
+      <div class="input-section" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <h3 style="font-size: 1.5rem; font-weight: 600; margin: 0; color: #060606;">Your Business Metrics</h3>
+        
+        <!-- Monthly Traffic -->
+        <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="traffic" style="font-size: 1rem; font-weight: 500; color: #626262;">
+            Monthly Traffic: <span class="slider-value" id="traffic-value">10,000</span>
+          </label>
+          <input type="range" id="traffic" min="1000" max="1000000" value="10000" step="1000" style="width: 100%; height: 6px; background: #e2e8f0; border-radius: 3px; outline: none;">
+        </div>
+        
+        <!-- Conversion Rate -->
+        <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="conversion" style="font-size: 1rem; font-weight: 500; color: #626262;">
+            Conversion Rate: <span class="slider-value" id="conversion-value">2.0%</span>
+          </label>
+          <input type="range" id="conversion" min="0.5" max="10" value="2" step="0.1" style="width: 100%; height: 6px; background: #e2e8f0; border-radius: 3px; outline: none;">
+        </div>
+        
+        <!-- Average Conversion Value -->
+        <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="aov" style="font-size: 1rem; font-weight: 500; color: #626262;">
+            Average Conversion Value: $<span class="slider-value" id="aov-value">150</span>
+          </label>
+          <input type="range" id="aov" min="10" max="5000" value="150" step="10" style="width: 100%; height: 6px; background: #e2e8f0; border-radius: 3px; outline: none;">
+        </div>
+        
+        <!-- Industry Type -->
+        <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="industry" style="font-size: 1rem; font-weight: 500; color: #626262;">Industry Type</label>
+          <select id="industry" style="padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 1rem; background: white;">
+            <option value="agency">Agency/Marketing</option>
+            <option value="saas" selected="">B2B SaaS</option>
+            <option value="content">Content &amp; Publishing</option>
+            <option value="ecommerce">E-commerce</option>
+            <option value="finance">Finance &amp; Insurance</option>
+            <option value="health">Healthcare</option>
+            <option value="local">Local Services</option>
+            <option value="travel">Travel &amp; Hospitality</option>
+          </select>
+        </div>
+        
+        <!-- Technical Issues -->
+        <div class="input-group" style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <label style="font-size: 1rem; font-weight: 500; color: #626262;">Technical Issues (Check all that apply)</label>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <input type="checkbox" id="js-heavy" checked="" style="width: 18px; height: 18px;">
+              <span style="font-size: 0.9rem; color: #626262;">JavaScript-heavy site (React/Vue/Angular)</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <input type="checkbox" id="slow-load" checked="" style="width: 18px; height: 18px;">
+              <span style="font-size: 0.9rem; color: #626262;">Load time &gt; 3 seconds</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <input type="checkbox" id="no-schema" checked="" style="width: 18px; height: 18px;">
+              <span style="font-size: 0.9rem; color: #626262;">No structured data/schema</span>
+            </label>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Output Section -->
+      <div class="output-section" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        
+        <!-- Current Loss -->
+        <div class="result-card" style="background: #fef2f2; border-radius: 12px; padding: 1.5rem; border-left: 4px solid #ef4444;">
+          <h4 style="margin: 0 0 0.5rem; color: #991b1b; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">Current Monthly Loss</h4>
+          <div id="current-loss" style="font-size: 2.5rem; font-weight: 700; color: #dc2626;">$0</div>
+          <p style="margin: 0.5rem 0 0; color: #7f1d1d; font-size: 0.875rem;">From AI search invisibility</p>
+        </div>
+        
+        
+        <!-- Annual Loss Projection -->
+        <div class="result-card" style="background: #f8fafc; border-radius: 12px; padding: 2rem; text-align: center;">
+          <p style="margin: 0; color: #626262;">Annual Revenue Loss</p>
+          <div id="annual-loss" style="font-size: 3rem; font-weight: 600; color: #397dea; margin-top: 0.5rem;">$0</div>
+          <div style="font-size: 1rem; color: #626262; margin-top: 0.25rem;">per year</div>
+        </div>
+        
+        <!-- CTA Button -->
+        <a href="/ai-search-visibility-engine" style="text-decoration: none;">
+          <button style="width: 100%; padding: 1rem; background: #397dea; color: white; border: none; border-radius: 8px; font-size: 1.125rem; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+            Fix My AI Visibility Now →
+          </button>
+        </a>
+      </div>
+    </div>
+  
+    <!-- Info Section -->
+    <div class="info-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; padding: 2rem; background: #f8fafc; border-top: 1px solid #e2e8f0;">
+      
+      <div class="info-card">
+        <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; color: #060606;">The AI Search Reality</h3>
+        <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem;">
+          <li style="font-size: 0.875rem; color: #626262;">📈 AI search traffic growing 130% every 6 months</li>
+          <li style="font-size: 0.875rem; color: #626262;">🔍 1.24% of organic traffic now comes from AI</li>
+          <li style="font-size: 0.875rem; color: #626262;">🎯 58% of consumers use ChatGPT for discovery</li>
+        </ul>
+      </div>
+      
+      <div class="info-card">
+        <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; color: #060606;">Industry Leaders</h3>
+        <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem;">
+          <li style="font-size: 0.875rem; color: #626262;">✈️ Travel sees 1.5x higher AI referrals</li>
+          <li style="font-size: 0.875rem; color: #626262;">💰 Finance leads in ChatGPT adoption</li>
+          <li style="font-size: 0.875rem; color: #626262;">🛒 E-commerce: 20% use Perplexity</li>
+        </ul>
+      </div>
+      
+      <div class="info-card">
+        <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; color: #060606;">Visibility Killers</h3>
+        <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem;">
+          <li style="font-size: 0.875rem; color: #626262;">⚠️ JS sites: 40% less visible to AI</li>
+          <li style="font-size: 0.875rem; color: #626262;">🐌 Slow sites: 35% visibility penalty</li>
+          <li style="font-size: 0.875rem; color: #626262;">📊 No schema: 40% less AI citations</li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Disclaimer -->
+    <div style="padding: 1rem 2rem; background: #f1f5f9; text-align: center; border-top: 1px solid #e2e8f0;">
+      <p style="font-size: 0.75rem; color: #64748b; margin: 0;">
+        *Calculations based on industry averages. AI referral traffic currently represents 1.24% of organic traffic (growing 130% per 6 months). 
+        Source: Search Engine Land, BrightEdge 2025 data.
+      </p>
+    </div>
+</div>
+  
+<!-- Calculator Script -->
+<script is:inline>
+(function() {
+    // Industry multipliers based on research
+    const industryMultipliers = {
+        'travel': 1.5,      // Travel sees highest AI referrals
+        'finance': 1.5,     // Finance also leads
+        'health': 1.3,      // Health sees good Perplexity adoption
+        'ecommerce': 1.3,   // E-commerce strong on Perplexity
+        'saas': 1.2,        // B2B SaaS moderate adoption
+        'content': 1.1,     // Content/Publishing moderate
+        'agency': 1.0,      // Agency baseline
+        'local': 0.8        // Local services lower adoption
+    };
+    
+    // Current AI search market share (from research)
+    const currentAIShare = 0.0124; // 1.24% of organic traffic
+    const growthRate = 2.3; // 130% growth over 6 months = 2.3x
+    
+    // Main functions
+    function updateSliderValues() {
+        const traffic = parseFloat(document.getElementById('traffic').value);
+        const conversion = parseFloat(document.getElementById('conversion').value);
+        const aov = parseFloat(document.getElementById('aov').value);
+        
+        document.getElementById('traffic-value').textContent = traffic.toLocaleString();
+        document.getElementById('conversion-value').textContent = conversion.toFixed(1) + '%';
+        document.getElementById('aov-value').textContent = aov.toLocaleString();
+    }
+    
+    function calculateVisibilityScore() {
+        let score = 100;
+        
+        if (document.getElementById('js-heavy').checked) score -= 40;
+        if (document.getElementById('slow-load').checked) score -= 35;
+        if (document.getElementById('no-schema').checked) score -= 40;
+        
+        // Minimum visibility of 5%
+        return Math.max(5, score);
+    }
+    
+    function calculateRevenueLoss() {
+        const traffic = parseFloat(document.getElementById('traffic').value);
+        const conversion = parseFloat(document.getElementById('conversion').value) / 100;
+        const aov = parseFloat(document.getElementById('aov').value);
+        const industry = document.getElementById('industry').value;
+        
+        updateSliderValues();
+        
+        if (isNaN(traffic) || isNaN(conversion) || isNaN(aov)) {
+            return;
+        }
+        
+        // Calculate monthly organic revenue
+        const monthlyOrganicRevenue = traffic * conversion * aov;
+        
+        // Get industry multiplier
+        const industryMultiplier = industryMultipliers[industry] || 1.0;
+        
+        // Calculate visibility score
+        const visibilityScore = calculateVisibilityScore();
+        const visibilityPercentage = visibilityScore / 100;
+        
+        // Visibility score calculated but not displayed
+        
+        // Calculate current monthly loss
+        // Loss = (Monthly Revenue * AI Traffic Share * Industry Multiplier) * (1 - Visibility Score)
+        const currentMonthlyLoss = (monthlyOrganicRevenue * currentAIShare * industryMultiplier) * (1 - visibilityPercentage);
+        
+        // Calculate annual loss (simple 12x monthly loss)
+        const annualLoss = currentMonthlyLoss * 12;
+        
+        // Update displays
+        document.getElementById('current-loss').textContent = '$' + Math.round(currentMonthlyLoss).toLocaleString();
+        document.getElementById('annual-loss').textContent = '$' + Math.round(annualLoss).toLocaleString();
+    }
+
+    // Initialize calculator
+    updateSliderValues();
+    calculateRevenueLoss();
+    
+    // Event listeners for sliders
+    document.getElementById('traffic').addEventListener('input', updateSliderValues); // Update display while sliding
+    document.getElementById('traffic').addEventListener('change', calculateRevenueLoss); // Calculate on release
+    document.getElementById('conversion').addEventListener('input', updateSliderValues); // Update display while sliding
+    document.getElementById('conversion').addEventListener('change', calculateRevenueLoss); // Calculate on release
+    document.getElementById('aov').addEventListener('input', updateSliderValues); // Update display while sliding
+    document.getElementById('aov').addEventListener('change', calculateRevenueLoss); // Calculate on release
+    
+    // Event listeners for other inputs
+    document.getElementById('industry').addEventListener('change', calculateRevenueLoss);
+    document.getElementById('js-heavy').addEventListener('change', calculateRevenueLoss);
+    document.getElementById('slow-load').addEventListener('change', calculateRevenueLoss);
+    document.getElementById('no-schema').addEventListener('change', calculateRevenueLoss);
+})();
+</script>
+  
+<!-- Responsive and Additional Styles -->
+  </section>
+  <AsSeenOn />
+  <Testimonials />
+  <Cta badge={{ text: "No Contracts, No Setup Fees, Cancel Anytime", tone: 'yellow' }} title="Custom Billing Tailored for _Your Needs_" text="Scale your billing up and down based on your usage as you add clients and stakeholders. Join hundreds of successful SEO companies who trust us with their clients and websites. Start your free trial today." buttons={[{ label: 'Start a Free Trial', href: '/pricing', style: 'primary' }]} />
+</Landing>
+
+<style>
+  .p-ai-search-impact-calculator { padding: 0 20px 80px; }
+</style>
+
+<style is:global>
+@scope (.p-ai-search-impact-calculator) {
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #397dea;
+    border-radius: 50%;
+    cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #397dea;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+input[type="range"]:hover {
+    opacity: 1;
+}
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(57, 125, 234, 0.3);
+}
+@media (max-width: 768px) {
+    .calculator-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+        padding: 1rem !important;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+        padding: 1rem !important;
+    }
+    
+    #current-loss {
+        font-size: 2rem !important;
+    }
+    
+    #total-opportunity {
+        font-size: 1.5rem !important;
+    }
+    
+    .result-card {
+        padding: 1rem !important;
+    }
+}
+input[type="checkbox"] {
+    accent-color: #397dea;
+}
+}
+</style>

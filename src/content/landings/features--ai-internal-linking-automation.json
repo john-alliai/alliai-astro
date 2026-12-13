@@ -1,0 +1,160 @@
+{
+  "title": "AI Internal Linking Automation – Alli AI",
+  "description": "Stop wasting time searching for relevant links. Alli AI's intelligent suggestions streamline your workflow, delivering the right internal link recommendations at your fingertips.",
+  "path": "/features/ai-internal-linking-automation",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Increase Time Spent on Your Website",
+        "tone": "green"
+      },
+      "title": "Guide Visitors to the Right Content\nWith *AI Internal Linking*",
+      "text": "Stop wasting time searching for relevant links. Alli AI's intelligent suggestions streamline your workflow, delivering the right internal link recommendations at your fingertips. Help visitors easily discover the information they need while spending more time on your site.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "../../assets/uploads/2024/08/AI-Internal-Linking-Automation.webp",
+      "alt": ""
+    },
+    {
+      "type": "rows",
+      "rows": [
+        {
+          "badge": {
+            "text": "Smarter Site Structure",
+            "tone": "orange"
+          },
+          "title": "Seamless Internal Linking\n\nwith AI Guidance",
+          "text": "Bypass the guesswork of manual internal linking. Alli AI analyzes your content and generates intelligent link suggestions, enhancing your website's structure for both search engines and visitors.",
+          "bullets": [
+            "Relevant Link Recommendations",
+            "Optimized Anchor Text Suggestions",
+            "Intuitive Implementation"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Internal-Linking-Illustration-1.webp",
+            "alt": "Internal Linking Illustration 1"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Create a Content Journey",
+            "tone": "green"
+          },
+          "title": "Improve Navigation,\n\nBoost Engagement",
+          "text": "Guide visitors effortlessly through your website with contextually relevant internal links. Alli AI helps create a seamless browsing experience that keeps users engaged & increases the time they spend on your site.",
+          "bullets": [
+            "Suggest Related Content",
+            "Reduce Bounce Rates",
+            "Increase Page Views"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Internal-Linking-Illustration-2.webp",
+            "alt": "Internal Linking Illustration 2"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Elevate Your Overall SEO",
+            "tone": "purple"
+          },
+          "title": "AI-Powered\nInternal Linking",
+          "text": "Boost your search engine rankings while saving valuable time. Alli AI streamlines internal linking with AI-driven suggestions, enhancing your website's authority and improving its visibility online.",
+          "bullets": [
+            "Strengthen Page Authority",
+            "Improve Site Crawlability",
+            "Increase Page Rank Score"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/AI-Schema-Markup-Illustration-2-1.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "Will these automatically added links disrupt my carefully crafted website design?",
+          "a": "<p>We understand the importance of maintaining your website’s visual appeal. Alli AI’s suggestions focus on integrating links naturally within your existing content. You always have full control over where the links are placed and how they are styled to ensure they blend seamlessly with your design.</p>"
+        },
+        {
+          "q": "I'm concerned about creating too many internal links. Could this harm my SEO?",
+          "a": "<p>Overlinking is indeed a concern. Alli AI prioritizes quality over quantity. Its suggestions are strategically chosen to enhance navigation and content relevance. You retain complete editorial control, allowing you to refine the recommendations as needed.</p>"
+        },
+        {
+          "q": "Won't my existing internal links be affected?",
+          "a": "<p>Alli AI aims to complement your existing linking strategy. The feature analyzes your current internal links and primarily suggests additional opportunities. You can choose to preserve your existing links or incorporate Alli AI’s recommendations to further optimize your structure.</p>"
+        },
+        {
+          "q": "I have a very large website. Will this feature take too long to analyze everything?",
+          "a": "<p>The initial analysis time may vary based on the size of your website. However, Alli AI is designed to work efficiently. Updates and ongoing suggestions are generated on a rolling basis, meaning you can start benefiting from the feature even while the full analysis is in progress.</p>"
+        },
+        {
+          "q": "I already have an SEO expert. Can this tool still be useful?",
+          "a": "<p>Absolutely! Alli AI’s internal linking feature is an excellent tool for SEO experts and website owners alike. It streamlines a time-consuming task, freeing up your expert’s time for higher-level strategy while providing valuable data and insights.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Streamline Your Workflow",
+        "tone": "yellow"
+      },
+      "title": "Start Building _Smarter Internal Links_ Today",
+      "text": "Take the hassle out of internal linking with AI guidance. Works seamlessly with your existing website. See the boost in search rankings and user engagement with Alli AI's powerful toolset.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

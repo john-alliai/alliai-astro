@@ -1,0 +1,17 @@
+---
+// A YouTube video (facade) or a hosted video.
+import { getImage } from 'astro:assets';
+import YouTube from '../YouTube.astro';
+interface Props { youtube?: string; src?: string; poster?: ImageMetadata; title: string }
+const { youtube, src, poster, title } = Astro.props;
+const posterImg = poster && (await getImage({ src: poster, width: 1280, format: 'webp' })).src;
+---
+<section class="video">
+  {youtube ? <YouTube id={youtube} title={title} /> : <video src={src} controls preload="none" poster={posterImg} controlslist="nodownload" aria-label={title}></video>}
+</section>
+
+<style>
+  .video { padding: 10px; display: flex; justify-content: center; }
+  .video > :global(*) { width: 90%; max-width: 1134px; }
+  video { display: block; aspect-ratio: 16 / 9; border-radius: var(--radius); background: #000; }
+</style>

@@ -1,0 +1,27 @@
+---
+// A third-party widget (HubSpot form, booking calendar, calculator). The HTML comes from the content file as-is.
+import Badge from '../Badge.astro';
+import '../../styles/hubspot.css';
+import Heading from '../Heading.astro';
+import type { ComponentProps } from 'astro/types';
+interface Props { id?: string; badge?: ComponentProps<typeof Badge>; title?: string; text?: string; html: string; wide?: boolean }
+const { id, badge, title, text, html, wide } = Astro.props;
+---
+<section class:list={['embed-section', { wide }]} id={id}>
+  {(badge || title || text) && (
+    <header>
+      {badge && <Badge {...badge} />}
+      {title && <Heading text={title} />}
+      {text && <p set:html={text} />}
+    </header>
+  )}
+  <div class="frame"><Fragment set:html={html} /></div>
+</section>
+
+<style>
+  .embed-section { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+  .embed-section.wide { max-width: var(--container); }
+  header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 32px; }
+  header :global(h2) { font-size: var(--fs-h3); margin: 0 0 16px; }
+  header p { margin: 0; color: var(--text); font-size: 18px; }
+</style>

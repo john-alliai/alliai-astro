@@ -1,0 +1,210 @@
+{
+  "title": "Website Speed Optimizer – Alli AI",
+  "description": "Our AI based optimization platform seamlessly integrates with your workflow and reduces your website page load times by up to 80%.",
+  "path": "/features/website-speed-optimizer",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Instantly Accelerate Your Websites",
+        "tone": "green"
+      },
+      "title": "*Faster Websites* for Search Engines and People",
+      "text": "Our AI based optimization platform seamlessly integrates with your workflow and reduces your website page load times by up to 80%. Get more pages seen by Google. Give visitors a better experience. Help make the internet more efficient.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "before": {
+        "src": "../../assets/uploads/2024/03/Site-Speed-Optimization-After.webp",
+        "alt": "Site Speed - After Optimization"
+      },
+      "after": {
+        "src": "../../assets/uploads/2024/03/Site-Speed-Optimizer-Hero-Section.webp",
+        "alt": "Site Speed - Before Optimization"
+      },
+      "beforeLabel": "Before",
+      "afterLabel": "After"
+    },
+    {
+      "type": "rows",
+      "badge": {
+        "text": "The Complete SEO Solution",
+        "tone": "yellow"
+      },
+      "title": "Supercharge Your Websites: _Performance, Security & SEO_ in One",
+      "text": "Manually optimizing websites for speed and SEO is complex and requires ongoing maintenance. Let AI handle the heavy lifting - our platform automates the process, ensuring consistent, optimal results.",
+      "rows": [
+        {
+          "badge": {
+            "text": "Increase Google Crawl Budget",
+            "tone": "orange"
+          },
+          "title": "Search Engines Love Speed",
+          "text": "Streamline and optimize content for search engine bots, ensuring your client's websites are indexed and ranked effectively, making them more visible on Google and other search engines.",
+          "bullets": [
+            "Server Side Rendering for Any Site or Framework",
+            "Bot Friendly Built-In SEO Optimization",
+            "Fully Integrated OnPage Automation"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/02/Site-Speed-Optimizer-1.webp",
+            "alt": "Site Speed Optimizer Illustration 1"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Security and Compliance",
+            "tone": "green"
+          },
+          "title": "Fortify Stakeholder Confidence with Advanced Security",
+          "text": "Elevate your teams' trust by integrating stringent security measures, including automatic HTTPS upgrades and precise domain redirection for a fortified web presence.",
+          "bullets": [
+            "Enforced HTTPS Redirection",
+            "Smart Domain Redirect Management",
+            "Full Spectrum Standards Compliance"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/02/Site-Speed-Optimizer-4.webp",
+            "alt": "Site Speed Optimizer Illustration 4"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Resource Optimization",
+            "tone": "purple"
+          },
+          "title": "Optimize Assets for Peak Performance",
+          "text": "Enhance your client's site speed and efficiency with comprehensive asset optimization, including compression, minification, and gzip delivery through a CDN.",
+          "bullets": [
+            "Image and Font Optimization",
+            "Script and Style Minification",
+            "Efficient CDN Utilization"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/02/Site-Speed-Optimizer-3.webp",
+            "alt": "Site Speed Optimizer Illustration 3"
+          },
+          "reverse": false,
+          "tone": "purple"
+        },
+        {
+          "badge": {
+            "text": "Kiss Slow Sites Goodbye",
+            "tone": "green"
+          },
+          "title": "Outsmart Slow Websites Outperform the Competition",
+          "text": "For every 100ms of extra load time, websites lose an estimated 1% of sales. Our caching techniques, asset compression and CDN optimization slash load times, so your clients' websites aren't just fast, they're instant.",
+          "bullets": [
+            "Lightning Fast Page Loads",
+            "Optimized Asset Delivery",
+            "Sustained Engagement Rates"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/02/Site-Speed-Optimizer-2.webp",
+            "alt": "Site Speed Optimizer Illustration 2"
+          },
+          "reverse": true,
+          "tone": "green"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "image": {
+        "src": "../../assets/uploads/2024/02/Energy-Savings-1024x683.webp",
+        "alt": "Energy Savings Because of Website Speed Optimization"
+      },
+      "title": "Reduce Your Carbon Footprint",
+      "quote": "For enterprises steering towards a sustainable future, by accelerating your website's speed by over 70%, we drastically lower its energy consumption—helping you hit your green targets with ease. Transform a million visits from refrigerator-level energy use to just a ceiling fan's whisper. Let's accelerate your website and your journey to a greener future together."
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "Will integrating this feature disrupt my clients' website operations or uptime?",
+          "a": "<p>The transition to using our feature is smooth and does not interfere with your clients’ website operations or uptime. Our approach ensures that optimizations are applied without any service interruptions, allowing you to maintain the high-quality service standards your clients expect.</p>"
+        },
+        {
+          "q": "How technical does our team need to be to implement and manage this feature?",
+          "a": "<p>Our platform is built with user-friendliness in mind. You don’t need deep technical expertise to implement or manage it. We provide a simple, intuitive interface and comprehensive support. Plus, our automation takes care of the complexities of SEO and website optimization, so you can focus on strategy and content, not the technical nitty-gritty.</p>"
+        },
+        {
+          "q": "What about the ROI? How can I justify the cost of this feature to my clients or within my agency?",
+          "a": "<p>The ROI of our feature is clear and measurable. By enhancing website performance and SEO, you’re likely to see improvements in client site rankings, user engagement, and conversion rates. This can lead to increased revenue for your clients and a solid case for your agency’s value proposition. Plus, with our analytics, you can track performance improvements and present concrete data to back up your investment decision.</p>"
+        },
+        {
+          "q": "Will this feature require a lot of ongoing maintenance or adjustments from our end?",
+          "a": "<p>Once set up, our feature operates with minimal need for oversight. The AI-driven optimization is designed to adapt and respond to your clients’ website changes in real-time, meaning maintenance from your team is substantially reduced. This allows your agency to allocate resources more efficiently and focus on growth.</p>"
+        },
+        {
+          "q": "Is there a risk of this feature negatively impacting the unique design or functionality of my clients' websites?",
+          "a": "<p>Our feature optimizes performance without altering the unique design elements or functionality of your clients’ websites. It works in the background to enhance speed and SEO, ensuring that the user experience and brand identity that your clients have worked hard to build remain intact.</p>"
+        },
+        {
+          "q": "Can this feature handle websites with high traffic volumes without compromising on performance?",
+          "a": "<p>Whether your clients are small businesses or high-traffic e-commerce sites, our optimization process can handle significant loads while continuously improving performance. This scalability ensures that as your clients grow, our solution grows with them, providing consistent benefits regardless of traffic volume.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Future Proof Your Website",
+        "tone": "yellow"
+      },
+      "title": "Supercharge Your Site _Speed & Conversions_",
+      "text": "Our AI optimization strategies are designed to significantly reduce load times, boosting your site's SEO ranking and user retention. Stay ahead of the curve and make speed your competitive advantage.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+---
+// Comparison page (/alli-ai-vs-*), rendered from src/content/versus/*.json.
+// Fields named `title` use the markup in src/lib/markup.ts. Fields named `text` and `paragraphs` may hold <b>, <em>, <a>.
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import CrawlerWall from '../components/alli/CrawlerWall.astro';
+import Icon from '../components/alli/Icon.astro';
+import { markup } from '../lib/markup';
+import '../styles/versus.css';
+interface Props { page: CollectionEntry<'versus'> }
+const d = Astro.props.page.data;
+const t = (s: string) => markup(s, 'underline');
+const ch = (n?: number) => (n ? `max-width:${n}ch;` : '');
+// The heading margins below lose to the design system's `margin: 0 !important`, except on Search Atlas (as on WordPress).
+const mb = (px: number) => `margin-bottom:${px}px${d.variant === 'searchatlas' ? ' !important' : ''};`;
+const sources = [['a', 'hubspot.com'], ['b', 'salesforce.com'], ['you', 'yoursite.com'], ['c', 'pipedrive.com']];
+---
+<Base wide title={d.title} description={d.description} image={d.image}>
+  <div class:list={['vs-page', d.variant]}>
+    <div class="alli-homepage">
+      <section class="hero" data-screen-label="Hero">
+        <div class="wrap">
+          <div class="hero__layout">
+            <div>
+              <span class="tag hero__eyebrow"><span class="dot dot--blue"></span> {d.hero.eyebrow}</span>
+              <h1 class="hero__title" set:html={t(d.hero.title)} />
+              <p class="hero__sub" set:html={d.hero.text} />
+              <div class="hero__cta">
+                <a class="btn btn--primary btn--lg" href="/pricing">Start your free trial <Icon name="arrow" class="icon" /></a>
+                <a class="btn btn--ghost btn--lg" href={d.hero.secondary.href}>{d.hero.secondary.label}</a>
+              </div>
+            </div>
+            <aside class="ans" aria-label="Your site becoming a cited source in an AI answer">
+              <div class="ans-frame">
+                <div class="ans__chrome">
+                  <span class="ans__spark"><Icon name="spark" /></span>
+                  <span class="ans__q">best crm software</span>
+                  <span class="ans__meter" aria-hidden="true">
+                    <span class="ans__meter-label"><span class="ans__ml ans__ml--lo">Invisible</span><span class="ans__ml ans__ml--hi">Visible</span></span>
+                    <span class="ans__meter-track"><span class="ans__meter-fill"></span></span>
+                  </span>
+                </div>
+                <div class="ans__body">
+                  <div class="ans__answer" aria-hidden="true"><span class="ans__aline"></span><span class="ans__aline ans__aline--2"></span></div>
+                  <div class="ans__srclabel">Sources</div>
+                  <div class="ans__sources">
+                    {sources.map(([k, dom]) => k === 'you' ? (
+                      <div class="ans__src ans__you">
+                        <span class="ans__fav ans__fav--you"></span><span class="ans__dom">{dom}</span>
+                        <span class="ans__state ans__state--bad"><span class="ans__reddot"></span> unreadable by AI</span>
+                        <span class="ans__state ans__state--good"><span class="ans__ok"><Icon name="check" width={3} /></span> now cited</span>
+                      </div>
+                    ) : (
+                      <div class="ans__src"><span class:list={['ans__fav', `ans__fav--${k}`]}></span><span class="ans__dom">{dom}</span><span class="ans__ok"><Icon name="check" width={3} /></span></div>
+                    ))}
+                  </div>
+                </div>
+                <div class="ans__foot">
+                  <span class="ans__cap ans__cap--mon"><span class="ans__capdot"></span><span class="ans__captag ans__captag--mon">{d.hero.captions.them[0]}</span> {d.hero.captions.them[1]}</span>
+                  <span class="ans__cap ans__cap--alli"><span class="ans__capdot"></span><span class="ans__captag ans__captag--alli">Alli AI</span> {d.hero.captions.us}</span>
+                </div>
+                <div class="ans__scan" aria-hidden="true"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+        <CrawlerWall bing={false} label="AI crawlers Alli AI serves pre-rendered HTML to">
+          Alli AI serves pre-rendered HTML to <b>50+ AI crawlers</b>, so your content is there to be read and cited
+        </CrawlerWall>
+      </section>
+
+      <section class="section problem" id="reframe" data-screen-label="Reframe">
+        <div class="wrap">
+          <span class="tag" style="margin-bottom:20px;"><span class="dot dot--blue"></span> {d.reframe.tag}</span>
+          <h2 class="h2" style={`${ch(d.reframe.width)} ${mb(40)}`} set:html={t(d.reframe.title)} />
+          <div class="split">
+            <div>{d.reframe.paragraphs.map((p) => <p set:html={p} />)}</div>
+            <div class="changecard">
+              <span class="changecard__label"><span class="dot dot--blue"></span> {d.reframe.card.label}</span>
+              <p set:html={d.reframe.card.text} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="solution section" data-screen-label="The question">
+        <div class="wrap">
+          <div class="solution__inner">
+            <span class="tag solution__tag"><span class="dot dot--yellow"></span> {d.question.tag}</span>
+            <h2 class="solution__title" set:html={t(d.question.title)} />
+          </div>
+        </div>
+      </section>
+
+      <section class="bridge section" data-screen-label="Concession">
+        <div class="wrap">
+          <div class="bridge__inner">
+            <span class="tag bridge__tag"><span class="dot dot--green"></span> {d.concession.tag}</span>
+            <h2 class="bridge__title" set:html={t(d.concession.title)} />
+            <div class="bridge__cols">{d.concession.paragraphs.map((p) => <p set:html={p} />)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="compare" data-screen-label="Side by side">
+        <div class="wrap">
+          <span class="tag" style="margin-bottom:20px;"><span class="dot dot--orange"></span> {d.compare.tag}</span>
+          <h2 class="h2" style={`${ch(d.compare.width)} ${mb(48)}`} set:html={t(d.compare.title)} />
+          <div class="vs__wrap">
+            <div class="vs" role="table" aria-label={`${d.competitor} compared with Alli AI`}>
+              <div class="vs__row vs__head" role="row">
+                <div class="vs__cell vs__cell--label" role="columnheader">&nbsp;</div>
+                <div class="vs__cell vs__cell--them" role="columnheader">{d.competitor}</div>
+                <div class="vs__cell vs__col-us vs__cell--us" role="columnheader"><span class="vs__brandmark" aria-hidden="true">A</span> Alli AI</div>
+              </div>
+              {d.compare.rows.map((r) => (
+                <div class:list={['vs__row', { 'vs__row--win': r.win }]} role="row">
+                  <div class="vs__cell vs__cell--label" role="rowheader">{r.label}</div>
+                  {[r.them, r.us].map((c, i) => (
+                    <div class:list={['vs__cell', { 'vs__col-us': i === 1 }]} role="cell">
+                      {c.mark && <span class={`vs__${c.mark}`}><Icon name={c.mark === 'yes' ? 'check' : 'x'} width={3} /><span class="sr">{c.mark === 'yes' ? 'Yes:' : 'No:'}</span></span>}
+                      <span set:html={c.text} />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section product--seo" id="how" data-screen-label="How it works">
+        <div class="wrap">
+          <span class="tag" style="margin-bottom:20px;"><span class="dot dot--blue"></span> How it works</span>
+          <h2 class="h2" style={`max-width:20ch; ${mb(40)}`} set:html={t(d.how.title)} />
+          <div class="explainer">
+            <div class="explainer__cap"><span class="dot"></span> At request time, on every page</div>
+            <div class="flow__track">
+              <div class="node">
+                <span class="node__label">Incoming</span>
+                <h3 class="node__title">An AI crawler requests a page</h3>
+                <div class="node__chips">{['GPTBot', 'ClaudeBot', 'PerplexityBot', '50+ more'].map((c) => <span class="node__chip">{c}</span>)}</div>
+              </div>
+              <div class="flow__arrow"><Icon name="arrow" /></div>
+              <div class="node node--edge">
+                <span class="node__badge">Alli AI</span>
+                <span class="node__label">Detect &amp; serve</span>
+                <h3 class="node__title">Pre-rendered HTML, not an empty shell</h3>
+                <div class="node__steps">
+                  {['Crawler recognized at request time', 'Fully populated HTML served', 'Human visitors keep your normal site'].map((s) => (
+                    <div class="node__step"><span class="node__check"><Icon name="check" width={3.5} /></span> {s}</div>
+                  ))}
+                </div>
+              </div>
+              <div class="flow__arrow"><Icon name="arrow" /></div>
+              <div class="node">
+                <span class="node__label">Result</span>
+                <h3 class="node__title">Readable, indexable, citable</h3>
+                <div class="node__page"><span class="node__pageline node__pageline--title"></span><span class="node__pageline node__pageline--blue"></span><span class="node__pageline node__pageline--w80"></span><span class="node__pageline node__pageline--w65"></span><span class="node__pageline"></span></div>
+              </div>
+            </div>
+            <div class="flow__foot"><Icon name="circle-check" /> <span><b>Most sites</b> go from invisible to readable by AI crawlers within about 48 hours.</span></div>
+          </div>
+          <div class="steps">
+            {d.how.steps.map((s, i) => (
+              <div class:list={['step', { 'step--last': i === d.how.steps.length - 1 }]}>
+                <div class="step__n">{i + 1}</div>
+                <h3 class="step__title">{s.title}</h3>
+                <p class="step__body" set:html={s.text} />
+              </div>
+            ))}
+          </div>
+          <div class="howfoot"><Icon name="bolt" width={2.2} /> <span>Most sites go from invisible to readable by AI crawlers within about <b>48 hours</b>.</span></div>
+        </div>
+      </section>
+
+      <section class="section research" data-screen-label="Additive">
+        <div class="wrap">
+          <div class="research__layout">
+            <div>
+              <span class="tag research__eyebrow"><span class="dot dot--green"></span> {d.additive.tag}</span>
+              <h2 class="research__title" set:html={t(d.additive.title)} />
+              <p class="research__body" set:html={d.additive.text} />
+            </div>
+            <div class="layers">
+              <div class="keepcard">
+                <div class="keepcard__label">{d.additive.keepLabel}</div>
+                <div class="keepcard__chips">{d.additive.keep.map((k) => <span class="keepcard__chip">{k}</span>)}</div>
+              </div>
+              <div class="layers__plus"><span>+</span></div>
+              <div class="node node--edge" style="border-radius:16px; padding:24px;">
+                <span class="node__badge">The layer you add</span>
+                <span class="node__label">Alli AI</span>
+                <h3 class="node__title">Readable to AI search, deployed at scale</h3>
+                <div class="node__steps">
+                  {['Pre-renders pages for 50+ AI crawlers', 'Deploys SEO across 100+ sites'].map((s) => (
+                    <div class="node__step"><span class="node__check"><Icon name="check" width={3.5} /></span> {s}</div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section problem" id="risk" data-screen-label="Low risk">
+        <div class="wrap">
+          <span class="tag" style="margin-bottom:20px;"><span class="dot dot--blue"></span> Low risk to try</span>
+          <h2 class="h2" style={`max-width:18ch; ${mb(48)}`}>Low risk to <span class="underline">try.</span></h2>
+          <div class="reassure">
+            {([['eye', 'Preview every change before it goes live.'], ['undo', 'Roll back instantly.'],
+              ['shield', 'If Alli AI is ever unreachable, requests pass through to your site normally, so there is no single point of failure for your visitors.']] as const).map(([icon, s]) => (
+              <div class="reassure__card"><div class="reassure__icon"><Icon name={icon} /></div><p class="reassure__stmt">{s}</p></div>
+            ))}
+          </div>
+          <div class="riskbar">
+            <p>Start on one site, confirm AI crawlers can read it, then expand.</p>
+            <a class="btn btn--primary btn--lg" href="/pricing">Start your free trial <Icon name="arrow" class="icon" /></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="final" data-screen-label="Final CTA">
+        <div class="wrap">
+          <div class="final__inner">
+            <span class="final__kicker"><span class="dot dot--blue"></span> Takes minutes</span>
+            <h2 class="final__heading">See whether AI can <span class="underline">read your site</span> today.</h2>
+            <p class="final__body">You can find out in minutes whether GPTBot, ClaudeBot, and PerplexityBot can read your pages. If they cannot, Alli AI fixes it without a rebuild.</p>
+            <div class="final__cta">
+              <a class="btn btn--primary btn--lg" href="/pricing">Start your free trial <Icon name="arrow" class="icon" /></a>
+              <a class="btn btn--ghost btn--lg" href={d.final.secondary.href}>{d.final.secondary.label}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>

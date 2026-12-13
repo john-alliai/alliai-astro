@@ -1,0 +1,159 @@
+{
+  "title": "Visual SEO Editor – Alli AI",
+  "description": "Alli AI's Live Editor empowers you to make on-the-fly SEO optimizations keeping your website nimble and search-engine friendly  – all directly in your browser.",
+  "path": "/features/visual-seo-editor",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Real Time Website Updates",
+        "tone": "green"
+      },
+      "title": "SEO Changes *Without Code*\nPoint, Click, Publish",
+      "text": "Reclaim hours lost to developer delays and CMS constraints. Alli AI's Live Editor empowers you to make on-the-fly SEO optimizations keeping your website nimble and search-engine friendly – all directly in your browser.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "youtube": "BLfD7m0bXbQ"
+    },
+    {
+      "type": "rows",
+      "rows": [
+        {
+          "badge": {
+            "text": "Edit Content, See Results",
+            "tone": "orange"
+          },
+          "title": "Instant SEO Updates,\nNo Coding Required",
+          "text": "Bypass the bottlenecks of traditional website changes. With Alli AI's Live Editor, optimize titles, descriptions, content, and more directly in your browser and deploy those changes live.",
+          "bullets": [
+            "Point-and-Click Editing",
+            "AI-Powered Optimization",
+            "Visualize Changes Before Publishing"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Live-Editor-Illustration-1.webp",
+            "alt": "Live Editor Illustration 1"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Break Free from Restrictions",
+            "tone": "green"
+          },
+          "title": "Edit Any Website¸\nAny CMS",
+          "text": "Don't let your CMS or development backlog limit your SEO progress. The Live Editor works with any website, so you can make improvements regardless of your technical setup.",
+          "bullets": [
+            "Works Across Platforms",
+            "No Code Knowledge Needed",
+            "Streamlined Team Workflow"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Live-Editor-Illustration-2.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Speed Meets Precision",
+            "tone": "purple"
+          },
+          "title": "Get Faster SEO Results\nWith Ease",
+          "text": "The Live Editor accelerates your workflow, letting you experiment, refine, and publish SEO changes at the speed your strategy demands.",
+          "bullets": [
+            "Real-Time Updates",
+            "Instant Deployment",
+            "A/B Testing Capabilities"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Live-Editor-Illustration-3.webp",
+            "alt": "Live Editor Illustration 3"
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "Will the Live Editor conflict with our existing CMS or development updates?",
+          "a": "<p>Alli AI’s Live Editor is designed to complement your existing CMS workflow. Changes are made in a separate layer, preserving the integrity of your core site code. This seamless integration minimizes the risk of conflicts, allowing you to optimize independently of your development cycle.</p>"
+        },
+        {
+          "q": "What Level of SEO Expertise is Required to Use the Live Editor Effectively?",
+          "a": "<p>The Live Editor is built for users of all SEO experience levels. It provides clear guidance and AI-generated suggestions, making on-page SEO accessible even to beginners. Seasoned SEO professionals can leverage the tool to streamline their work, focusing on high-level strategy while the Live Editor handles implementation.</p>"
+        },
+        {
+          "q": "How Does the Live Editor Impact Site Performance and Loading Speed?",
+          "a": "<p>The Live Editor is engineered for minimal impact on site speed. Changes are deployed efficiently, and Alli AI’s code is optimized to reduce page load overhead. </p>"
+        },
+        {
+          "q": "Can the Live Editor be used across multiple websites/domains within our company?",
+          "a": "<p>Yes, Alli AI offers flexible plans to support your SEO needs across multiple websites or domains. Whether you manage a portfolio of company sites or an agency with several clients, Alli AI can scale with your requirements.</p>"
+        },
+        {
+          "q": "Does Alli AI continue providing new recommendations over time?",
+          "a": "<p>Changes made with the Live Editor are intrinsically linked to your active Alli AI subscription. If you cancel your service, the optimizations and edits implemented through the Live Editor will revert. This ensures a clean, code-light approach without permanently altering your website’s core setup.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "No Coding Needed",
+        "tone": "yellow"
+      },
+      "title": "Start Optimizing with the _Live Editor_",
+      "text": "No coding knowledge necessary. Works with any website platform. Make instant SEO-focused edits across your entire site. See your results reflected in search rankings faster with Alli AI's Live Editor.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

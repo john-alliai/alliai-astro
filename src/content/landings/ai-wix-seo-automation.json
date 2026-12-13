@@ -1,0 +1,235 @@
+{
+  "title": "Wix SEO Automation Using AI – Alli AI",
+  "description": "Boost your Wix site's SEO with Alli AI. Overcome limitations, automate optimization, and gain insights to achieve higher rankings. Unlock your site's potential today!",
+  "path": "/ai-wix-seo-automation",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Wix Users, This One's For You",
+        "tone": "green"
+      },
+      "title": "Scale Your *SEO* Beyond What SEO Wiz Can Do",
+      "text": "Alli AI deploys optimizations across all your Wix pages in under 60 seconds - adding capabilities the platform doesn't offer. Bulk update meta tags, add advanced schema, and make your site visible to AI search platforms.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "youtube": "oDsoVZW-lcI"
+    },
+    {
+      "type": "rows",
+      "title": "What's Holding Your\n*Wix SEO* Back",
+      "rows": [
+        {
+          "badge": {
+            "text": "The SEO Wiz Ceiling",
+            "tone": "orange"
+          },
+          "title": "Wix SEO Wiz Guides You, But Doesn't Deploy at Scale",
+          "text": "SEO Wiz walks you through the basics and audits your pages. But you're still editing meta tags one page at a time. 50 product pages means 50 manual updates. SEO Wiz guides. It doesn't bulk deploy.",
+          "bullets": [
+            "Page by page optimization doesn't scale",
+            "Same manual process for every new page you create",
+            "Hours spent on repetitive meta tag updates"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/28.webp",
+            "alt": "Enterprise SEO | Scale Challenge"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "The Platform Constraints",
+            "tone": "green"
+          },
+          "title": "You Can Only Optimize What Wix Exposes",
+          "text": "Limited schema markup options. No access to theme code. Restricted meta tag templates. Real SEO often requires capabilities the builder doesn't offer and you're stuck within platform boundaries.",
+          "bullets": [
+            "Limited structured data and schema options",
+            "No direct code access for advanced SEO",
+            "Template restrictions limit optimization flexibility"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/07/19.webp",
+            "alt": "Automate SEO Reports"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "The AI Search Blind Spot",
+            "tone": "purple"
+          },
+          "title": "AI Crawlers See Incomplete Pages Instead of Your Content",
+          "text": "Wix uses JavaScript to render pages, galleries, and dynamic content. AI crawlers can't execute JavaScript. ChatGPT, Perplexity, and Claude see empty or partial pages where your content should be.",
+          "bullets": [
+            "JavaScript rendered content invisible to AI",
+            "Galleries and dynamic elements don't load for crawlers",
+            "Missing from AI search results entirely"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/1.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "title": "*Wix SEO* That Actually Scales",
+      "rows": [
+        {
+          "badge": {
+            "text": "Deploy at Scale",
+            "tone": "orange"
+          },
+          "title": "Update Every Page in 60 Seconds",
+          "text": "Create one optimization rule, deploy across all your Wix pages instantly. Bulk update meta tags, titles, and descriptions with a single click. What SEO Wiz recommends, Alli AI implements at scale.",
+          "bullets": [
+            "One rule deploys to unlimited pages",
+            "Bulk meta tags, titles, descriptions",
+            "Works alongside Wix SEO Wiz"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/07/21.webp",
+            "alt": "Automating SEO Agency"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Expand Platform Capabilities",
+            "tone": "green"
+          },
+          "title": "Add the SEO Features Wix Doesn't Offer",
+          "text": "Alli AI adds advanced schema markup, custom meta tag templates, and SEO capabilities beyond what the Wix builder exposes. Break through platform constraints without leaving Wix.",
+          "bullets": [
+            "Advanced schema markup options",
+            "Custom meta tag templates",
+            "No platform migration required"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/09/Internal-Linking-Illustration-1.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Enable AI Search Visibility",
+            "tone": "purple"
+          },
+          "title": "Make Your Wix Site Accessible to 50+ AI Crawlers",
+          "text": "Alli AI's server side rendering serves pre-rendered HTML to ChatGPT, Perplexity, Claude, and other AI search platforms. Your JavaScript rendered pages become fully accessible.",
+          "bullets": [
+            "Galleries and dynamic content accessible to AI",
+            "Automatic detection for 50+ AI crawlers",
+            "No Wix plan upgrade required"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/12.webp",
+            "alt": "Ecommerce SEO Competition"
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "Does Alli AI replace Wix SEO Wiz?",
+          "a": "<p>No, it complements SEO Wiz. Keep using Wix’s built-in tools for audits and guidance. Alli AI adds bulk deployment and advanced capabilities that SEO Wiz doesn’t offer.</p>"
+        },
+        {
+          "q": "I'm not very tech-savvy. Will I find Alli AI too complicated to use for optimizing my Wix site?",
+          "a": "<p>Not at all! Alli AI is built with user-friendliness in mind, catering to both beginners and experienced users. The platform features an intuitive interface with clear instructions and automated processes that simplify complex SEO tasks. Even if you’re new to SEO, Alli AI provides easy-to-understand insights and recommendations, empowering you to make impactful optimizations without needing extensive technical knowledge.</p>"
+        },
+        {
+          "q": "How much does Alli AI cost, and will it be a worthwhile investment for my website?",
+          "a": "<p>Alli AI offers flexible pricing plans designed to suit various needs and budgets. We believe in providing value, so our plans are competitively priced to ensure you get a significant return on your investment. By automating and enhancing your SEO efforts, Alli AI helps increase your website’s visibility, attract more organic traffic, and ultimately drive more conversions. The time and resources you’ll save, along with the potential revenue growth, make it a worthwhile investment for your Wix website.</p>"
+        },
+        {
+          "q": "Can I add schema markup that Wix doesn't support?",
+          "a": "<p>Yes. Alli AI lets you add advanced structured data and schema markup beyond what Wix’s native tools expose, without needing to edit code yourself.</p>"
+        },
+        {
+          "q": "Can Alli AI genuinely improve my Wix site's SEO, and how soon can I expect to see results?",
+          "a": "<p>Absolutely! Alli AI is designed to deliver tangible SEO improvements for Wix websites. By addressing technical constraints, automating content optimization, and providing actionable insights, our platform enhances your site’s search engine performance. While SEO is a gradual process, many users start noticing improvements in their rankings and organic traffic within a few weeks. Consistent use of Alli AI’s features will help you achieve sustained growth and long-term success in search engine visibility.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Get Started Today",
+        "tone": "yellow"
+      },
+      "title": "Take Your _Wix SEO_ Beyond Built In Limits",
+      "text": "See how Alli AI deploys optimizations at scale, adds advanced SEO capabilities, and enables AI search visibility for your Wix site.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

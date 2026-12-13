@@ -1,0 +1,20 @@
+---
+import Check from './Check.astro';
+// Small pill label above a heading. Tones match the Elementor kit; text colors are darker for contrast.
+interface Props { text: string; tone?: 'green' | 'orange' | 'purple' | 'blue' | 'yellow' }
+const { text, tone = 'green' } = Astro.props;
+---
+<p class:list={['badge', tone]}>
+  <Check />
+  {text}
+</p>
+
+<style>
+  .badge { display: inline-flex; align-items: center; gap: 4px; margin: 0; padding: 4px 12px 4px 4px; border-radius: 20px; font-size: 14px; line-height: 1.5; }
+  .badge :global(svg) { flex: none; fill: var(--icon); }
+  .green { background: #ecfdf3; color: #05603a; --icon: #12b76a; }
+  .orange { background: #fedcab; color: #93370d; --icon: #fb6514; }
+  .purple { background: #f4f3ff; color: #5925dc; --icon: #7a5af8; }
+  .blue { background: #ecf6ff; color: #0a4b8e; --icon: #0c7ff2; }
+  .yellow { background: #fffbec; color: #7f6700; --icon: #e6b800; }
+</style>

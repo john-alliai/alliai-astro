@@ -1,0 +1,155 @@
+{
+  "title": "FAQ – Alli AI",
+  "description": "Answers to frequently asked questions about Alli AI: setup, recommendations, SEO automation, billing, and support.",
+  "path": "/faq",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Answers to the Questions you might have",
+        "tone": "green"
+      },
+      "title": "Frequently *Asked* Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "buttons": [
+        {
+          "label": "Start a Free Trial",
+          "href": "/pricing",
+          "style": "primary"
+        }
+      ],
+      "logos": {
+        "title": "Used by 20k+ companies",
+        "rating": true,
+        "images": [
+          {
+            "src": "../../assets/uploads/2023/09/getapp.svg",
+            "alt": "GetApp"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/capterra.svg",
+            "alt": "Capterra"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/crowd.svg",
+            "alt": "G2 Crowd"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/facebook.svg",
+            "alt": "Facebook"
+          }
+        ]
+      }
+    },
+    {
+      "type": "faq",
+      "title": "Setup, billing, and support",
+      "items": [
+        {
+          "q": "How Do I Setup SEO Automation?",
+          "a": "<p>There’s just three steps! First, install the code snippet. Then, review your Recommendations. You may want to edit the suggested text for title tags, meta descriptions and so on. Lastly, just click Approve and your changes will be live within minutes.</p>"
+        },
+        {
+          "q": "Will Alli AI Work With My CMS?",
+          "a": "<p>Yes! In fact, even if you have a CMS where it is normally difficult to make code changes, Alli can optimize your site for SEO. As long as you can add our one-line code snippet to your site, Alli can optimize it.</p>"
+        },
+        {
+          "q": "How Many Link Possibilities Will Alli AI Find?",
+          "a": "<p>Every site is different! Your link possibilities will be based on your niche and what our algorithms are able to uncover.</p><p>With that said, we typically see 200-350+ link possibilities per Focus Keyword.</p>"
+        },
+        {
+          "q": "How Often Are My Recommendations Updated?",
+          "a": "<p>Alli AI automatically recrawls your site and generates new Recommendations every week. If you change your site content, you can refresh your Recommendations in the dashboard at any time.</p>"
+        },
+        {
+          "q": "Can I Change My Focus Keyword?",
+          "a": "<p>Yes! Just click on the “Edit” button on your Keywords table, then click “Set Focus Keyword”.</p>"
+        },
+        {
+          "q": "Does Alli AI Work In My Language?",
+          "a": "<p>Yes! Alli AI supports all human languages.</p><p>However, at this time, Alli AI does NOT support domains with characters from non-Roman alphabets.</p><p>That means no TLDs such as .рф, .中国, .みんな and others.</p><p>If you need support for these domains, please message us. We might add them in the future.</p>"
+        },
+        {
+          "q": "Can I Cancel My Subscription?",
+          "a": "<p>You can cancel your subscription at any time in your dashboard.</p>"
+        },
+        {
+          "q": "What If A Recommendation Or Task Isn't Right For My Site?",
+          "a": "<p>With manual tasks, there’s a cancel button on every Link and OnSitetask.</p><p>With SEO Automations, no code change will ever be live on your site until you approve it first.</p>"
+        },
+        {
+          "q": "Can I Purchase A Subscription Per Site?",
+          "a": "<p>Our entry-level subscription plan includes up to 5 websites. You are welcome to sign up as it will still work with just 1-2 sites.</p>"
+        },
+        {
+          "q": "Can I Add More Pages To My Subscription Package?",
+          "a": "<p>Absolutely, when you are running over the page limit for your plan simply click on upgrade and move the slider to the number of pages you need.</p>"
+        },
+        {
+          "q": "Can I Add More Keywords To My Current Package?",
+          "a": "<p>Yes. If you need to track more keywords than your current plan allows, you can easily upgrade your keyword allocation by using the slider on our pricing page.</p>"
+        },
+        {
+          "q": "How Long Does It Take For The Changes To Be Live?",
+          "a": "<p>Once approved, the automation recommendations will be live on the website within seconds.</p>"
+        },
+        {
+          "q": "How Often Are My Site’s Keyword Rankings Updated?",
+          "a": "<p>You are now able to customize this setting to track your keyword rankings daily, weekly, or monthly.</p>"
+        },
+        {
+          "q": "How Long Does It Take To See An Improvement In My Rankings?.",
+          "a": "<p>As soon as the website is 100% optimized, you will start to see good organic SEO results within 3 to 6 months depending on the competitive landscape as well as your backlink profile.</p>"
+        },
+        {
+          "q": "Is There Any Guarantee Of SEO Results?",
+          "a": "<p>We are not able to guarantee immediate results but you will definitely see a positive result in your rankings once your website is optimized.</p>"
+        },
+        {
+          "q": "Is There A Free Trial?",
+          "a": "<p>You are welcome to start a free 10-day trial on any of our&nbsp;<a title=\"Pricing\" href=\"/pricing\">subscription plans</a>.</p>"
+        },
+        {
+          "q": "Is There A Report To See What Recommendations Were Approved?",
+          "a": "<p>We have multiple white labeled reports available for you to download including “Work done Reports” and “Recommendation exports”.</p>"
+        },
+        {
+          "q": "Will The Code Snippet Slow Down My Site?",
+          "a": "<p>That would defeat the purpose, now wouldn’t it?&nbsp;😉&nbsp;The typical load time is under $XXms for a total payload of $XX kilobytes, and the script is loaded asynchronously. That means it never slows down or hinders any other piece of code or content from loading. It’s a really small payload and loads really, really fast =)</p>"
+        },
+        {
+          "q": "Will The Live Editor Break My Site?",
+          "a": "<p>Not at all. When making changes to your site with Alli AI’s Live Editor from the front-end all the page element styling is copied so your site design will not break.&nbsp;</p>"
+        },
+        {
+          "q": "Can I Add Another Team Member To My Account?",
+          "a": "<p>With Alli AI, you can work with your team seamlessly. All you need to do is invite your team, grant access to a particular site(s) or all sites, and define permission access as a team member or administrator.</p>"
+        }
+      ]
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Used by More Than 10K Companies",
+        "tone": "yellow"
+      },
+      "title": "The World’s Only OnPage Automation Software",
+      "text": "Built to plug into any CMS or system and bulk optimize every piece of code on your website.",
+      "buttons": [
+        {
+          "label": "Start a Free Trial",
+          "href": "/pricing",
+          "style": "primary"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "../../assets/uploads/2022/08/cms_compatible-a729238301d990d96c2505a6bc7d30812904cd7eaadc9a061f4af978050c47c9.webp",
+      "alt": "Alli AI works with WordPress, Shopify, Wix, Squarespace, Webflow, and any other CMS"
+    }
+  ]
+}

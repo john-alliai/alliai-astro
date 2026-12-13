@@ -1,0 +1,25 @@
+{
+  "title": "Premium Support – Alli AI",
+  "description": "Book a one-on-one Alli AI premium support session, or call us at +1-888-900-9638.",
+  "path": "/premium-support",
+  "sections": [
+    {
+      "type": "split",
+      "badge": {
+        "text": "Join a Live Support Call",
+        "tone": "green"
+      },
+      "title": "Book Your Premium Support Session",
+      "subtitle": "In your personalized session, we'll help you:",
+      "bullets": [
+        "Troubleshoot Technical Challenges",
+        "Optimize Your SEO Automation Setup",
+        "Review Your Current Performance",
+        "Create Custom Implementation Plans",
+        "Master Advanced Platform Features"
+      ],
+      "html": "<p>Schedule your one-on-one consultation by selecting a time slot, or call us directly at <a href=\"tel:+18889009638\">+1-888-900-9638</a></p>",
+      "side": "<div class=\"calendly-inline-widget\" data-url=\"https://calendly.com/s-jooste/cs-call?hide_gdpr_banner=1&hide_event_type_details=1\" style=\"min-width:320px;height:700px\"></div>\n<script src=\"https://assets.calendly.com/assets/external/widget.js\" async></script>"
+    }
+  ]
+}

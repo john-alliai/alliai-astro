@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Badge from '../Badge.astro';
+import Button from '../Button.astro';
+import Heading from '../Heading.astro';
+import Stars from '../Stars.astro';
+import type { ComponentProps } from 'astro/types';
+interface Props {
+  badge?: ComponentProps<typeof Badge>;
+  title: string;
+  text?: string;
+  buttons: ComponentProps<typeof Button>[];
+  logos?: { title: string; rating?: boolean; images: { src: ImageMetadata; alt: string }[] };
+}
+const { badge, title, text, buttons, logos } = Astro.props;
+---
+<section class="hero">
+  {badge && <Badge {...badge} />}
+  <Heading as="h1" text={title} />
+  {text && <p class="lead" set:html={text} />}
+  {buttons.length > 0 && <div class="buttons">{buttons.map((b) => <Button {...b} />)}</div>}
+  {logos && (
+    <div class:list={["logos", { rating: logos.rating }]}>
+      <p>{logos.rating && <Stars size={80} label="Rated 5 out of 5" />}{logos.title}</p>
+      {logos.images.length > 0 && <ul>{logos.images.map((i) => <li><Image src={i.src} alt={i.alt} height={40} /></li>)}</ul>}
+    </div>
+  )}
+</section>
+
+<style>
+  /* The background art runs behind the hero and the next section, like the WordPress page. */
+  .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 200px 20px 75px; }
+  .hero::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; min-height: 130vh; background: url('/wp-content/uploads/2023/09/hero-bg.svg') top center / cover no-repeat; pointer-events: none; }
+  .hero :global(.badge) { margin-bottom: 5px; }
+  .hero :global(h1) { font-size: var(--fs-h1); margin: 0 0 36px; max-width: 1240px; }
+  .lead { margin: 0 0 52px; max-width: 980px; font-size: var(--fs-lead); line-height: 1.5; color: var(--text); }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; }
+  .logos { display: block; margin-top: 64px; width: 100%; max-width: 1200px; }
+  .logos p { margin: 0 0 24px; font-weight: 600; color: var(--ink); display: flex; justify-content: center; align-items: center; gap: 12px; }
+  .lead :global(a) { color: var(--blue); }
+  .logos ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 48px; }
+  .logos img { height: 40px; width: auto; }
+  .logos.rating img { height: 24px; }
+  @media (max-width: 1024px) {
+    .hero { padding-top: 120px; }
+    .hero :global(h1) { margin: 5px 0 36px; }
+  }
+  @media (max-width: 767px) {
+    .hero { padding: 160px 10px 40px; }
+    .hero::before { min-height: 800px; background-image: url('/wp-content/uploads/2023/09/hero-bg-mob3.svg'); }
+    .hero :global(h1) { margin: 10px 0 24px; }
+    .lead { margin-bottom: 32px; }
+    .buttons { gap: 16px; width: 100%; flex-wrap: nowrap; }
+  }
+</style>

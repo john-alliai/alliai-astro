@@ -1,0 +1,158 @@
+{
+  "title": "Alli AI vs Writesonic – Alli AI",
+  "description": "Writesonic optimizes your content. Alll Al serves pre-rendered HTML to 50+ Al crawlers, so the words are actually reachable.",
+  "path": "/alli-ai-vs-writesonic",
+  "competitor": "Writesonic",
+  "hero": {
+    "eyebrow": "Writesonic alternative",
+    "title": "Writesonic writes you more content. The AI crawler still cannot _read the page it is on._",
+    "text": "Writesonic is more than a tracker. It monitors your AI visibility and then helps you fix it with content optimization and SEO tools. But content remediation assumes the crawler can read the page. If your javascript site returns blank HTML to GPTBot and PerplexityBot, the best content in the world is invisible to them. Alli AI serves pre-rendered HTML to 50+ AI crawlers, so the content Writesonic helps you write is actually readable.",
+    "secondary": {
+      "label": "See if AI crawlers can read your site",
+      "href": "/ai-visibility-check"
+    },
+    "captions": {
+      "them": [
+        "Writesonic",
+        "optimizes content the crawler never receives"
+      ],
+      "us": "serves the page, so the content is readable"
+    }
+  },
+  "reframe": {
+    "tag": "The layer beneath content",
+    "title": "Optimizing content the crawler never receives _changes nothing._",
+    "width": 26,
+    "paragraphs": [
+      "Writesonic is genuinely more actionable than a pure monitor. It tracks visibility across a wide set of models with no per-engine add-on fees, and it combines that with content optimization, SEO tooling, and AI traffic analytics. For a team that wants tracking and content help in one place, that is a real offer.",
+      "But its remediation lives entirely at the content layer. Writesonic’s answer to low visibility is to produce better, more structured content for the models. That is sound advice, with one precondition it does not address: <b>the crawler has to be able to read the page the content sits on.</b> For a large share of modern sites, it cannot, because the page renders client-side and arrives empty."
+    ],
+    "card": {
+      "label": "AI Search Visibility Engine",
+      "text": "Alli AI fixes that precondition. AI crawlers receive fully rendered HTML, so the content becomes readable, indexable, and citable. Writesonic optimizes the words; Alli AI makes the words reachable."
+    }
+  },
+  "question": {
+    "tag": "The real question",
+    "title": "You cannot optimize content into an answer engine that _never receives the page._"
+  },
+  "concession": {
+    "tag": "Where Writesonic is genuinely strong",
+    "title": "Where Writesonic is _genuinely strong._",
+    "paragraphs": [
+      "For an all-in-one GEO and SEO workflow, tracking, content generation, and AI traffic analytics under one subscription, Writesonic is a capable platform, and the <b>broad model coverage without add-on fees</b> is a real advantage over tools that charge per engine.",
+      "Alli AI is not a content platform. It is the technical layer that makes whatever you publish, through Writesonic or anywhere else, readable to AI crawlers in the first place."
+    ]
+  },
+  "compare": {
+    "tag": "Side by side",
+    "title": "Concede the content. Win the technical layer _underneath it._",
+    "width": 24,
+    "rows": [
+      {
+        "label": "AI visibility tracking",
+        "win": false,
+        "them": {
+          "mark": "yes",
+          "text": "Yes, broad model coverage, no per-engine fees"
+        },
+        "us": {
+          "text": "Not the product. Confirms readability via <b>LLM Mode</b>"
+        }
+      },
+      {
+        "label": "Remediation",
+        "win": true,
+        "them": {
+          "text": "Content: writing and SEO optimization"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "Technical: serves <b>pre-rendered HTML</b> so crawlers can read the page"
+        }
+      },
+      {
+        "label": "Makes a React / Vue / Next.js / Angular page readable to AI",
+        "win": true,
+        "them": {
+          "mark": "no",
+          "text": "No. Optimizes content, not rendering"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "<b>Yes</b>, no rebuild"
+        }
+      },
+      {
+        "label": "Content generation",
+        "win": false,
+        "them": {
+          "mark": "yes",
+          "text": "Yes, core strength"
+        },
+        "us": {
+          "text": "Out of scope. Alli AI fixes the page, not the prose"
+        }
+      },
+      {
+        "label": "Traditional SEO deployment",
+        "win": false,
+        "them": {
+          "text": "Recommendations and content"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "Deploys across <b>100+ sites in under 60 seconds</b>"
+        }
+      },
+      {
+        "label": "Best when",
+        "win": false,
+        "them": {
+          "text": "You want tracking plus content help in one tool"
+        },
+        "us": {
+          "text": "<b>Your pages are unreadable to AI crawlers and content alone will not fix it</b>"
+        }
+      }
+    ]
+  },
+  "how": {
+    "title": "How Alli AI actually _makes you visible._",
+    "steps": [
+      {
+        "title": "Install once.",
+        "text": "One snippet, a WordPress plugin, or your existing tag manager. Under an hour, no rebuild."
+      },
+      {
+        "title": "Detect the crawler.",
+        "text": "Alli AI recognizes 50+ AI crawlers at request time, including GPTBot, ClaudeBot, and PerplexityBot."
+      },
+      {
+        "title": "Serve readable HTML.",
+        "text": "Crawlers receive fully populated, pre-rendered HTML. Human visitors keep getting your normal site."
+      },
+      {
+        "title": "Deploy SEO at the same time.",
+        "text": "The SEO Automation Engine runs across 100+ sites in under 60 seconds, for traditional and AI search from one source of truth."
+      }
+    ]
+  },
+  "additive": {
+    "tag": "Keep writing — make the pages reachable",
+    "title": "Keep writing. Just make the _pages reachable._",
+    "text": "If Writesonic is how you produce and optimize content, keep it. The two fit together cleanly. Alli AI makes your pages readable to AI crawlers; Writesonic helps fill those pages with content worth citing. Fix the reachability first, then the content has somewhere to land.",
+    "keepLabel": "Keep using · content & optimization",
+    "keep": [
+      "Writesonic",
+      "SEMrush",
+      "Your CMS"
+    ]
+  },
+  "final": {
+    "secondary": {
+      "label": "Run a free visibility check",
+      "href": "/ai-visibility-check"
+    }
+  }
+}

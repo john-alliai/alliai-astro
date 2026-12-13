@@ -1,0 +1,420 @@
+---
+// Demo Reminder. Hand-written HTML and CSS, ported from the WordPress custom HTML embed.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Demo Reminder – Alli AI" description="Add your phone number and Alli AI sends you a text reminder before your demo call." wide>
+<div class="p-demo-reminder">
+<div class="alli-lp">
+  <section class="aam-hero">
+    <div class="aam-wrap">
+      <div class="aam-hero__layout">
+        <div class="aam-hero__intro">
+          <h1 class="aam-display aam-hero__title">Get a <span class="aam-underline">text reminder</span></h1>
+          <p class="aam-hero__sub">Add your number and we'll text you before your call.</p>
+        </div>
+        <div class="aam-form-card">
+          <div id="alli-lp-hsform"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script is:inline charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/embed/v2.js"></script>
+<script is:inline>
+  (function () {
+    function mount() {
+      if (!window.hbspt) return setTimeout(mount, 100);
+      hbspt.forms.create({
+        portalId: "23539997",
+        formId: "dbedee65-d8dc-407e-850b-c2b23eecf3df",
+        region: "na1",
+        target: "#alli-lp-hsform",
+        css: ""
+      });
+    }
+    mount();
+  })();
+</script>
+</div>
+</Base>
+
+<style is:global>
+.p-demo-reminder { overflow-x: clip; }
+@scope (.p-demo-reminder) {
+.alli-lp, .alli-lp *, .alli-lp *::before, .alli-lp *::after { box-sizing: border-box; }
+.alli-lp {
+  
+  --blue:        #0D7FF2;
+  --blue-dark:   #0A66C2;
+  --blue-soft:   #E4F0FD;
+  --yellow:      #FECE00;
+  --ink:         #0A0A0A;
+  --ink-2:       #1F2330;
+  --mute:        #5C6573;
+  --line:        #E6E8EE;
+  --line-2:      #D4D7DF;
+  --paper:       #FAFBFF;
+  --card:        #FFFFFF;
+  
+  --peach:       #FEECDB;
+  --lavender:    #EBE9FE;
+  --lavender-2:  #DCDAFB;
+  --mint:        #DDF4E8;
+  --cream:       #FFF6D5;
+  
+  --green:       #10B981;
+  --orange:      #F97316;
+  --purple:      #8B5CF6;
+  --red:         #EF4444;
+
+  font-family: var(--font), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--ink-2);
+  background: var(--paper);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11','ss01';
+}
+.alli-lp {
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  -webkit-text-size-adjust: 100%;
+}
+.alli-lp h1,
+.alli-lp h2,
+.alli-lp h3,
+.alli-lp h4,
+.alli-lp h5,
+.alli-lp h6 {
+  margin: 0 !important;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-transform: none;
+}
+.alli-lp p,
+.alli-lp ul,
+.alli-lp ol,
+.alli-lp li,
+.alli-lp figure,
+.alli-lp blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-transform: none;
+  text-decoration: none;
+  list-style: none;
+  font-family: inherit;
+}
+.alli-lp a {
+  color: inherit;
+  text-decoration: none !important;
+  box-shadow: none;
+}
+.alli-lp a:hover,
+.alli-lp a:focus {
+  text-decoration: none;
+}
+.alli-lp img,
+.alli-lp svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border: 0;
+  box-shadow: none;
+}
+.alli-lp button,
+.alli-lp input,
+.alli-lp textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+}
+.alli-lp button {
+  cursor: pointer;
+}
+.alli-lp ::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.alli-lp .aam-wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 720px) { .alli-lp .aam-wrap { padding: 0 20px; } }
+.alli-lp .aam-section { padding: 112px 0; position: relative; }
+.alli-lp .aam-section--tight { padding: 80px 0; }
+@media (max-width: 720px) {
+  .alli-lp .aam-section { padding: 72px 0; }
+  .alli-lp .aam-section--tight { padding: 56px 0; }
+}
+.alli-lp .aam-display {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  color: var(--ink);
+}
+.alli-lp .aam-h2 {
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.alli-lp .aam-h3 {
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.alli-lp .aam-h4 {
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.alli-lp .aam-lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--mute);
+}
+.alli-lp .aam-hl {
+  background: var(--yellow);
+  padding: 0.04em 0.22em 0.08em;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: var(--ink);
+}
+.alli-lp .aam-underline {
+  display: inline;
+  background-image: linear-gradient(120deg, var(--yellow) 0%, var(--yellow) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 0.32em;
+  background-position: 0 88%;
+  padding-bottom: 0.05em;
+}
+.alli-lp .aam-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+.alli-lp .aam-dot {
+  width: 8px; height: 8px;
+  border-radius: 999px;
+  background: var(--green);
+  flex-shrink: 0;
+}
+.alli-lp .aam-dot--blue { background: var(--blue); }
+.alli-lp .aam-dot--orange { background: var(--orange); }
+.alli-lp .aam-dot--purple { background: var(--purple); }
+.alli-lp .aam-dot--yellow { background: var(--yellow); }
+.alli-lp .aam-dot--green { background: var(--green); }
+.alli-lp .aam-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, transform .12s ease, box-shadow .15s ease, border-color .15s ease;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 0;
+}
+.alli-lp .aam-btn--primary {
+  background: var(--blue);
+  color: #fff !important;
+  box-shadow: 0 1px 0 rgba(13,127,242,0.5) inset, 0 1px 2px rgba(0,0,0,0.05);
+}
+.alli-lp .aam-btn--primary:hover,
+.alli-lp .aam-btn--primary:focus {
+  background: var(--blue-dark);
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+.alli-lp .aam-btn--ghost {
+  background: var(--card);
+  color: var(--ink) !important;
+  border: 1px solid rgba(10, 10, 10, 0.08);
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.04);
+}
+.alli-lp .aam-btn--ghost:hover,
+.alli-lp .aam-btn--ghost:focus {
+  color: var(--ink) !important;
+  border-color: rgba(10, 10, 10, 0.14);
+  background: var(--paper);
+}
+.alli-lp .aam-btn--ink { background: var(--ink); color: #fff !important; }
+.alli-lp .aam-btn--ink:hover,
+.alli-lp .aam-btn--ink:focus {
+  background: #1f2330;
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+.alli-lp .aam-icon { width: 16px; height: 16px; flex-shrink: 0; }
+.alli-lp .aam-hero {
+  padding: 72px 0 120px;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+.alli-lp .aam-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(254,206,0,0.16) 0%, transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(13,127,242,0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+.alli-lp .aam-hero__layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 72px;
+  align-items: center;
+}
+.alli-lp .aam-hero__tag-row { display: flex; gap: 14px; margin-bottom: 40px; flex-wrap: wrap; align-items: center; }
+.alli-lp .aam-hero__title {
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  margin-bottom: 28px !important;
+}
+.alli-lp .aam-hero__sub {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: var(--mute);
+  max-width: 34ch;
+  margin-bottom: 36px;
+}
+.alli-lp .aam-points { display: grid; gap: 14px; }
+.alli-lp .aam-points li {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 1rem; color: var(--ink-2); font-weight: 500;
+}
+.alli-lp .aam-points .aam-icon {
+  width: 22px; height: 22px; padding: 4px;
+  border-radius: 999px; background: var(--mint); color: var(--green);
+  margin-top: 1px;
+}
+.alli-lp .aam-form-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  box-shadow: 0 1px 2px rgba(10,10,10,0.04), 0 24px 48px -24px rgba(13,127,242,0.25);
+}
+.alli-lp .aam-form-card__badge {
+  position: absolute; top: -12px; left: 28px;
+  background: var(--yellow); color: var(--ink);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  padding: 5px 10px; border-radius: 6px;
+}
+.alli-lp .aam-form-card__title { margin-bottom: 8px !important; }
+.alli-lp .aam-form-card__sub { color: var(--mute); font-size: 15px; margin-bottom: 24px; }
+.alli-lp .aam-form-card__fine { color: var(--mute); font-size: 12px; margin-top: 16px; line-height: 1.5; }
+@media (max-width: 900px) {
+  .alli-lp .aam-hero { padding: 48px 0 80px; }
+  .alli-lp .aam-hero__layout { grid-template-columns: 1fr; gap: 48px; }
+  .alli-lp .aam-form-card { max-width: 520px; }
+}
+@media (max-width: 480px) {
+  .alli-lp .aam-form-card { padding: 32px 20px 24px; }
+}
+.alli-lp .hs-form fieldset { max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+.alli-lp .hs-form .hs-form-field { margin-bottom: 16px; }
+.alli-lp .hs-form .hs-form-field > label {
+  display: block; font-size: 14px; font-weight: 600; color: var(--ink);
+  margin-bottom: 8px;
+}
+.alli-lp .hs-form .hs-form-required { color: var(--red); margin-left: 2px; }
+.alli-lp .hs-form .input { margin: 0 !important; }
+.alli-lp .hs-form input[type="tel"],
+.alli-lp .hs-form input[type="text"],
+.alli-lp .hs-form input[type="email"],
+.alli-lp .hs-form select {
+  width: 100% !important;
+  height: 52px;
+  padding: 0 16px !important;
+  font-size: 16px !important;
+  color: var(--ink) !important;
+  background: var(--paper) !important;
+  border: 1px solid var(--line-2) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.alli-lp .hs-form input:focus,
+.alli-lp .hs-form select:focus {
+  outline: none;
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 4px var(--blue-soft) !important;
+  background: #fff !important;
+}
+.alli-lp .hs-form input.invalid.error { border-color: var(--red) !important; }
+.alli-lp .hs-form .hs-error-msgs { margin: 6px 0 0 !important; padding: 0 !important; list-style: none; }
+.alli-lp .hs-form .hs-error-msg,
+.alli-lp .hs-form .hs-error-msgs label { color: var(--red) !important; font-size: 13px; font-weight: 500; }
+.alli-lp .hs-form .hs-fieldtype-intl-phone.hs-input { display: flex; gap: 8px; width: 100% !important; }
+.alli-lp .hs-form .hs-fieldtype-intl-phone select { width: 110px !important; flex-shrink: 0; }
+.alli-lp .hs-form .hs-fieldtype-intl-phone input { flex: 1; }
+.alli-lp .hs-form .legal-consent-container,
+.alli-lp .hs-form .hs-richtext { font-size: 12px; color: var(--mute); line-height: 1.5; }
+.alli-lp .hs-form .hs_submit { margin-top: 8px; }
+.alli-lp .hs-form .actions { margin: 0 !important; padding: 0 !important; }
+.alli-lp .hs-form input[type="submit"],
+.alli-lp .hs-form .hs-button {
+  width: 100%;
+  height: 54px;
+  background: var(--blue) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  border-radius: 10px !important;
+  border: 0 !important;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(13,127,242,0.5) inset, 0 1px 2px rgba(0,0,0,0.05) !important;
+  transition: background .15s ease, transform .12s ease;
+}
+.alli-lp .hs-form input[type="submit"]:hover,
+.alli-lp .hs-form input[type="submit"]:focus { background: var(--blue-dark) !important; transform: translateY(-1px); }
+.alli-lp .submitted-message {
+  text-align: center; padding: 24px 8px; font-size: 1.0625rem; font-weight: 600; color: var(--ink);
+}
+.alli-lp .aam-hero__layout { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; gap: 0; }
+.alli-lp .aam-hero__intro { text-align: center; margin-bottom: 32px; }
+.alli-lp .aam-hero__title { font-size: clamp(2rem, 5vw, 2.75rem); margin-bottom: 12px !important; }
+.alli-lp .aam-hero__sub { margin: 0 auto; max-width: 32ch; font-size: 1.0625rem; }
+.alli-lp .aam-form-card { max-width: none; }
+}
+</style>

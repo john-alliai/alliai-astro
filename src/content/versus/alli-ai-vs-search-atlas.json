@@ -1,0 +1,169 @@
+{
+  "title": "Alli AI vs Search Atlas – Alli AI",
+  "description": "LLM Visibility tracks whether you appear in ChatGPT, Claude, and Perplexity. It does not make your website readable to the crawlers behind them.",
+  "path": "/alli-ai-vs-search-atlas",
+  "competitor": "SearchAtlas / OTTO",
+  "variant": "searchatlas",
+  "hero": {
+    "eyebrow": "Search Atlas alternative",
+    "title": "Search Atlas shows you where you are invisible in AI search. Alli AI _makes you visible._",
+    "text": "LLM Visibility tracks whether you appear in ChatGPT, Claude, and Perplexity. It does not make your website readable to the crawlers behind them. Alli AI serves pre-rendered HTML to 50+ AI crawlers, so your content is there to be read and cited. No rebuild.",
+    "secondary": {
+      "label": "Schedule a demo",
+      "href": "/demo"
+    },
+    "captions": {
+      "them": [
+        "Search Atlas",
+        "reports that you are missing"
+      ],
+      "us": "serves pre-rendered HTML, so you are cited"
+    }
+  },
+  "reframe": {
+    "tag": "The reframe",
+    "title": "Monitoring tells you about the gap. It does not _close it._",
+    "width": 22,
+    "paragraphs": [
+      "SearchAtlas's AI feature is measurement. LLM Visibility reports your presence, or absence, in AI-generated answers across ChatGPT, Claude, Gemini, and Perplexity. That is genuinely useful for knowing where you stand.",
+      "But the reason most sites are absent sits upstream of any dashboard. AI crawlers do not render pages the way a browser does. A site can load perfectly for a human visitor and still return blank or incomplete HTML to GPTBot, ClaudeBot, and PerplexityBot. Around 63% of sites built on React, Vue, and Angular come back inaccessible, and the gap reaches sites of every kind. <b>Tracking that absence does not change it.</b>"
+    ],
+    "card": {
+      "label": "AI Search Visibility Engine",
+      "text": "<b>Alli AI changes it.</b> The AI Search Visibility Engine detects AI crawlers at request time and serves them pre-rendered HTML, so your content is readable, indexable, and citable."
+    }
+  },
+  "question": {
+    "tag": "The real question",
+    "title": "The question is not “where am I invisible.” It is _what makes me visible._"
+  },
+  "concession": {
+    "tag": "Where SearchAtlas is a strong tool",
+    "title": "Where SearchAtlas is a _strong tool._",
+    "paragraphs": [
+      "This page is not an argument that SearchAtlas does nothing well. It is broad. If you want one place for keyword research, content generation, local and Google Business Profile management, paid ads, and client reporting, it covers a lot of ground, and <b>OTTO deploys on-page and technical fixes</b> without manual work. Teams that want a single subscription across many marketing jobs have a real reason to look at it.",
+      "This page is an argument about <b>one specific job: getting your site readable to AI search.</b> On that job, the two platforms are not doing the same thing."
+    ]
+  },
+  "compare": {
+    "tag": "Side by side",
+    "title": "On one job, they are _not the same thing._",
+    "width": 20,
+    "rows": [
+      {
+        "label": "What the AI feature does",
+        "win": false,
+        "them": {
+          "text": "Tracks your presence in AI answers <b>(LLM Visibility)</b>"
+        },
+        "us": {
+          "text": "Serves <b>pre-rendered HTML</b> so AI crawlers can read your site"
+        }
+      },
+      {
+        "label": "Pre-renders pages for AI crawlers",
+        "win": true,
+        "them": {
+          "mark": "no",
+          "text": "Not offered"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "<b>Yes</b>, for 50+ AI crawlers (GPTBot, ClaudeBot, PerplexityBot, and others)"
+        }
+      },
+      {
+        "label": "Makes React / Vue / Next.js / Angular pages readable to AI search",
+        "win": true,
+        "them": {
+          "mark": "no",
+          "text": "No"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "<b>Yes</b>, no rebuild"
+        }
+      },
+      {
+        "label": "Traditional SEO deployment",
+        "win": false,
+        "them": {
+          "mark": "yes",
+          "text": "Yes (OTTO)"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "Yes, across <b>100+ sites in under 60 seconds</b>"
+        }
+      },
+      {
+        "label": "Surface area",
+        "win": false,
+        "them": {
+          "text": "Broad suite: SEO, ads, content, GBP, website builder, PR"
+        },
+        "us": {
+          "text": "Focused: AI search visibility plus SEO deployment"
+        }
+      },
+      {
+        "label": "Install",
+        "win": false,
+        "them": {
+          "text": "OTTO pixel / script"
+        },
+        "us": {
+          "text": "One snippet, a WordPress plugin, or your existing tag manager. <b>Under an hour.</b>"
+        }
+      },
+      {
+        "label": "Best when",
+        "win": false,
+        "them": {
+          "text": "You want one tool for many marketing jobs"
+        },
+        "us": {
+          "text": "<b>You need your site actually visible to AI search</b>"
+        }
+      }
+    ]
+  },
+  "how": {
+    "title": "How Alli AI actually _makes you visible._",
+    "steps": [
+      {
+        "title": "Install once.",
+        "text": "One snippet, a WordPress plugin, or your existing tag manager. Under an hour, no rebuild, no engineering project."
+      },
+      {
+        "title": "Detect the crawler.",
+        "text": "Alli AI recognizes 50+ AI crawlers at request time, including GPTBot, ClaudeBot, and PerplexityBot."
+      },
+      {
+        "title": "Serve readable HTML.",
+        "text": "Those crawlers receive fully populated, pre-rendered HTML instead of an empty shell. Human visitors keep getting your normal site."
+      },
+      {
+        "title": "Deploy SEO at the same time.",
+        "text": "The same install runs the SEO Automation Engine: optimizations across 100+ sites in under 60 seconds, for traditional search and AI search from one source of truth."
+      }
+    ]
+  },
+  "additive": {
+    "tag": "Additive, not a migration",
+    "title": "You do not have to rip _anything out._",
+    "text": "If you already run Ahrefs, SEMrush, or SearchAtlas for research and content, keep them. Alli AI is the layer that makes your site readable to AI search and deploys changes at scale. It sits alongside your research tools rather than replacing them. The decision is additive, not a migration.",
+    "keepLabel": "Keep using · research & content",
+    "keep": [
+      "Ahrefs",
+      "SEMrush",
+      "SearchAtlas"
+    ]
+  },
+  "final": {
+    "secondary": {
+      "label": "Schedule a demo",
+      "href": "/demo"
+    }
+  }
+}

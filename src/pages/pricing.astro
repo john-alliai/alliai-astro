@@ -1,0 +1,2030 @@
+---
+// Pricing. The plans table is rendered in the browser from api.alliai.com (prices, add-ons, checkout forms).
+// The crawler wall, solution overview, and plans table are hand-written widgets ported from WordPress as-is.
+import Landing from '../layouts/Landing.astro';
+import Hero from '../components/sections/Hero.astro';
+import Faq from '../components/sections/Faq.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import AsSeenOn from '../components/sections/AsSeenOn.astro';
+import Heading from '../components/Heading.astro';
+const faq = [
+  {
+    "q": "Do I Have To Rebuild My Site To Show Up In AI Search?",
+    "a": "<p>No. Alli AI serves AI crawlers a pre-rendered version of your existing pages, so they can read content that would otherwise come back blank. Your site, CMS, and code stay untouched.</p>"
+  },
+  {
+    "q": "Will Alli AI Work With My CMS?",
+    "a": "<p>Yes! In fact, even if you have a CMS where it is normally difficult to make code changes, Alli can optimize your site for SEO. As long as you can add our one-line code snippet to your site, Alli can optimize it.</p>"
+  },
+  {
+    "q": "Which AI Platforms Does Alli AI Optimize For?",
+    "a": "<p>The AI Search Visibility Engine serves pre-rendered HTML to 50+ AI crawlers, including ChatGPT (GPTBot), Claude (ClaudeBot), Gemini, and Perplexity, alongside Google and Bing for traditional search.</p>"
+  },
+  {
+    "q": "Can I Cancel My Subscription?",
+    "a": "<p>You can cancel your subscription at any time in your dashboard.</p>"
+  },
+  {
+    "q": "How Do I Know If AI Crawlers Can Read My Site Right Now?",
+    "a": "<p>Turn on LLM Mode to see the exact version of your site that AI crawlers receive. If content is missing there, AI search can’t see it either.</p>"
+  }
+];
+---
+<Landing title="Pricing – Alli AI" description="Alli AI pricing: Business, Agency, and Enterprise plans for AI search visibility and SEO automation. All plans include a 10 day free trial.">
+<div class="p-pricing">
+  <Hero badge={{ text: 'AI Visibility Platform Built for Agencies & Marketing Teams', tone: 'orange' }} title="Enterprise *Power* at Your Price" text="Fix your AI and search visibility gaps and instantly deploy thousands or millions of technical AEO, GEO, and SEO optimizations across your entire website." buttons={[]} />
+  <section class="plans">
+    <Heading as="p" class="trial" text="All plans include a *10 day free trial*. Cancel anytime." />
+    <div id="pricing-section"></div>
+  </section>
+<!-- Alli AI crawler wall — standalone transparent section -->
+
+
+
+<section class="alli-crawlerwall" aria-label="AI crawlers and search engines you become visible to">
+  <div class="alli-crawlerwall__inner">
+    <div class="alli-crawlerwall__wrap">
+      <p class="alli-crawlerwall__label">
+        AI search traffic grew <b>527%</b> year-over-year
+        <span class="alli-crawlerwall__sep"></span>
+        <b>50+</b> AI crawlers supported
+        <span class="alli-crawlerwall__sep"></span>
+        Most sites have never been checked
+      </p>
+    </div>
+
+    <div class="alli-crawlerwall__viewport">
+      <div class="alli-crawlerwall__track">
+        <div class="alli-crawlerwall__group">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/openai.svg" alt="OpenAI / ChatGPT" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://cdn.simpleicons.org/claude/D97757" alt="Claude" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/gemini.svg" alt="Google Gemini" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/perplexity.svg" alt="Perplexity" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/copilot.svg" alt="Microsoft Copilot" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/bing.svg" alt="Microsoft Bing" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/google.svg" alt="Google" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/meta.svg" alt="Meta AI" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/apple.svg" alt="Apple / Applebot" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/duckduckgo.svg" alt="DuckDuckGo" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://cdn.simpleicons.org/mistralai/FA520F" alt="Mistral AI" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/grok-dark.svg" alt="Grok / xAI" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/deepseek.svg" alt="DeepSeek" loading="lazy">
+        </div>
+        <div class="alli-crawlerwall__group" aria-hidden="true">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/openai.svg" alt="" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://cdn.simpleicons.org/claude/D97757" alt="" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/gemini.svg" alt="" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/perplexity.svg" alt="" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/copilot.svg" alt="" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/bing.svg" alt="" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/google.svg" alt="" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/meta.svg" alt="" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/apple.svg" alt="" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/duckduckgo.svg" alt="" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://cdn.simpleicons.org/mistralai/FA520F" alt="" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/grok-dark.svg" alt="" loading="lazy">
+          <img decoding="async" class="alli-crawlerwall__logo" src="https://svgl.app/library/deepseek.svg" alt="" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Alli AI solution overview — standalone section -->
+
+
+
+<section class="alli-solution" data-screen-label="Solution overview">
+  <div class="alli-solution__wrap">
+    <div class="alli-solution__inner">
+      <span class="alli-solution__tag"><span class="alli-solution__dot"></span> Our solution</span>
+      <h2 class="alli-solution__title">Two engines. One snippet. <span class="alli-solution__underline">Zero rebuilds.</span></h2>
+      <p class="alli-solution__sub">Alli AI installs in under an hour via WordPress plugin, JavaScript snippet, or your existing tag manager. No engineering migration. No source code modifications.</p>
+
+      <p class="alli-solution__cms-label">Works with the platforms you already run</p>
+      <div class="alli-solution__hub">
+        <div class="alli-solution__stage">
+          <div class="alli-solution__ring alli-solution__ring--inner">
+            <div class="alli-solution__chip" style="left:50%;top:23%" title="WordPress"><img decoding="async" src="https://svgl.app/library/wordpress.svg" alt="WordPress" loading="lazy"></div>
+            <div class="alli-solution__chip" style="left:71.1%;top:33.2%" title="Shopify"><img decoding="async" src="https://svgl.app/library/shopify.svg" alt="Shopify" loading="lazy"></div>
+            <div class="alli-solution__chip" style="left:76.3%;top:56%" title="Salesforce"><img decoding="async" src="https://svgl.app/library/salesforce.svg" alt="Salesforce" loading="lazy"></div>
+            <div class="alli-solution__chip" style="left:61.7%;top:74.3%" title="HubSpot"><img decoding="async" src="https://cdn.simpleicons.org/hubspot/FF7A59" alt="HubSpot" loading="lazy"></div>
+            <div class="alli-solution__chip" style="left:38.3%;top:74.3%" title="Webflow"><img decoding="async" src="https://svgl.app/library/webflow.svg" alt="Webflow" loading="lazy"></div>
+            <div class="alli-solution__chip" style="left:23.7%;top:56%" title="Cloudflare"><img decoding="async" src="https://svgl.app/library/cloudflare.svg" alt="Cloudflare" loading="lazy"></div>
+            <div class="alli-solution__chip" style="left:28.9%;top:33.2%" title="Lovable"><img decoding="async" src="https://svgl.app/library/lovable.svg" alt="Lovable" loading="lazy"></div>
+          </div>
+
+          <div class="alli-solution__ring alli-solution__ring--outer">
+            <div class="alli-solution__chip" style="left:66.8%;top:9.3%" title="JavaScript"><img decoding="async" src="https://svgl.app/library/javascript.svg" alt="JavaScript" loading="lazy"></div>
+            <div class="alli-solution__chip" style="left:90.7%;top:33.2%" title="Python"><img decoding="async" src="https://svgl.app/library/python.svg" alt="Python" loading="lazy"></div>
+            <div class="alli-solution__chip" style="left:90.7%;top:66.8%" title="PHP"><img decoding="async" src="https://svgl.app/library/php.svg" alt="PHP" loading="lazy"></div>
+            <div class="alli-solution__chip" style="left:66.8%;top:90.7%" title="Ruby on Rails"><img decoding="async" src="https://cdn.simpleicons.org/rubyonrails/D30001" alt="Ruby on Rails" loading="lazy"></div>
+            <div class="alli-solution__chip" style="left:33.2%;top:90.7%" title="Nginx"><img decoding="async" src="https://svgl.app/library/nginx.svg" alt="Nginx" loading="lazy"></div>
+            <div class="alli-solution__chip" style="left:9.3%;top:66.8%" title="Apache"><img decoding="async" src="https://cdn.simpleicons.org/apache/D22128" alt="Apache" loading="lazy"></div>
+            <div class="alli-solution__chip" style="left:9.3%;top:33.2%" title="Akamai"><img decoding="async" src="https://cdn.simpleicons.org/akamai/0090FF" alt="Akamai" loading="lazy"></div>
+            <div class="alli-solution__chip" style="left:33.2%;top:9.3%" title="AWS CloudFront"><img decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS CloudFront" loading="lazy"></div>
+          </div>
+
+          <div class="alli-solution__node">
+            <img decoding="async" class="alli-solution__node-logo" src="/wp-content/uploads/2024/01/Alli-AI-Square-Image.png" alt="Alli AI" loading="lazy">
+          </div>
+        </div>
+        <p class="alli-solution__cap">…and more — just ask customer service about any integration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+  <Faq badge={{ text: 'Answers to the Questions you might have', tone: 'blue' }} title="Frequently _Asked_ Questions" text="Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day." items={faq} />
+  <Testimonials />
+  <AsSeenOn />
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/pluralize/8.0.0/pluralize.min.js" defer="defer"></script>
+<script is:inline>
+  const clearRound = (value, prec) => {
+    return Math.ceil(value * 100, prec) / 100
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const pricingSection = document.querySelector('#pricing-section');
+    const BASE_URI = `https://api.alliai.com`;
+    const hiddenProducts = [];
+
+    const planColors = ["#FB6514", "#12B76A", "#7A5AF8"]
+
+    const planImages = [
+      "/wp-content/uploads/2023/09/Consultant.svg",
+      "/wp-content/uploads/2023/09/Agency.svg",
+      "/wp-content/uploads/2023/09/Entreprise.svg",
+    ];
+    const checkCircle = `<svg class="check-circle" width="20" height="20" viewBox="0 0 20 20" fill="#12B76A" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9.99935 18.3332C5.39697 18.3332 1.66602 14.6022 1.66602 9.99984C1.66602 5.39746 5.39697 1.6665 9.99935 1.6665C14.6017 1.6665 18.3327 5.39746 18.3327 9.99984C18.3327 14.6022 14.6017 18.3332 9.99935 18.3332ZM9.16818 13.3332L15.0608 7.44061L13.8823 6.2621L9.16818 10.9762L6.81119 8.61909L5.63267 9.79767L9.16818 13.3332Z" />
+    </svg>`;
+    const timesCircle = `<svg width="20" height="20" class="times-circle" viewBox="0 0 20 20" fill="#F04438" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9.99935 18.3332C5.39697 18.3332 1.66602 14.6022 1.66602 9.99984C1.66602 5.39746 5.39697 1.6665 9.99935 1.6665C14.6017 1.6665 18.3327 5.39746 18.3327 9.99984C18.3327 14.6022 14.6017 18.3332 9.99935 18.3332ZM9.99935 8.82134L7.64232 6.4643L6.46381 7.64281L8.82085 9.99984L6.46381 12.3568L7.64232 13.5353L9.99935 11.1783L12.3563 13.5353L13.5348 12.3568L11.1778 9.99984L13.5348 7.64281L12.3563 6.4643L9.99935 8.82134Z" />
+    </svg>`;
+    const infoCircle = `<svg width="14" height="14" class="info-circle" viewBox="0 0 14 14" fill="#626262" xmlns="http://www.w3.org/2000/svg">
+    <path d="M6.99935 12.8332C3.77769 12.8332 1.16602 10.2215 1.16602 6.99984C1.16602 3.77817 3.77769 1.1665 6.99935 1.1665C10.221 1.1665 12.8327 3.77817 12.8327 6.99984C12.8327 10.2215 10.221 12.8332 6.99935 12.8332ZM6.41602 6.4165V9.9165H7.58268V6.4165H6.41602ZM6.41602 4.08317V5.24984H7.58268V4.08317H6.41602Z" />
+    </svg>`;
+
+    /*
+    const planColors = {
+        "consultant": "#FB6514",
+        "agency": "#12B76A",
+        "enterprise": "#7A5AF8",
+    }
+    const planImages = {
+        "consultant": "/wp-content/uploads/2023/09/Consultant.svg",
+        "agency": "/wp-content/uploads/2023/09/Agency.svg",
+        "enterprise": "/wp-content/uploads/2023/09/Entreprise.svg",
+    }*/
+
+    let isMonthly = true;
+
+    const mockProductFeatures = {
+
+      'business': {
+        header: "Includes:",
+        features: [
+          { label: "AI Search Visibility Engine", isNew: true },
+          { label: "Pre-rendering for 50+ AI crawlers" },
+          { label: "AI Bot Traffic Live Monitor" }, // TODO: confirm public-facing name for the Visibility dashboard
+          { label: "LLM Mode", isNew: true },
+          { label: "Keyword Tracking" },
+          { label: "Site Speed Optimizer" },
+          { label: "Link Builder" },
+          { label: "Standard Reports" },
+          { label: "Weekly crawl (and recommendations)" },
+        ]
+      },
+
+      'agency': {
+        header: "Everything in Business Plus:",
+        features: [
+          { label: "API Access", comingSoon: false },
+          { label: "White Label Snippet Hosting", comingSoon: false }
+        ],
+      },
+
+      'enterprise': {
+        header: "Everything in Agency Plus:",
+        features: [
+          { label: "Full White Label Dashboard" }
+        ]
+      }
+    }
+
+    function getCookie(name) {
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop().split(';').shift();
+    }
+
+    const getProducts = async function () {
+      const endpoint = `${BASE_URI}/api/v3/payments/products`;
+      try {
+        let response = await fetch(endpoint);
+        return await response.json();
+      } catch (error) {
+        console.error(error);
+      } finally {
+        pricingSection.classList.add('loaded');
+      }
+    };
+
+    async function renderProducts(section) {
+      let htmlData = '';
+
+      let periodLabels = '';
+      const data = await getProducts();
+      const products = data?.products;
+
+      if (!products.length) {
+        return;
+      }
+
+      const productsHash = products.reduce((hash, obj) => ({
+        ...hash,
+        [obj.id]: obj,
+      }), {});
+
+      const allAddons = products.filter(el => el.kind === 'add-on');
+      let plans = products.filter(el => el.kind === 'plan')
+      .sort((a, b) => (a.prices[0].recurring_interval > b.prices[0].recurring_interval) ? 1 : -1)
+      .reverse();
+
+      let uniquePlansPeriod = [...new Set(plans.map(el => el.prices[0].name))];
+
+      uniquePlansPeriod.forEach((el, index) => {
+        let products = plans.filter(elem => elem.prices[0].name === el);
+        const isActive = index === 0 ? 'active' : '';
+        products.sort((a, b) => (a.prices[0].amount > b.prices[0].amount) ? 1 : -1);
+
+        const segment = `
+        <div class="carousel-item ${isActive}">
+					<div class="slide-item">
+            ${products.map((product, index) => (renderProductSlide({
+          product,
+          productsHash,
+          allAddons,
+          index
+        }))).join('')}
+          </div>
+        </div>`;
+
+        htmlData += segment;
+
+        if (uniquePlansPeriod.length > 1) {
+          periodLabels += `<li class="${isActive}" data-target="#demo" data-slide-to="${index}">${el}</li>`;
+        }
+      });
+
+      document.getElementById(section).innerHTML =
+        `<div id="demo" class=" carousel-container carousel hm-pricing-container monthly">
+        <div class="hm-pricing-toggle">
+          <span class="hm-toggle-label" id="hmMonthlyLabel">Monthly</span>
+          <label class="hm-switch">
+            <input type="checkbox" id="hmPricingToggle" />
+            <span class="hm-slider"></span>
+          </label>
+          <span class="hm-toggle-label active" id="hmAnnualLabel">Annual
+            <span class="hm-annual-badge">Save up to 17%</span>
+          </span>
+        </div>
+        <div class="carousel-inner">
+          ${htmlData}
+        </div>
+
+      </div>
+
+
+
+`;
+
+      const saveUpTo = document.getElementsByClassName('save-up-to');
+      const toggleButton = document.getElementById("hmPricingToggle");
+      const slides = document.querySelectorAll('.carousel-inner .carousel-item');
+      const monthlyToggle = document.getElementById('hmMonthlyLabel');
+      const yearlyToggle = document.getElementById('hmAnnualLabel');
+      const pricingContainer = document.getElementsByClassName("hm-pricing-container")[0];
+
+      const handlePeriodSwitch = (currentIndex) => {
+
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[currentIndex].classList.add('active');
+
+        if(currentIndex){
+          pricingContainer.classList.add("monthly");
+        }else {
+          pricingContainer.classList.remove("monthly");
+        }
+
+        isMonthly = !currentIndex;
+      }
+
+      Object.values(saveUpTo)?.forEach((item) => {
+        item.addEventListener('click', () => {
+          handlePeriodSwitch(0);
+          toggleButton.checked = true;
+        })
+      })
+
+      slides.forEach(slide => slide.classList.remove('active'));
+      slides[1].classList.add('active');
+      // const toggleButtons = document.querySelectorAll('[data-slide-to]');
+
+
+      toggleButton.addEventListener('click', (event) => {
+        handlePeriodSwitch(event.target.checked ? 0 : 1);
+      });
+      monthlyToggle.addEventListener('click', () => {
+        handlePeriodSwitch(1);
+        toggleButton.checked = false;
+      });
+      yearlyToggle.addEventListener('click', () => {
+        handlePeriodSwitch(0);
+        toggleButton.checked = true;
+      });
+
+      var inputElements = document.querySelectorAll('.range-slider-quantity')
+      inputElements.forEach((el) => {
+
+        el.addEventListener("mouseup", function (event) {
+          var $input = event.target;
+          var currentValue = +$input.value;
+          var currentMax = +$input.max;
+          var currentMin = +$input.min;
+          var initialMax = +$input.dataset.initialMax;
+
+
+          var isMoreThenMax = currentValue === currentMax && currentMax >= initialMax;
+          var isMin = $input && currentValue === +$input.min && Boolean(currentValue);
+
+          if (!currentValue && currentMax === initialMax) {
+            return;
+          }
+
+          if ((currentValue / currentMax === 1) || isMoreThenMax || isMin) {
+
+            var addon_price = parseFloat($input.dataset.price) * Math.ceil(currentValue / parseInt($input.dataset.batch));
+            const output = ($input.dataset.current = addon_price, $input.nextElementSibling);
+
+            var newMax;
+            var newMin = 0;
+
+            if (isMoreThenMax && !isMin) {
+              newMax = currentMax * 10;
+              newMin = currentMax;
+            } else {
+              newMax = currentMax * 0.1;
+              if (newMax !== initialMax) {
+                newMin = currentMin * 0.1;
+              }
+            }
+
+            $input.max = newMax;
+            $input.min = newMin;
+
+            const percentValue = (currentValue / $input.max);
+
+            output.style.transform = `translateX(-${Math.round((output.clientWidth - 30) / 2)}px)`;
+            output.style.left = `${percentValue * (Math.round($input.clientWidth - 30))}px`;
+          }
+        });
+      })
+
+    }
+
+    const renderInfoContainer = (content) => {
+      if (!content) {
+        return '';
+      }
+
+      return `
+        <div class="info-container">
+          <sup>
+            ${infoCircle}
+          </sup>
+          <div class="popover">
+            ${content}
+          </div>
+        </div>
+      `
+    }
+
+    const renderFeatureAddon = function (props) {
+      const {
+        product,
+        addon
+      } = props;
+
+      let price = addon.prices.find(item => item.tier === product.tier);
+      if (!price) {
+        return ``;
+      }
+      const isSingleton = addon.singleton;
+      const isYearly = product.prices[0]?.recurring?.interval === 'year';
+
+      const addonName = addon[`name${isSingleton ? "" : "_plural"}`];
+
+      const addonPrice = new Intl.NumberFormat('en-US', {
+        // maximumSignificantDigits: 5,
+        minimumFractionDigits: 2,
+        style: 'currency',
+        currency: 'USD',
+      }).format(clearRound(price.amount / 100 / (isYearly ? 12 : 1), 2));
+
+      const perItem = price.quantable ? ` per <b>${price.divide_by} ${pluralize(addon.label, price.divide_by)}</b>` : "";
+
+      return `
+        <span>${addonName} from <b>${addonPrice}</b> ${perItem}</span>
+      `
+    }
+
+    const renderFeatureAddons = function ({ product, featureKey, allAddons }) {
+
+      const addons = allAddons.filter(item =>
+        item.key === featureKey && !item.conditional && item
+      );
+      if (addons.length) {
+        let result = ""
+        addons.forEach(addon => {
+          result += renderFeatureAddon({ product, addon })
+        });
+
+        return renderInfoContainer(result);
+      }
+
+      return "";
+    }
+
+
+    const renderDefaultAddon = function (props) {
+      const {
+        tiers,
+        addon,
+        tier
+      } = props;
+
+      const productPrice = tier && addon.prices.find(price => price.tier === tier);
+      const price = (tiers ? tiers[1].unit_amount_decimal : productPrice?.amount) / 100;
+
+      const addonPrice = new Intl.NumberFormat('en-US', {
+        //  maximumSignificantDigits: 5,
+        maximumFractionDigits: 10,
+        minimumFractionDigits: 2,
+        style: 'currency',
+        currency: 'USD',
+      }).format(price);
+
+      const count = tiers ? new Intl.NumberFormat().format(tiers[0].up_to) : ""
+
+      return `<div class="hm-feature">
+        <span><b>${count}</b> ${addon.name_plural} ${tiers ? "included, then" : "for"} <b>${addonPrice}</b> per ${addon.label}</span>
+      </div>`
+    }
+
+    const renderConditionalAddons = function ({ product, addons, renderedAddon, productsHash }) {
+      let result = ""
+
+      if (addons?.length) {
+        sortByName(addons).forEach(addon => {
+          const tiers = addon.prices.find(item => product.tier === item.tier).tiers
+
+          result += renderDefaultAddon({ tiers, addon, tier: product.tier })
+        });
+
+      } else if (renderedAddon?.tiers) {
+        result += renderDefaultAddon({
+          tiers: renderedAddon.tiers,
+          addon: productsHash[renderedAddon.product_id],
+          tier: product.tier
+        })
+      }
+
+      return result ? renderInfoContainer(result) : "";
+    }
+
+
+    const renderDefaultAddons = function (addons, productsHash, productId) {
+      // deprecated on 3.0 version
+      let result = '';
+
+      // filter addon to be only default and not conditional
+      const defaultAddons = addons
+      .filter(addon => !productsHash[addon.product_id]?.conditional && addon)
+      ?.sort((a, b) => {
+        return productsHash[a.product_id].name > productsHash[b.product_id].name ? 1 : -1;
+      });
+
+      defaultAddons.forEach((el, idx) => {
+        result += renderDefaultAddon({ tiers: el.tiers, addon: productsHash[el.product_id], tier: el.tier })
+      });
+
+      return result;
+    };
+
+
+    const renderOptionalAddons = function (props) {
+      const { addons, productsHash, productId, allAddons } = props
+      // if(hiddenProducts.some(id => productId === id)){
+      //   return "";
+      // }
+      let result = '';
+      addons
+      .filter(addon => !hiddenProducts.some(id => addon.product_id === id))
+      .map((el, idx) => {
+        const isToggle = !el.quantable;
+        // find conditional addons connected to the optional addons
+        const conditionalAddons = allAddons.filter(addon => {
+          return addon.requirements === productsHash[el.product_id].key
+        })
+
+        let addonInput;
+        if (isToggle) {
+          addonInput =
+            `
+          <input
+            type="hidden"
+            disabled="disabled"
+            value="${el.id}"
+            name="payments_subscription[subscription_addons_attributes][${idx}][price_id]"
+          />
+          <input
+            type="checkbox"
+            class="addon-toggle alli-toggle"
+            id="tgl-${productId + el.id}"
+            data-toggle="toggle"
+            data-price="${el.amount / 100 * el.default_quantity}"
+            data-size="sm"
+            data-style="fast"
+            data-width="100%"
+            data-addon-product-id="${productId}"
+          />
+          <label for="tgl-${productId + el.id}" class="sup-toggle-btn" data-tg-off="OFF" data-tg-on="ON"></label>`;
+
+        } else {
+          addonInput =
+            `
+          <input
+            type="hidden"
+            value="${el.id}"
+            name="payments_subscription[subscription_addons_attributes][${idx}][price_id]"
+          />
+          <input
+            value="0"
+            class="addon-toggle-range range-slider-quantity"
+            type="range"
+            data-price="${el.amount / 100}"
+            data-current="0.0"
+            data-batch="${(el.divide_by)}"
+            step="${el.divide_by}"
+            min="0"
+            max="${el.divide_by * 100}"
+            data-initial-max="${el.divide_by * 100}"
+            name="payments_subscription[subscription_addons_attributes][${idx}][quantity]"
+          />
+          <output>${el.default_quantity}</output>`;
+        }
+        let addon;
+
+        if (el.recurring) {
+          const addonLabel = renderFeatureAddon({ product: el, addon: productsHash[el.product_id] });
+          const hasConditionalAddons = conditionalAddons.length > 0
+          const hasTiers = el.tiers?.length > 0;
+
+          addon = `<div class="addon-container">
+            <div class="hm-feature">
+              ${addonLabel}
+              ${hasConditionalAddons ? renderConditionalAddons({
+            product: productsHash[productId],
+            addons: conditionalAddons
+          }) : ""}
+              ${hasTiers ? renderConditionalAddons({
+            product: productsHash[productId],
+            productsHash,
+            renderedAddon: el
+          }) : ""}
+            </div>
+          <div class="form-group ${el.quantable ? 'range-group' : ''}">
+            ${addonInput}
+          </div>
+        </div>`;
+        } else {
+          addon = `<div>
+          ${timesCircle}
+          ${productsHash[el.product_id].name}
+        </div>`;
+        }
+        result += addon;
+      });
+      return result;
+    };
+
+    const sortByName = (sortedArray) => sortedArray.sort((a, b) => a.name > b.name ? 1 : -1)
+
+
+    const renderProductFeatures = function (product) {
+      if (!mockProductFeatures[product.label]) {
+        return "";
+      }
+
+      return `
+      <div>
+        <div class="hm-features-header">${mockProductFeatures[product.label]?.header}</div>
+        ${mockProductFeatures[product.label]?.features?.map((item) => {
+        return `
+            <div class="hm-feature">
+              ${item.label}${item.comingSoon ? '<span class="hm-coming-soon">coming soon!</span>' : ''}${item.isNew ? '<span class="hm-new">New</span>' : ''}
+            </div>
+          `;
+      }).join('')}
+      </div>
+    `;
+    };
+
+    const renderProductSlide = function (props) {
+      const { product, productsHash, allAddons, index } = props;
+      let queryString = window.location.search;
+      // check if we have utm or ref options in url link
+      if (window.AlliAI.isUTM && !window.AlliAI.isUTM()) {
+        // check saved in coockie params
+        const utmRefParams = getCookie('_alli_utm');
+        // refill params
+        queryString = utmRefParams ? utmRefParams : "";
+      } else {
+        // save params to coockie
+        window.AlliAI.setCookie('_alli_utm', queryString, 30);
+      }
+
+      const submissionURL = `${BASE_URI}/subscriptions${queryString}`;
+
+      let price = product.prices[0];
+      const isYearly = price?.recurring?.interval === 'year';
+
+      const endPrice = price.amount / 100 / (isYearly ? 12 : 1);
+
+      //
+      const planPrice = new Intl.NumberFormat(
+        'en-US', {
+          maximumFractionDigits: 0,
+          style: 'currency',
+          currency: 'USD',
+          // minimumFractionDigits: isYearly ? 0 : 2
+        }).format(endPrice);
+
+      // const sortedDefaultAddons = sortByName(product.default_addons);
+      const sortedOptionalAddons = sortByName(product.optional_addons);
+
+      const annuallPrice = (price.amount / 100).toLocaleString("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0
+      });
+
+      const pricePeriodYearly = price.recurring.interval === 'year';
+      const savingPrice = ((price.amount / (100 * ( !pricePeriodYearly ? 1 : 10 ))) * 2).toLocaleString("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0
+      });
+
+      // let sortedDefaultAddonsComponent = '';
+      //
+      // if (sortedDefaultAddons.length) {
+      //     sortedDefaultAddonsComponent = `
+      //         ${renderDefaultAddons(sortedDefaultAddons, productsHash, product.id)}
+      //         <hr/>
+      //     `;
+      // }
+
+      // const productTierName = product?.tier?.match(/^(.+?)-/)?.[1] || planColors[Object.keys(planColors)[0]];
+
+
+      const priceDetails = () => {
+
+        return `
+        <div class="hm-billing-frequency">
+          ${Boolean(pricePeriodYearly) ? `
+              <div class="billed-annually">
+                <span class="billed-annually-price-value">${annuallPrice}</span> billed annually
+          </div>
+            ` : ''
+        }
+        </div>
+        <div class="hm-savings">
+          <b>You save <span class="year-savings-price-value">${savingPrice}</span> per year</b>
+        </div>
+      `
+      }
+
+      return `
+
+      <form method="post" action="${submissionURL}" accept-charset="UTF-8">
+        <div class="hm-pricing-card ${product.highlight ? "highlighted" : ""} ${Boolean(product.label === 'agency') ? 'popular': ''}" data-product-id=${product.id}>
+          ${Boolean(product.label === 'agency') ? `
+          <div class="hm-popular-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>
+            </svg>
+            Most Popular
+          </div>
+        ` : ''}
+        <input value="${price.id}" type="hidden" name="payments_subscription[price_id]" id="payments_subscription_price_id" />
+
+        <div class="hm-plan-name"> ${product.name}</div>
+        <div class="hm-plan-description">${product.description}</div>
+        <div class="hm-price">
+          ${product.demo ? "Individual" : `
+            <div data-current="${(price.amount / 100).toFixed(1)}" class="hm-price-value">${planPrice}</div>
+            <span>/month${Boolean(pricePeriodYearly) ? ` <sup class="has-tip" data-tip="Rounded for readability">*</sup>` : "" }</span>
+          `}
+        </div>
+        <div class="hm-price-savings">
+          ${(!Boolean(product.demo)) ? priceDetails() : ""}
+        </div>
+        <div class="button-submit ${product.demo ? "button-submit--demo" : ""}">
+          <button type="submit" class="hm-cta-button first-cta-button">
+            <span>${product.demo ? 'Request demo' : 'Get Started'}</span>
+          </button>
+        </div>
+        <div class="hm-features">
+          <div class="hm-features-container">
+            <div class="hm-feature">
+                <span>${product.site_max ?? `Unlimited<sup>*</sup>`} Sites</span>
+                ${renderFeatureAddons({ product, featureKey: "site_max", productsHash, allAddons })}
+            </div>
+            <div class="hm-feature">
+                <span>${product.membership_max ?? `Unlimited<sup>*</sup>`} Team Members</span>
+                ${renderFeatureAddons({ product, featureKey: "membership_max", productsHash, allAddons })}
+            </div>
+            <div class="hm-feature addon-container">
+                <span>${new Intl.NumberFormat().format(product.keyword_max) ?? new Intl.NumberFormat().format(10000)} Keywords
+            ${renderFeatureAddons({ product, featureKey: "keyword_max", productsHash, allAddons })}</span>
+            </div>
+            <div class="hm-feature addon-container">
+                <span>${new Intl.NumberFormat().format(product.page_max) ?? `${new Intl.NumberFormat().format(25, 0)}`} Pages
+                ${renderFeatureAddons({ product, featureKey: "page_max", productsHash, allAddons })}</span>
+            </div>
+            <hr/>
+            ${renderProductFeatures(product)}
+          </div>
+
+        </div>
+
+      </div>
+    </form>
+    `;
+    };
+
+    //<hr/>
+    // <div class="addons-container">
+    //   ${renderOptionalAddons({ addons: sortedOptionalAddons, productsHash, productId: product.id, allAddons })}
+    // </div>
+
+    renderProducts('pricing-section');
+
+// range slider scripts
+    var shorten = function (value) {
+      if (value > 1000000000)
+        return [value / 1000000000, "B"];
+      else if (value > 1000000)
+        return [value / 1000000, "M"];
+      else if (value > 9999)
+        return [value / 1000, "K"];
+      else
+        return [value, ""];
+    }
+
+
+    // $body.on("input", "#pricing-section input[type='range'].addon-toggle-range", function (event) {
+    //   var $input = $(this);
+    //   var $price = $input.closest(".hm-pricing-card").find(".hm-price-value");
+    //   var $priceAnnually = $input.closest(".hm-pricing-card").find(".billed-annually-price-value");
+    //   // var $priceSavingsAnnually = $input.closest(".hm-pricing-card").find(".year-savings-price-value");
+    //
+    //   var value = parseInt($input.val());
+    //   var applied_price = parseFloat($input.data("current"));
+    //   var addon_price = parseFloat($input.dataset.price) * Math.ceil(value / parseInt($input.dataset.batch));
+    //   var current_price = parseFloat($price.data("current"));
+    //   var new_price = Math.round((current_price - applied_price + addon_price + Number.EPSILON) * 100) / 100;
+    //   var human, humanAnnually, priceSavingsAnnually;
+    //
+    //   var shortened = shorten(new_price);
+    //   var savingPrice = shorten((current_price - applied_price) / 10 * 2);
+    //   //
+    //   // priceSavingsAnnually = (savingPrice[0]).toLocaleString("en-US", {
+    //   //   style: "currency",
+    //   //   currency: "USD",
+    //   //   maximumFractionDigits: savingPrice[0] % 1 === 0 ? 0 : 2
+    //   // }) + savingPrice[1];
+    //
+    //   humanAnnually = (shortened[0]).toLocaleString("en-US", {
+    //     style: "currency",
+    //     currency: "USD",
+    //     maximumFractionDigits: shortened[0] % 1 === 0 ? 0 : 2
+    //   }) + shortened[1];
+    //
+    //   human = (shortened[0]).toLocaleString("en-US", {
+    //     style: "currency",
+    //     currency: "USD",
+    //     maximumFractionDigits: shortened[0] % 1 === 0 ? 0 : 2
+    //   }) + shortened[1];
+    //
+    //   if(!isMonthly){
+    //     shortened = shorten(!isMonthly ? new_price / 12 : new_price);
+    //     human = (shortened[0]).toLocaleString("en-US", {
+    //       style: "currency",
+    //       currency: "USD",
+    //       maximumFractionDigits: shortened[0] % 1 === 0 ? 0 : 2
+    //     }) + shortened[1];
+    //
+    //     // priceSavingsAnnually = (savingPrice[0]).toLocaleString("en-US", {
+    //     //   style: "currency",
+    //     //   currency: "USD",
+    //     //   maximumFractionDigits: savingPrice[0] % 1 === 0 ? 0 : 2
+    //     // }) + savingPrice[1];
+    //   }
+    //
+    //
+    //
+    //   const output = ($input.dataset.current = addon_price, $input.nextElementSibling);
+    //
+    //
+    //   const percentValue = ($input.value / $input.max);
+    //   ($input.dataset.current = addon_price, $input.nextElementSibling).val(shorten(value).join(""));
+    //
+    //
+    //   $price.data("current", new_price).text(human);
+    //
+    //   $priceAnnually.text(humanAnnually);
+    //   // $priceSavingsAnnually.text(priceSavingsAnnually);
+    //
+    //   output.style.transform = `translateX(-${Math.round((output.clientWidth - 30) / 2)}px)`;
+    //   output.style.left = `${percentValue * (Math.round($input.clientWidth - 30))}px`;
+    // });
+
+
+  });
+</script>
+</div>
+</Landing>
+
+<style>
+  .p-pricing > :global(section) { position: relative; }
+  .plans { max-width: var(--container); margin: 0 auto; padding: 0 20px 40px; }
+  .plans :global(.trial) { margin: 0 0 32px; text-align: center; font-size: 20px; font-weight: 600; color: var(--ink); }
+</style>
+
+<style is:global>
+@keyframes alli-crawlerwall-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@scope (.p-pricing) {
+.alli-crawlerwall,
+.alli-crawlerwall *,
+.alli-crawlerwall *::before,
+.alli-crawlerwall *::after {
+  box-sizing: border-box;
+}
+.alli-crawlerwall {
+  --blue: #0D7FF2;
+  --ink: #0A0A0A;
+  --ink-2: #1F2330;
+  --mute: #5C6573;
+  --line-2: #D4D7DF;
+  font-family: var(--font), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--ink-2);
+  background: transparent;
+  width: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.alli-crawlerwall__inner {
+  padding: 56px 0;
+}
+.alli-crawlerwall__wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.alli-crawlerwall__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+  margin: 0 auto 28px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.alli-crawlerwall__label b {
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.alli-crawlerwall__sep {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line-2);
+  flex: 0 0 auto;
+}
+.alli-crawlerwall__viewport {
+  position: relative;
+  overflow: hidden;
+  padding-top: 4px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.alli-crawlerwall__track {
+  display: flex;
+  width: max-content;
+  animation: alli-crawlerwall-scroll 55s linear infinite;
+}
+.alli-crawlerwall__viewport:hover .alli-crawlerwall__track {
+  animation-play-state: paused;
+}
+.alli-crawlerwall__group {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  padding: 0 28px;
+  flex: 0 0 auto;
+}
+.alli-crawlerwall__logo {
+  display: block;
+  width: auto !important;
+  height: 30px !important;
+  max-width: 120px !important;
+  max-height: 30px !important;
+  flex: 0 0 auto;
+  border: 0;
+  box-shadow: none;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.55;
+  transition: filter .25s ease, opacity .25s ease;
+}
+.alli-crawlerwall__logo:hover {
+  filter: grayscale(0);
+  opacity: 1;
+}
+@media (max-width: 720px) {
+  .alli-crawlerwall__wrap {
+    padding: 0 20px;
+  }
+
+  .alli-crawlerwall__inner {
+    padding: 40px 0;
+  }
+}
+@media (max-width: 560px) {
+  .alli-crawlerwall__sep {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alli-crawlerwall__track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 24px;
+    width: 100%;
+  }
+}
+}
+
+@keyframes alli-solution-spin-cw {
+  to { transform: rotate(360deg); }
+}
+@keyframes alli-solution-spin-ccw {
+  to { transform: rotate(-360deg); }
+}
+@scope (.p-pricing) {
+.alli-solution,
+.alli-solution *,
+.alli-solution *::before,
+.alli-solution *::after {
+  box-sizing: border-box;
+}
+.alli-solution {
+  --blue: #0D7FF2;
+  --yellow: #FECE00;
+  --ink: #0A0A0A;
+  --card: #FFFFFF;
+  --green: #10B981;
+  font-family: var(--font), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 112px 0;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 78% 60% at 50% -6%, rgba(13,127,242,0.40) 0%, transparent 60%),
+    radial-gradient(ellipse 42% 38% at 50% 2%, rgba(13,127,242,0.34) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 60% at 96% 112%, rgba(254,206,0,0.20) 0%, transparent 56%),
+    linear-gradient(165deg, #0C1426 0%, #0A0F1E 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.alli-solution::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.085) 1px, transparent 1.4px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 40%, #000 0%, transparent 84%);
+          mask-image: radial-gradient(ellipse 88% 78% at 50% 40%, #000 0%, transparent 84%);
+  pointer-events: none;
+}
+.alli-solution__wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.alli-solution__inner {
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: center;
+}
+.alli-solution__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  padding: 7px 13px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.alli-solution__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--yellow);
+  box-shadow: 0 0 0 4px rgba(254,206,0,0.15);
+}
+.alli-solution__title {
+  margin: 0 0 24px;
+  color: #fff;
+  font-size: clamp(2.4rem, 5.2vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+.alli-solution__underline {
+  display: inline;
+  background-image: linear-gradient(120deg, var(--yellow) 0%, var(--yellow) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 0.32em;
+  background-position: 0 88%;
+  padding-bottom: 0.05em;
+}
+.alli-solution__sub {
+  max-width: 60ch;
+  margin: 0 auto 40px;
+  color: rgba(255,255,255,0.72);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.65;
+}
+.alli-solution__cms-label {
+  margin: 0 0 22px;
+  color: rgba(255,255,255,0.5);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.alli-solution__hub {
+  margin-top: 4px;
+}
+.alli-solution__stage {
+  position: relative;
+  width: min(580px, 100%);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+.alli-solution__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.alli-solution__ring::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(125,178,255,0.28);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.alli-solution__ring--inner {
+  animation: alli-solution-spin-cw 60s linear infinite;
+}
+.alli-solution__ring--inner::before {
+  width: 54%;
+  height: 54%;
+}
+.alli-solution__ring--outer {
+  animation: alli-solution-spin-ccw 85s linear infinite;
+}
+.alli-solution__ring--outer::before {
+  width: 88%;
+  height: 88%;
+}
+.alli-solution__chip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 22px -10px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04);
+  outline: 2px solid transparent;
+  transition: box-shadow .2s ease, outline-color .2s ease;
+  z-index: 2;
+}
+.alli-solution__chip:hover {
+  box-shadow: 0 12px 26px -8px rgba(0,0,0,0.6);
+  outline-color: rgba(13,127,242,0.55);
+}
+.alli-solution__chip img {
+  display: block;
+  width: 30px !important;
+  height: 30px !important;
+  max-width: 30px !important;
+  max-height: 30px !important;
+  object-fit: contain;
+  border: 0;
+  box-shadow: none;
+  will-change: transform;
+}
+.alli-solution__ring--inner .alli-solution__chip img {
+  animation: alli-solution-spin-ccw 60s linear infinite;
+}
+.alli-solution__ring--outer .alli-solution__chip img {
+  animation: alli-solution-spin-cw 85s linear infinite;
+}
+.alli-solution__node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 10px rgba(13,127,242,0.16),
+    0 0 36px -4px rgba(13,127,242,0.45),
+    0 18px 44px -14px rgba(0,0,0,0.55);
+  z-index: 4;
+}
+.alli-solution__node-logo {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  border: 0;
+  box-shadow: none;
+}
+.alli-solution__stage:hover .alli-solution__ring,
+.alli-solution__stage:hover .alli-solution__chip img {
+  animation-play-state: paused;
+}
+.alli-solution__cap {
+  margin: 22px 0 0;
+  color: rgba(255,255,255,0.55);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+@media (max-width: 720px) {
+  .alli-solution {
+    padding: 72px 0;
+  }
+
+  .alli-solution__wrap {
+    padding: 0 20px;
+  }
+
+  .alli-solution__stage {
+    width: 100%;
+    aspect-ratio: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .alli-solution__ring {
+    display: contents;
+  }
+
+  .alli-solution__ring--inner .alli-solution__chip img,
+  .alli-solution__ring--outer .alli-solution__chip img {
+    animation: none;
+  }
+
+  .alli-solution__node {
+    position: static;
+    transform: none;
+    order: -1;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 4px;
+  }
+
+  .alli-solution__chip {
+    position: static !important;
+    transform: none !important;
+    top: auto !important;
+    left: auto !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alli-solution__ring,
+  .alli-solution__chip img {
+    animation: none !important;
+  }
+}
+}
+
+@keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+@scope (.p-pricing) {
+#pricing-section {
+    --plan-box-gap: 24px;
+    --items-margin: 24px;
+    font-family: var(--font), Sans-serif;
+    color: #626262;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5;
+    min-height: auto;
+  }
+#pricing-section .slide-item {
+    display: flex;
+    gap: var(--plan-box-gap);
+    flex-wrap: nowrap;
+  }
+#pricing-section .plan-box {
+    border-radius: 16px;
+    border: 1px solid #EEE;
+    background: #FFF;
+    width: calc((100% - var(--plan-box-gap) * 2) / 3);
+  }
+#pricing-section .plan-box.highlighted {
+    box-shadow: 0px 32px 54px -12px rgba(16, 24, 40, 0.10);
+  }
+#pricing-section .plan-box .button-submit > button {
+    width: 100%;
+    min-height: 60px;
+    border-radius: 8px;
+    background-color: #eee;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #18232A;
+    font-family: var(--font), sans-serif;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+#pricing-section .plan-box .button-submit > button svg {
+    fill: currentColor;
+    width: 1.33em;
+    height: 1.33em;
+  }
+#pricing-section .plan-box.highlighted .button-submit > button {
+    background-color: var(--blue);
+    color: #fff;
+  }
+#pricing-section .button-submit.button-submit--demo > button {
+    background-color: #000;
+    color: #fff;
+  }
+.has-tip {
+    position: relative;
+    cursor: pointer;
+    color: var(--primary-color);
+  }
+.has-tip::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translateX(-50%) scale(.8);
+    padding: 14px 8px;
+    cursor: pointer;
+    width: max-content;
+    font-size: 14px;
+    white-space: normal;
+    background: white;
+    color: black;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s ease, transform .15s ease;
+  }
+.has-tip:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+#pricing-section .plan-box__inner {
+    padding: 40px;
+  }
+#pricing-section hr {
+    margin: var(--items-margin) 0;
+    border: none;
+    border-top: 1px solid #FDDCAB;
+  }
+#pricing-section .popular hr {
+    border-top-color: white;
+  }
+#pricing-section .plan-head {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: var(--items-margin);
+  }
+#pricing-section .plan-title {
+    font-size: 32px;
+    margin: 0;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+#pricing-section .plan-image {
+    flex-shrink: 0;
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    object-position: center center;
+  }
+#pricing-section .subtext-p {
+    min-height: 60px;
+    font-size: 20px;
+  }
+#pricing-section .subtext-p + hr {
+    margin-top: 32px;
+  }
+#pricing-section .plan-price {
+    color: #060606;
+    font-size: 40px;
+    font-weight: 900;
+    margin-bottom: var(--items-margin);
+  }
+#pricing-section .plan-price sup {
+    display: inline-block;
+    vertical-align: super;
+    font-weight: 500;
+    font-size: 0.35em;
+    text-transform: capitalize;
+    color: #626262;
+  }
+#pricing-section .description {
+    width: 100%;
+  }
+#pricing-section .addon-container-li,
+  #pricing-section .description > div {
+    padding: 5px 0;
+    display: flex;
+    align-items: flex-start;
+    column-gap: 4px;
+  }
+#pricing-section .description > div b {
+    font-weight: 600;
+  }
+#pricing-section .description > div + hr {
+    margin-top: 32px;
+  }
+#pricing-section .description > div > svg {
+    flex-shrink: 0;
+    margin-top: 0.1em;
+    display: inline-block;
+    vertical-align: top;
+  }
+#pricing-section .info-container {
+    position: relative;
+    display: inline-block;
+  }
+#pricing-section .info-container sup {
+    position: relative;
+  }
+#pricing-section .info-container svg {
+    display: block;
+  }
+#pricing-section .info-container sup:before {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: -5px;
+  }
+#pricing-section .popover {
+    pointer-events: none;
+    display: block;
+    position: absolute;
+    top: auto;
+    bottom: calc(100% + 10px);
+    transition-property: opacity, visibility, transform;
+    transition-duration: 0.35s;
+    transition-timing-function: ease;
+    transform-origin: 0% 100%;
+    left: 0px;
+    width: 250px;
+    padding: 10px;
+    border: 1px solid gray;
+    border-radius: 4px;
+    background-color: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px) scale(0.9);
+    box-shadow: 0px 2px 15px 0px rgba(0, 0, 0, 0.15);
+  }
+#pricing-section .addon-container {
+    position: relative;
+    flex-wrap: wrap;
+  }
+#pricing-section .popover svg {
+    display: inline-block;
+    vertical-align: middle;
+    margin-top: -0.2em;
+  }
+#pricing-section .info-container:hover .popover {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    z-index: 1;
+  }
+#pricing-section .addon-toggle-range {
+    -webkit-appearance: none;
+    height: 10px;
+    border-radius: 5px;
+    width: 100%;
+    cursor: pointer;
+    background: #eee;
+  }
+#pricing-section .addon-toggle-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    border: 1px solid #0C7FF2;
+    filter: drop-shadow(0px 1px 3px rgba(0, 0, 0, 0.15));
+  }
+#pricing-section .form-group.range-group {
+    position: relative;
+    width: 100%;
+    margin-top: 55px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+#pricing-section .form-group output {
+    pointer-events: none;
+    cursor: default;
+    padding: 8px 12px;
+    color: #344054;
+    background: #fff;
+    font-family: var(--font), sans-serif;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 12px;
+    width: max-content;
+    text-align: center;
+    position: absolute;
+    bottom: calc(100% + 20px);
+    filter: drop-shadow(0px 5px 4px rgba(16, 24, 40, 0.07));
+  }
+#pricing-section .form-group output:after {
+    content: "";
+    display: block;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    position: absolute;
+    background-color: #fff;
+    transform: rotate(45deg);
+    left: calc(50% - 5.5px);
+    bottom: -4px;
+  }
+#pricing-section .button {
+    margin-top: 30px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+#pricing-section .button.hex-btn .elementor-button {
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+#pricing-section form {
+    display: block;
+    width: 100%;
+  }
+#pricing-section:before {
+    content: "";
+    position: absolute;
+    display: block;
+    top: 100px;
+    left: calc(50% - 22px);
+    width: 45px;
+    height: 45px;
+    border: 5px solid #f3f3f3;
+    border-top: 6px solid #047bf8;
+    border-radius: 100%;
+    margin: auto;
+    animation: spin 1s infinite linear;
+  }
+#pricing-section.loaded:before {
+    display: none;
+  }
+@media (max-width: 1300px) {
+    #pricing-section {
+      --plan-box-gap: 12px;
+      --items-margin: 20px;
+    }
+  }
+@media (max-width: 1024px) {
+    #pricing-section .slide-item {
+      --plan-box-gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+
+    }
+
+    #pricing-section .plan-box {
+      width: calc((100% - var(--plan-box-gap)) / 2);
+    }
+  }
+@media (max-width: 767px) {
+
+    #pricing-section .plan-box {
+      width: 100%;
+    }
+
+    #pricing-section .plan-box__inner {
+      padding: 20px;
+    }
+  }
+#pricing-section .carousel-indicators {
+    display: flex;
+    position: relative;
+    background-color: #fff;
+    border: 2px solid #047bf8;
+    padding: 0.5rem;
+    border-radius: 99px;
+    margin: 0 auto 30px;
+    width: max-content;
+  }
+#pricing-section .carousel-indicators li {
+    margin: 0;
+    text-indent: unset;
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: color 0.15s ease-in;
+  }
+#pricing-section .carousel-indicators li.active {
+    background-color: var(--blue);
+    color: white;
+  }
+#pricing-section .addon-toggle {
+    display: none;
+  }
+#pricing-section .addon-toggle,
+  #pricing-section .addon-toggle:after,
+  #pricing-section .addon-toggle:before,
+  #pricing-section .addon-toggle *,
+  #pricing-section .addon-toggle *:after,
+  #pricing-section .addon-toggle *:before,
+  #pricing-section .addon-toggle + .sup-toggle-btn {
+    box-sizing: border-box;
+  }
+#pricing-section .addon-toggle + .sup-toggle-btn {
+    margin: 1rem 0 0;
+    outline: 0;
+    display: block;
+    width: 100%;
+    height: 2em;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    border-radius: 5px;
+  }
+#pricing-section .addon-toggle + .sup-toggle-btn:after,
+  #pricing-section .addon-toggle + .sup-toggle-btn:before {
+    position: relative;
+    display: block;
+    content: "";
+    width: 50%;
+    height: 100%;
+  }
+#pricing-section .addon-toggle + .sup-toggle-btn:after {
+    left: 0;
+  }
+#pricing-section .addon-toggle + .sup-toggle-btn:before {
+    display: none;
+  }
+#pricing-section .addon-toggle:checked + .sup-toggle-btn:after {
+    left: 50%;
+  }
+#pricing-section .addon-toggle + .sup-toggle-btn {
+    overflow: hidden;
+    backface-visibility: hidden;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(128, 128, 128, 0.7);
+  }
+#pricing-section .addon-toggle + .sup-toggle-btn:after,
+  #pricing-section .addon-toggle + .sup-toggle-btn:before {
+    display: inline-block;
+    transition: all 0.4s ease;
+    width: 100%;
+    text-align: center;
+    position: absolute;
+    line-height: 2em;
+    color: #fff;
+  }
+#pricing-section .addon-toggle + .sup-toggle-btn:after {
+    left: 100%;
+    content: attr(data-tg-on);
+  }
+#pricing-section .addon-toggle + .sup-toggle-btn:before {
+    left: 0;
+    content: attr(data-tg-off);
+    color: #000;
+  }
+#pricing-section .addon-toggle + .sup-toggle-btn:active {
+    background: #888;
+  }
+#pricing-section .addon-toggle + .sup-toggle-btn:active:before {
+    left: -10%;
+  }
+#pricing-section .addon-toggle:checked + .sup-toggle-btn {
+    background: linear-gradient(270deg, #0d60b8 0%, #027dff 100%);
+  }
+#pricing-section .addon-toggle:checked + .sup-toggle-btn:before {
+    left: -100%;
+  }
+#pricing-section .addon-toggle:checked + .sup-toggle-btn:after {
+    left: 0;
+  }
+#pricing-section .addon-toggle:checked + .sup-toggle-btn:active:after {
+    left: 10%;
+  }
+.carousel-item {
+    display: none;
+  }
+.carousel-item.active {
+    display: block;
+  }
+.hm-coming-soon {
+    background-color: #ECF6FF;
+    color: #0A4B8E;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    display: block;
+    vertical-align: middle;
+  }
+.hm-new {
+    background-color: #ECFDF3;
+    color: #12B76A;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    display: block;
+    vertical-align: middle;
+  }
+.hm-feature {
+    margin-bottom: 8px;
+  }
+.hm-pricing-container {
+    --primary-color: #0C7FF2 !important;
+    --heading-color: #060606 !important;
+    --text-color: #18232A !important;
+    --bg-color: #FFFFFF !important;
+    max-width: 1400px;
+    margin: 0 auto !important;
+    padding: 20px;
+    font-family: var(--font), sans-serif !important;
+  }
+.hm-pricing-toggle {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 16px !important;
+    margin-bottom: 50px !important;
+  }
+.hm-toggle-label {
+    color: var(--text-color) !important;
+    font-size: 16px !important;
+    cursor: pointer !important;
+    transition: color 0.3s ease, font-weight 0.3s ease;
+  }
+.hm-toggle-label.active {
+    color: var(--primary-color) !important;
+    font-weight: 600 !important;
+  }
+.hm-switch {
+    position: relative !important;
+    display: inline-block !important;
+    width: 60px !important;
+    height: 32px !important;
+  }
+.hm-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+.hm-slider {
+    position: absolute !important;
+    cursor: pointer !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc !important;
+    transition: .4s;
+    border-radius: 34px !important;
+  }
+.hm-slider:before {
+    position: absolute !important;
+    content: "" !important;
+    height: 24px !important;
+    width: 24px !important;
+    left: 4px !important;
+    bottom: 4px !important;
+    background-color: white !important;
+    transition: .4s;
+    border-radius: 50% !important;
+  }
+input:checked + .hm-slider {
+    background-color: var(--primary-color) !important;
+  }
+input:checked + .hm-slider:before {
+    transform: translateX(28px) !important;
+  }
+.hm-annual-badge {
+    position: absolute;
+    background-color: #ECFDF3 !important;
+    color: #12B76A;
+    padding: 4px 12px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    margin-left: 8px !important;
+    white-space: nowrap;
+    display: inline-block;
+  }
+.hm-pricing-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 24px !important;
+  }
+.hm-pricing-card {
+    background: var(--bg-color) !important;
+    border-radius: 12px !important;
+    padding: 48px 24px 48px 24px !important;
+    position: relative !important;
+    border: 1px solid #EEEEEE !important;
+    box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-height: 680px !important;
+    height: 100%;
+  }
+.hm-price-savings {
+    display: block;
+    width: 100%;
+    height: 60px;
+  }
+.monthly .hm-price-savings {
+    height: 16px;
+  }
+.hm-pricing-separator {
+    border: none !important;
+    border-top: 1px solid #EEEEEE !important;
+    margin: 16px 0 !important;
+    width: 100% !important;
+  }
+.hm-pricing-card.popular .hm-pricing-separator {
+    border-top: 1px solid rgba(255, 255, 255, 0.5) !important;
+  }
+.hm-pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+  }
+.hm-pricing-card.popular {
+    background: linear-gradient(180deg, #FFE67F 0%, #FFCE00 100%) !important;
+    
+  }
+.hm-popular-badge {
+    position: absolute !important;
+    top: -12px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background: #2E90FA !important;
+    color: #FFFFFF !important;
+    padding: 8px 24px !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+    box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05) !important;
+  }
+.hm-popular-badge svg {
+    width: 16px !important;
+    height: 16px !important;
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+  }
+.hm-plan-name {
+    color: var(--heading-color) !important;
+    font-size: 32px !important;
+    font-weight: bold !important;
+    margin-bottom: 8px !important;
+  }
+.hm-plan-description {
+    color: var(--text-color) !important;
+    font-size: 16px !important;
+    margin-bottom: 12px !important;
+    min-height: 48px !important;
+  }
+.hm-price {
+    font-size: 40px !important;
+    color: var(--heading-color) !important;
+    font-weight: bold !important;
+  }
+.hm-price-value {
+    display: inline;
+  }
+.hm-price span {
+    font-size: 16px !important;
+    color: var(--text-color) !important;
+  }
+.hm-billing-frequency {
+    color: var(--text-color) !important;
+    font-size: 14px !important;
+    opacity: 0.8 !important;
+  }
+.hm-pricing-container.monthly .billed-monthly {
+    display: inline-block;
+  }
+.hm-pricing-container .billed-monthly,
+  .hm-pricing-container.monthly .billed-annually {
+    display: none;
+  }
+.save-up-to {
+    color: var(--primary-color) !important;
+    cursor: pointer;
+    display: none;
+  }
+.hm-pricing-container.monthly .save-up-to {
+    display: inline-block;
+  }
+.hm-savings {
+    color: var(--primary-color) !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+.hm-pricing-container.monthly .hm-savings {
+    visibility: hidden;
+    opacity: 0;
+  }
+.hm-features-container {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+.hm-features {
+    display: flex;
+    flex-direction: column;
+    list-style: none !important;
+    font-size: 18px;
+    padding: 0 !important;
+    margin: 0;
+    flex-grow: 1 !important;
+  }
+.hm-features-header {
+    font-size: 18px;
+    font-weight: 600 !important;
+    color: var(--primary-color) !important;
+    margin: 16px 0px !important;
+  }
+.hm-feature {
+    color: var(--text-color) !important;
+    padding: 4px 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+  }
+.hm-feature {
+    position: relative !important;
+    padding-left: 28px !important;
+  }
+.hm-feature::before {
+    content: "" !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23060606' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-check'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    width: 16px !important;
+    height: 16px !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 18px !important;
+    transform: translateY(-50%) !important;
+    color: var(--primary-color) !important;
+    font-weight: bold !important;
+  }
+.hm-cta-button {
+    width: 100%;
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    text-align: center !important;
+    padding: 12px 24px !important;
+    border-radius: 6px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    display: block !important;
+
+    transition: background-color 0.3s ease !important;
+    border: none;
+  }
+.hm-cta-button.first-cta-button {
+    margin-bottom: 24px;
+  }
+.hm-pricing-card.popular .hm-cta-button {
+    background-color: white !important;
+    color: var(--primary-color) !important;
+  }
+@media (max-width: 768px) {
+    .hm-pricing-grid {
+      grid-template-columns: 1fr !important;
+    }
+
+    .hm-pricing-card {
+      margin-bottom: 24px !important;
+    }
+  }
+}
+</style>

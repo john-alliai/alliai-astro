@@ -1,0 +1,50 @@
+---
+// Press logos in an endless CSS marquee. The list is rendered twice; the second copy is hidden from screen readers.
+import Heading from '../Heading.astro';
+const logos = [
+  ['2023/09/Logo-Saas.svg', 'Product Hunt', 263, 60], ['2023/10/Logo-howtogeek.svg', 'How-To Geek', 240, 40],
+  ['2023/10/Logo-Forbes.svg', 'Forbes', 154, 40], ['2023/09/logo6.svg', 'Indie Hackers', 69, 60],
+  ['2023/09/logo5.svg', 'Crunchbase', 292, 60], ['2023/09/logo4.svg', 'Gizmodo', 277, 60],
+  ['2023/09/logo3.svg', 'Quartz', 256, 60], ['2023/09/logo2.svg', 'Lifehacker', 188, 60],
+  ['2023/09/logo1.svg', 'DataFox', 139, 60], ['2024/09/backlinko-gs.svg', 'Backlinko', 188, 25],
+  ['2024/09/clickup-gs-1.svg', 'ClickUp', 244, 60], ['2024/09/dorik-gs-1.svg', 'Dorik', 193, 65],
+  ['2024/09/HubSpot-Logo-gs-1.svg', 'HubSpot', 230, 60], ['2024/09/influencer-hub-gs-1.svg', 'Influencer Marketing Hub', 274, 60],
+  ['2024/09/Jasper-gs-1.svg', 'Jasper', 278, 60], ['2024/09/logotransparent-header-dark-gs-1.svg', 'Elegant Themes', 130, 60],
+  ['2024/09/webfx-logo-gs-1.svg', 'WebFX', 239, 60], ['2024/09/Wordlift-gs-1.svg', 'WordLift', 193, 60],
+  ['2024/09/yahoo-gs-1.svg', 'Yahoo', 426, 60], ['2024/09/exploding-topics-gs-2.svg', 'Exploding Topics', 832, 60],
+] as const;
+---
+<section class="aso">
+  <Heading text="_As Seen On_" />
+  <div class="marquee">
+    {[0, 1].map((copy) => (
+      <ul aria-hidden={copy ? 'true' : undefined}>
+        {logos.map(([f, alt, w, h]) => <li><img src={`/wp-content/uploads/${f}`} alt={copy ? '' : alt} width={w} height={h} loading="lazy" /></li>)}
+      </ul>
+    ))}
+  </div>
+</section>
+
+<style>
+  .aso { text-align: center; overflow: hidden; }
+  .aso > :global(h2) { font-size: min(48px, var(--fs-h2)); }
+  .marquee { display: flex; width: max-content; padding: 75px 0; }
+  ul { list-style: none; margin: 0; padding: 0 60px 0 0; display: flex; align-items: center; gap: 60px; flex: none; }
+  li { flex: none; }
+  img { display: block; height: 60px; width: auto; max-width: none; }
+  @media (max-width: 767px) {
+    .marquee { padding: 24px 0; }
+    img { height: 40px; }
+    ul { gap: 40px; padding-right: 40px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee { animation: scroll 90s linear infinite; }
+    .marquee:hover { animation-play-state: paused; }
+    @keyframes scroll { to { translate: -50% 0; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { width: auto; justify-content: center; }
+    ul { flex-wrap: wrap; justify-content: center; gap: 24px; }
+    ul[aria-hidden] { display: none; }
+  }
+</style>

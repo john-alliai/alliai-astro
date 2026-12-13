@@ -1,0 +1,235 @@
+{
+  "title": "Agency SEO Tool – Alli AI",
+  "description": "Designed for SEO agencies, Alli AI automates on-page SEO tasks, adapts to algorithm changes in real-time, and optimizes at scale. Say goodbye to inefficiencies and hello to strategic growth.",
+  "path": "/agency-seo-tool",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Built For SEO Agencies",
+        "tone": "green"
+      },
+      "title": "Manage 3x More Clients\n*Without* Adding Headcount",
+      "text": "Alli AI automates SEO deployment across your entire client portfolio. Create one optimization rule, deploy to 100+ client sites in under 60 seconds while enabling their sites to appear in ChatGPT, Perplexity, and Claude.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "youtube": "zJ8BOflaK1E"
+    },
+    {
+      "type": "rows",
+      "title": "What's *Really* Limiting Your Agency's Growth",
+      "rows": [
+        {
+          "badge": {
+            "text": "The Manual Work Ceiling",
+            "tone": "orange"
+          },
+          "title": "Repetitive Work Is Capping Your Client Capacity",
+          "text": "Your team does the same work across every client, page by page, site by site. It takes 2 - 5 minutes per page. Multiply that across 30 clients and thousands of pages, and you're burning 60+ hours monthly on work that doesn't scale.",
+          "bullets": [
+            "Same optimizations repeated across dozens of clients",
+            "Senior talent stuck on implementation instead of strategy",
+            "New business means new headcount at current pace"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/Agency-SEO-Tool-Illustration-1.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "The Tech Stack Chaos",
+            "tone": "green"
+          },
+          "title": "Every Client Has a Different CMS. You Need Different Tools for Each.",
+          "text": "Each new client means new platform. Each platform requires different tools, different workflows, different expertise. Your team juggles five toolsets to manage fifteen clients and onboarding a new CMS means starting from scratch.",
+          "bullets": [
+            "No single tool works across all client platforms",
+            "Team members specialize by CMS, creating bottlenecks",
+            "New client tech stacks slow down onboarding"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/Enterprise-SEO-Tool-Illustration-3.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "The AI Search Blind Spot",
+            "tone": "purple"
+          },
+          "title": "Your Clients' Modern Sites Are Invisible to ChatGPT and Perplexity",
+          "text": "AI search grew 527% in 2025 but clients built with modern web frameworks are missing it entirely. JavaScript frameworks return blank pages to AI crawlers. Your clients don't exist in ChatGPT or Perplexity while their competitors get cited.",
+          "bullets": [
+            "63% of modern sites are invisible to AI crawlers",
+            "JavaScript frameworks return blank HTML to ChatGPT, Claude, Perplexity, etc.",
+            "Traditional SEO tools can't detect or fix this infrastructure problem"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/AI-Crawler-Enablement-Illustration-1.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "title": "Scale Your Agency With *One Platform*",
+      "rows": [
+        {
+          "badge": {
+            "text": "Automate the Repetitive Work",
+            "tone": "orange"
+          },
+          "title": "Deploy to Every Client Site in 60 Seconds",
+          "text": "Create one optimization rule, deploy to your entire client portfolio simultaneously. Scale client count 3x without scaling headcount and triple your profit margins.",
+          "bullets": [
+            "One rule deploys to unlimited client sites",
+            "10,000+ page updates in under 60 seconds",
+            "Bulk Optimization Across Entire Portfolio"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/Agency-SEO-Tool-Illustration-2.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "One Tool for Every Client",
+            "tone": "green"
+          },
+          "title": "WordPress, Shopify, React: It All Works the Same Way",
+          "text": "Install one code snippet on any client site regardless of their CMS or tech stack. Same workflow, same interface, same results. Take on any client without worrying about their platform. Onboard new sites in minutes, not days.",
+          "bullets": [
+            "Works on WordPress, Shopify, Wix, Squarespace, custom builds",
+            "Full support for React, Vue, Next.js, Angular",
+            "5 minute installation, no hosting access required"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/Enterprise-SEO-Tool-Illustration-6.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Enable AI Search Visibility",
+            "tone": "purple"
+          },
+          "title": "Make Every Client Site Accessible to AI Crawlers",
+          "text": "Alli AI's server-side rendering automatically serves pre-rendered HTML to ChatGPT, Perplexity, and Claude. Your clients' JavaScript sites go from invisible to fully accessible, no platform migrations required. Add AI visibility as a new service offering.",
+          "bullets": [
+            "Automatic detection for 50+ crawlers",
+            "Works on JavaScript sites that return blank pages to AI",
+            "New revenue stream: AI search visibility services"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/AI-Crawler-Enablement-Illustration-5.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Trusted by Agencies Worldwide",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "How does pricing work for agencies managing multiple clients?",
+          "a": "<p>Alli AI offers agency plans that scale with your client count. You can manage multiple client sites under one account, with pricing tiers based on total sites and pages. Most agencies see ROI within the first month through labor savings alone.</p>"
+        },
+        {
+          "q": "Can I white label Alli AI for my clients?",
+          "a": "<p>Yes. Agency plans include white label options so you can present the platform under your own brand. Your clients see your agency’s expertise – powered by Alli AI’s infrastructure behind the scenes.</p>"
+        },
+        {
+          "q": "How do I onboard a new client site?",
+          "a": "<p>Install a single code snippet on their site, takes about 5 minutes regardless of their CMS. No backend access, FTP, or hosting credentials required. Once installed, you can start deploying optimizations immediately from your dashboard.</p>"
+        },
+        {
+          "q": "What if my client has a complex or custom-built site?",
+          "a": "<p>Alli AI works on any website that can add a JavaScript snippet, which covers virtually every platform including custom React, Vue, and Angular applications. The same workflow applies whether it’s WordPress or a completely custom build.</p>"
+        },
+        {
+          "q": "We're concerned about the cost of implementing a new SEO tool. Is Alli AI worth the investment?",
+          "a": "<p>Alli AI offers a range of flexible pricing plans designed to suit agencies of all sizes. By automating manual tasks, streamlining workflows, and driving better results for clients, Alli AI quickly delivers a <a href=\"/cost-saving-calculator\">positive return on investment</a>, making it a valuable asset for your agency’s growth.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Get Started Today",
+        "tone": "yellow"
+      },
+      "title": "Transform Your Agency's _SEO Strategy_ with Alli AI",
+      "text": "Experience the power of automation, real time updates, and comprehensive optimization with Alli AI. Schedule a demo now to see how our platform can revolutionize your SEO workflow and deliver outstanding results for your clients.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "title": "Alli AI vs Scrunch.ai – Alli AI",
+  "description": "Both make your site readable to Al. Alli Al also covers traditional search, includes it in every plan, and serves your real content.",
+  "path": "/alli-ai-vs-scrunch-ai",
+  "competitor": "Scrunch AI (AXP)",
+  "hero": {
+    "eyebrow": "Scrunch AI alternative",
+    "title": "Scrunch and Alli AI both make your site readable to AI. The difference is _coverage, packaging, and what gets served._",
+    "text": "Scrunch’s Agent Experience Platform detects AI crawlers at the CDN and serves them a separate, compressed version of your pages. Alli AI does the readability part too, and it covers traditional search from the same integration, includes the visibility engine in every plan, and serves your actual rendered content rather than a rewritten copy. Same starting point, three decisions that matter.",
+    "secondary": {
+      "label": "See if AI crawlers can read your site",
+      "href": "/ai-visibility-check"
+    },
+    "captions": {
+      "them": [
+        "Scrunch",
+        "serves AI a separate, compressed copy"
+      ],
+      "us": "serves your real content, and covers Google too"
+    }
+  },
+  "reframe": {
+    "tag": "Same starting point",
+    "title": "Both make your site readable. The comparison is about _three differences._",
+    "width": 26,
+    "paragraphs": [
+      "Both products solve the technical readability problem the same way. Scrunch’s AXP and Alli AI’s AI Search Visibility Engine both sit at the edge, detect AI crawlers in real time, and serve them clean, server-rendered HTML with no JavaScript dependency, while human visitors keep getting the normal site. Neither requires a rebuild.",
+      "So this page does not pretend Scrunch is a passive monitor. It is not. It is a capable platform with a real fix. <b>The comparison is about three differences that decide which fix fits you.</b>"
+    ],
+    "card": {
+      "label": "Three decisions",
+      "text": "Traditional search coverage, included-versus-gated packaging, and your real content versus a rewritten copy. On each one, Alli AI makes a different call."
+    }
+  },
+  "question": {
+    "tag": "The real question",
+    "title": "The question is not whether you can be served to AI. Both do that. It is _what gets served, what it costs, and whether your search traffic comes along._"
+  },
+  "concession": {
+    "tag": "An honest note on analytics",
+    "title": "Where Scrunch is _genuinely deeper._",
+    "paragraphs": [
+      "Scrunch’s monitoring is genuinely deeper than Alli AI’s. If brand-perception analytics across AI platforms are central to your work, that is a real point in Scrunch’s favor, and the two could even run together: Alli AI for readable, search-covering infrastructure that serves your real content, Scrunch for AI analytics.",
+      "This page argues that Alli AI is the better infrastructure layer, not that Scrunch has nothing to offer."
+    ]
+  },
+  "compare": {
+    "tag": "Side by side",
+    "title": "Honest on the shared rows. Clear on the _three that differ._",
+    "width": 24,
+    "rows": [
+      {
+        "label": "Serves readable HTML to AI crawlers at the edge",
+        "win": false,
+        "them": {
+          "mark": "yes",
+          "text": "Yes"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "Yes"
+        }
+      },
+      {
+        "label": "Makes a React / Vue / Next.js / Angular page readable to AI",
+        "win": false,
+        "them": {
+          "mark": "yes",
+          "text": "Yes"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "Yes"
+        }
+      },
+      {
+        "label": "Covers traditional search (Googlebot)",
+        "win": true,
+        "them": {
+          "mark": "no",
+          "text": "No, AI bots only by design"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "<b>Yes</b>, via the SEO Automation Engine"
+        }
+      },
+      {
+        "label": "What it serves AI bots",
+        "win": true,
+        "them": {
+          "text": "A separate, compressed version (example: 95.8% token reduction)"
+        },
+        "us": {
+          "text": "<b>Your actual rendered content</b>, optimized"
+        }
+      },
+      {
+        "label": "Packaging",
+        "win": true,
+        "them": {
+          "text": "AXP is a separate product, reported as an enterprise add-on"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "Visibility engine <b>included in every plan</b>"
+        }
+      },
+      {
+        "label": "Monitoring and analytics",
+        "win": false,
+        "them": {
+          "mark": "yes",
+          "text": "Strong: mentions, citations, agent traffic, share of voice"
+        },
+        "us": {
+          "text": "Proof of readability via LLM Mode and crawler-traffic monitoring, not full brand analytics"
+        }
+      },
+      {
+        "label": "Best when",
+        "win": false,
+        "them": {
+          "text": "You want deep AI analytics plus aggressive AI-only compression at enterprise scale"
+        },
+        "us": {
+          "text": "<b>You want AI and traditional search solved together, included at every tier, serving your real content</b>"
+        }
+      }
+    ]
+  },
+  "how": {
+    "title": "How Alli AI actually _makes you visible._",
+    "steps": [
+      {
+        "title": "Install once.",
+        "text": "One snippet, a WordPress plugin, or your existing tag manager. Under an hour, no rebuild."
+      },
+      {
+        "title": "Detect the crawler.",
+        "text": "Alli AI recognizes 50+ AI crawlers at request time, including GPTBot, ClaudeBot, and PerplexityBot."
+      },
+      {
+        "title": "Serve readable HTML.",
+        "text": "Crawlers receive fully rendered HTML of your actual content. Human visitors keep getting your normal site."
+      },
+      {
+        "title": "Deploy SEO at the same time.",
+        "text": "The SEO Automation Engine runs across 100+ sites in under 60 seconds, for traditional and AI search from one source of truth."
+      }
+    ]
+  },
+  "additive": {
+    "tag": "Run them together if you want both",
+    "title": "You do not have to rip _anything out._",
+    "text": "If brand-perception analytics are central to your work, keep Scrunch for the monitoring and let Alli AI be the infrastructure layer: readable to AI crawlers, covering traditional search, serving your real content. Different jobs, and they can run side by side.",
+    "keepLabel": "Keep using · AI analytics",
+    "keep": [
+      "Scrunch monitoring",
+      "Share of voice",
+      "Agent traffic"
+    ]
+  },
+  "final": {
+    "secondary": {
+      "label": "Run a free visibility check",
+      "href": "/ai-visibility-check"
+    }
+  }
+}

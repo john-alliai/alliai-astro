@@ -1,0 +1,125 @@
+{
+  "title": "Agency Partner Application – Alli AI",
+  "description": "Alli AI Agency and Enterprise subscribers can apply to the Agency Partner Program and get listed as an agency partner on our website.",
+  "path": "/agency-partner-application",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "List your Agency and get clients from Alli AI",
+        "tone": "green"
+      },
+      "title": "Become an\n*Agency Partner*",
+      "text": "Alli AI Agency and Enterprise plan subscribers can now apply to Agency Partner Program and get listed as an Agency Partner on our website.",
+      "buttons": [],
+      "logos": {
+        "title": "Trusted by 20,600+ clients",
+        "rating": true,
+        "images": []
+      }
+    },
+    {
+      "type": "cta",
+      "title": "Join The _Application List_",
+      "text": "Agency and Enterprise plan subscribers can apply. Send us your details and we will review your application.",
+      "buttons": [
+        {
+          "label": "Join the List",
+          "href": "/contact",
+          "style": "primary"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "badge": {
+        "text": "USED BY MORE THAN 10,000 WEBSITES",
+        "tone": "blue"
+      },
+      "title": "Here’s How our Agency\n_Partner_ Program Works",
+      "rows": [
+        {
+          "badge": {
+            "text": "Step 1",
+            "tone": "blue"
+          },
+          "title": "Sign Up",
+          "html": "<p>Add your details to the Application List form above.</p><p>We will carefully review all the applications and select only the top Agencies to join the Agency Partner Program.</p>",
+          "tone": "blue",
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2022/09/Alli-feature-2.webp",
+            "alt": "The Alli AI dashboard"
+          },
+          "reverse": false
+        },
+        {
+          "badge": {
+            "text": "Step 2",
+            "tone": "purple"
+          },
+          "title": "Get Listed",
+          "html": "<p>The top Agencies will receive an email invitation to complete the Agency Partner listing form. You will need to provide the following details to be displayed on or website:</p><ul><li>Agency name</li><li>Location</li><li>Services provided</li><li>Website address</li><li>Contact person</li><li>Contact email address</li><li>High resolution company logo</li></ul>",
+          "tone": "purple",
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2022/09/Alli-feature-3.webp",
+            "alt": "Alli AI SEO recommendations"
+          },
+          "reverse": true
+        },
+        {
+          "badge": {
+            "text": "Step 3",
+            "tone": "green"
+          },
+          "title": "Get Clients",
+          "html": "<p>Once we have received all your details, you will be listed on a dedicated page on <a href=\"/agency-partners\">alliai.com</a></p><p>The Alli AI Agency Partner page will be promoted on all our channels.</p><p>All the inbound leads received by Alli AI that require SEO Agency Services will be referred to the Agency Partner page.</p>",
+          "tone": "green",
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2022/09/Alli-feature-4.webp",
+            "alt": "Alli AI work reports"
+          },
+          "reverse": false
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "image": {
+        "src": "../../assets/uploads/2023/09/author-1024x955.webp",
+        "alt": "Kyle Duck, founder of Alli AI"
+      },
+      "title": "Our mission is simple:",
+      "quote": "We do everything we can to help businesses get their websites seen by AI and read by humans.",
+      "author": "Kyle Duck",
+      "role": "Founder at Alli AI",
+      "link": {
+        "label": "Follow Kyle on LinkedIn",
+        "href": "https://www.linkedin.com/in/kyleduck/",
+        "style": "outline"
+      }
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "image",
+      "src": "../../assets/uploads/2022/08/cms_compatible-a729238301d990d96c2505a6bc7d30812904cd7eaadc9a061f4af978050c47c9.webp",
+      "alt": "Alli AI works with WordPress, Shopify, Wix, Squarespace, Webflow, and any other CMS"
+    }
+  ]
+}

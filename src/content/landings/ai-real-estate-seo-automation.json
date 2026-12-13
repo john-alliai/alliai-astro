@@ -1,0 +1,235 @@
+{
+  "title": "Real Estate SEO Automation Using AI – Alli AI",
+  "description": "Overcome real estate SEO challenges with Alli AI. Automate property listing optimization, master local SEO, and fix technical issues to attract more leads.",
+  "path": "/ai-real-estate-seo-automation",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Attention Real Estate Professionals",
+        "tone": "green"
+      },
+      "title": "Scale Your *Real Estate SEO* to Match Your Listings",
+      "text": "Alli AI deploys optimizations across hundreds of property listings and location pages in under 60 seconds. Update meta tags, schema, and content at scale while making virtual tours and property galleries visible to AI search platforms.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "youtube": "oDsoVZW-lcI"
+    },
+    {
+      "type": "rows",
+      "title": "The Unique Challenges of *Real Estate SEO*",
+      "rows": [
+        {
+          "badge": {
+            "text": "The Listings Scale Problem",
+            "tone": "orange"
+          },
+          "title": "Your Inventory Moves Faster Than Your SEO Can Keep Up",
+          "text": "Hundreds of property listings, each needing unique titles, descriptions, and schema markup. New listings daily. Sold properties need updates. Price changes require refreshes. Manual optimization can't keep pace with inventory turnover.",
+          "bullets": [
+            "New listings launch faster than SEO can optimize",
+            "Sold/pending status changes require constant updates",
+            "Unique descriptions for each property takes hours"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/28.webp",
+            "alt": "Enterprise SEO | Scale Challenge"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "The Location Pages Problem",
+            "tone": "green"
+          },
+          "title": "Every Neighborhood Needs a Page. And You Can't Build Them Fast Enough",
+          "text": "Local SEO requires dedicated pages for every neighborhood, city, and zip code you serve. Creating and maintaining hundreds of location pages manually is unsustainable. And each one needs optimized titles, descriptions, and local schema.",
+          "bullets": [
+            "Hundreds of neighborhoods, cities, zip codes to cover",
+            "Each location page needs unique optimization",
+            "Manual creation doesn't scale with your market coverage"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/33.webp",
+            "alt": "Enterprise SEO | Automation"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "The AI Search Blind Spot",
+            "tone": "purple"
+          },
+          "title": "AI Crawlers See Empty Pages Instead of Your Properties",
+          "text": "Property galleries, virtual tours, interactive maps, mortgage calculators - all JavaScript rendered. AI crawlers can't execute JavaScript. ChatGPT, Perplexity, and Claude see blank pages where your listings should be.",
+          "bullets": [
+            "Virtual tours invisible to AI search",
+            "Property galleries don't render for crawlers",
+            "Interactive maps and calculators blocked"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/1.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "title": "Your Real Estation Success with Alli AI's *SEO Automation*",
+      "rows": [
+        {
+          "badge": {
+            "text": "Deploy at Listings Scale",
+            "tone": "orange"
+          },
+          "title": "Update Hundreds of Listings in 60 Seconds",
+          "text": "Create one optimization rule, deploy across all matching listings instantly. Bulk update titles, descriptions, and schema for every property type, price range, or status. New listings get optimized automatically. Sold properties update in seconds.",
+          "bullets": [
+            "One rule optimizes all listings matching your criteria",
+            "New listings inherit optimizations automatically",
+            "Status changes deploy across the portfolio instantly"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/13.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Location Page Automation",
+            "tone": "green"
+          },
+          "title": "Optimize Every Neighborhood Page From One Dashboard",
+          "text": "Deploy consistent optimization patterns across all your location pages simultaneously. One template for neighborhood pages, another for city pages, another for zip codes - each deploying to hundreds of pages with a single click.",
+          "bullets": [
+            "One rule for all neighborhood pages",
+            "Consistent local schema across every location",
+            "Add new markets without manual optimization work"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/12.webp",
+            "alt": "Ecommerce SEO Competition"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Enable AI Search Visibility",
+            "tone": "purple"
+          },
+          "title": "Make Virtual Tours and Property Galleries Visible to AI",
+          "text": "Alli AI's server side rendering serves pre-rendered HTML to ChatGPT, Perplexity, Claude, and 50+ other AI crawlers. Your JavaScript-rendered property galleries, virtual tours, and interactive features become fully accessible.",
+          "bullets": [
+            "Virtual tours accessible to AI crawlers",
+            "Property galleries fully indexed",
+            "Interactive maps and calculators visible"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/07/10.webp",
+            "alt": "Faster SEO Results"
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "Does Alli AI work with IDX/MLS integrations?",
+          "a": "<p>Yes. Alli AI works alongside your IDX integration. Property listings pulled from MLS feeds can be optimized in bulk using rules that target specific property types, price ranges, locations, or any other criteria.</p>"
+        },
+        {
+          "q": "Can an AI tool really understand the unique needs of the real estate industry?",
+          "a": "<p>Alli AI is designed to adapt to the specific challenges of various industries, including real estate. It understands the nuances of real estate SEO, such as the importance of local keywords, optimizing property listings, and enhancing mobile user experience. Alli AI leverages advanced algorithms and industry best practices to tailor your SEO strategy to the unique needs of your business, ensuring effective results.</p>"
+        },
+        {
+          "q": "Is investing in Alli AI cost-effective compared to hiring an SEO agency or doing it manually?",
+          "a": "<p>Yes, investing in Alli AI is highly cost-effective. Traditional SEO agencies can be expensive and may require long-term contracts with hefty fees. Managing SEO manually consumes valuable time and resources that could be better spent on serving your clients. Alli AI provides an affordable, scalable solution that automates time-consuming tasks, delivering a strong return on investment by boosting your online visibility and attracting more qualified leads.</p>"
+        },
+        {
+          "q": "Will using Alli AI replace the need for human input in my SEO strategy?",
+          "a": "<p>Not at all. While Alli AI automates many aspects of SEO to increase efficiency, human insight remains invaluable. The tool is designed to work alongside you, handling repetitive and complex tasks so you can focus on strategic decision-making and building relationships with clients. Alli AI enhances your capabilities but doesn’t replace the personal touch and expertise you bring to your business.</p>"
+        },
+        {
+          "q": "Can I create different optimizations for different locations?",
+          "a": "<p>Yes. Create separate rules for neighborhoods, cities, zip codes, or regions. Each rule can have unique title templates, description patterns, and schema markup tailored to that specific market.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Get Started Today",
+        "tone": "yellow"
+      },
+      "title": "_SEO_ That Moves as Fast as Your Market",
+      "text": "See how Alli AI deploys optimizations at listings scale, automates location pages, and enables AI search visibility for your real estate website.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

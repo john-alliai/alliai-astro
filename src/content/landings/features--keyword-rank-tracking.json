@@ -1,0 +1,160 @@
+{
+  "title": "Keyword Rank Tracking – Alli AI",
+  "description": "Ditch the guesswork and get crystal-clear, real-time data on how your website ranks for your target keywords.",
+  "path": "/features/keyword-rank-tracking",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Monitor Progress and Identify Trends",
+        "tone": "green"
+      },
+      "title": "Know Your *Keyword Rankings*\nOutsmart Your Competition",
+      "text": "Ditch the guesswork and get crystal-clear, real-time data on how your website ranks for your target keywords. Understand your progress, pinpoint areas for improvement, and make informed SEO decisions backed by reliable ranking information.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "../../assets/uploads/2024/04/Keyword-Rank-Tracking-Alli-AI.webp",
+      "alt": "Keyword Rank Tracking Alli AI"
+    },
+    {
+      "type": "rows",
+      "rows": [
+        {
+          "badge": {
+            "text": "Make Informed Decisions",
+            "tone": "orange"
+          },
+          "title": "Know Exactly Where\n\nYou Stand in Search",
+          "text": "Our keyword rank tracking delivers precise, up-to-date insights on how your website performs for your most important keywords. Track progress, identify opportunities, and adjust your strategy based on solid data.",
+          "bullets": [
+            "Real-time Rank Monitoring",
+            "Weekly Actionable Insights",
+            "Location-Specific Tracking"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Keyword-Rank-Tracking-Illustration-3.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Focus on Strategy, Not Setup",
+            "tone": "green"
+          },
+          "title": "Keyword Rank Tracking\n\nMade Simple",
+          "text": "Our intuitive interface takes the headache out of rank tracking. Set up your keywords, customize tracking locations, and get clear visualizations of your progress – no complex configuration required.",
+          "bullets": [
+            "Easy Keyword Management",
+            "Automated Rank Updates",
+            "User-Friendly Dashboard"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Keyword-Rank-Tracking-Illustration-2.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Measure Results Fast",
+            "tone": "purple"
+          },
+          "title": "Optimize Efficiently and\n\nVisualize Your SEO Success",
+          "text": "Don't just track rankings – understand what they mean. Our clear graphs and charts show you how your rankings change over time, letting you pinpoint what's working and where to focus for even better search visibility.",
+          "bullets": [
+            "Historical Ranking Trends",
+            "Ranking Change Alerts",
+            "Intuitive Reports"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Keyword-Rank-Tracking-Illustration-1.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "I already have a different rank tracking tool. Why should I switch?",
+          "a": "<p>While many rank tracking tools exist, Alli AI stands out by combining tracking with its broader suite of SEO optimization features. This means you don’t just get data; you get actionable recommendations based on your specific rankings, plus tools to implement those changes. Consider trying the feature alongside your existing tool to see if the added insights benefit your workflow.</p>"
+        },
+        {
+          "q": "Is keyword rank tracking really that important? Can’t I just check Google manually?",
+          "a": "<p>While you can check rankings manually, it’s time-consuming and provides limited data. Keyword rank tracking tools like Alli AI automate the process, track changes over time, monitor competitors, and offer insights into how search engine algorithms perceive your site. This saves valuable time and helps guide your SEO strategy more effectively.</p>"
+        },
+        {
+          "q": "Won't my keyword rankings fluctuate anyway? How is tracking helpful?",
+          "a": "<p>Yes, search rankings can fluctuate due to various factors. That’s precisely why tracking is so valuable! It helps you spot trends over time. Are your changes having a positive long-term effect? Do drops in rankings point to website issues or algorithm updates? Monitoring rankings gives context to seemingly random fluctuations and guides future optimization efforts.</p>"
+        },
+        {
+          "q": "How often are keyword rankings updated?",
+          "a": "<p>Alli AI offers customizable update frequencies for its keyword ranking tracking. You can choose how often rankings are checked, ensuring you have the most recent data for informed decision-making. Some plans even offer daily updates for fast-moving keywords.</p>"
+        },
+        {
+          "q": "How accurate is your keyword rank tracking data?",
+          "a": "<p>While no rank tracking tool can be 100% perfect (due to personalization of search results), Alli AI endeavors to provide accurate ranking data. They use multiple locations and simulate user behavior to deliver reliable insights. If you have specific accuracy concerns, consider testing their free trial or limited plan before committing.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Identify Areas for Improvement",
+        "tone": "yellow"
+      },
+      "title": "Start Tracking_, Start Outranking_",
+      "text": "Get the data you need to beat your competition. Set up keyword tracking effortlessly, monitor progress in real-time, and make strategic SEO decisions with Alli AI.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

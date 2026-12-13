@@ -1,0 +1,23 @@
+---
+// Endless row of AI crawler and search engine logos (homepage and comparison pages).
+// Styles come from the "alli-homepage" design system (home.css / versus.css). The label goes in the slot.
+interface Props { bing?: boolean; label: string }
+const { bing = true, label } = Astro.props;
+const logos = [
+  ['openai', 'OpenAI / ChatGPT'], ['claude', 'Claude'], ['gemini', 'Google Gemini'], ['perplexity', 'Perplexity'],
+  ['copilot', 'Microsoft Copilot'], ...(bing ? [['bing', 'Microsoft Bing']] : []), ['google', 'Google'], ['meta', 'Meta AI'],
+  ['apple', 'Apple / Applebot'], ['duckduckgo', 'DuckDuckGo'], ['mistral', 'Mistral AI'], ['grok', 'Grok / xAI'], ['deepseek', 'DeepSeek'],
+];
+---
+<div class="hero__crawlerwall" aria-label={label}>
+  <div class="wrap"><p class="crawlerwall__label"><slot /></p></div>
+  <div class="crawlerwall__viewport">
+    <div class="crawlerwall__track">
+      {[0, 1].map((copy) => (
+        <div class="crawlerwall__group" aria-hidden={copy ? 'true' : undefined}>
+          {logos.map(([f, alt]) => <img decoding="async" class="crawlerwall__logo" src={`/logos/${f}.svg`} alt={copy ? '' : alt} loading="lazy" />)}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,160 @@
+{
+  "title": "SEO A/B Testing – Alli AI",
+  "description": "Our automated A/B testing continuously analyzes real user behavior to refine your page titles, ensuring they outperform the competition for maximum search visibility.",
+  "path": "/features/seo-a-b-testing",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Automated A/B Testing",
+        "tone": "green"
+      },
+      "title": "Unlock Hidden Traffic Potential\nwith *AI-Driven Page Titles*",
+      "text": "Our automated A/B testing continuously analyzes real user behavior to refine your page titles, ensuring they outperform the competition for maximum search visibility. Spend less time tweaking titles and more time focusing on your business.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "src": "/wp-content/uploads/2024/04/Alli-AI-Explainer-Video.mp4",
+      "poster": "../../assets/uploads/2023/10/new-video-Social-media-cover-1.webp"
+    },
+    {
+      "type": "rows",
+      "rows": [
+        {
+          "badge": {
+            "text": "Test, Analyze, Optimize",
+            "tone": "orange"
+          },
+          "title": "Unleash the Power\n\nof Data-Driven Titles",
+          "text": "Unlock the full potential of your page titles. Alli AI automates A/B testing, analyzing click-through rates and user behavior to identify the variations that drive the most traffic and conversions.",
+          "bullets": [
+            "Effortless A/B Testing Setup",
+            "Data-Driven Insights",
+            "Self-Optimizing for Peak Performance"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/SEO-AB-Testing-2.webp",
+            "alt": "SEO A:B Testing 2"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Target Keywords, Maximize Impact",
+            "tone": "green"
+          },
+          "title": "Intelligent Title Generation\n\nfor Increased Visibility",
+          "text": "Don't just write titles, craft them for SEO success. Alli AI generates title variations infused with your target keywords, ensuring you capture valuable search traffic.",
+          "bullets": [
+            "AI-Powered Title Suggestions",
+            "Keyword-Focused Optimization",
+            "Maximize Search Engine Visibility"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/SEO-AB-Testing-3.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Always Improving Results",
+            "tone": "purple"
+          },
+          "title": "Adapting Titles for\n\nAlgorithmic Shifts",
+          "text": "Search engines change, and your titles need to adapt. Alli AI's automated A/B testing system continuously refines your titles to stay ahead of algorithm updates, maximizing your traffic potential over time.",
+          "bullets": [
+            "Respond to Search Trend Shifts",
+            "Stay Ahead of the Competition",
+            "Increased Long-Term Traffic"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/SEO-AB-Testing-1.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "I'm worried about harming my current SEO rankings. Could testing new titles hurt my website?",
+          "a": "<p>We understand this concern. Alli AI’s testing is designed to minimize potential disruptions. It displays title variations to limited segments of your traffic, analyzes data carefully, and implements winning titles gradually. Plus, you always have the option to pause or revert changes if needed.</p>"
+        },
+        {
+          "q": "I don't have time to learn another complex tool. Is this feature easy to use?",
+          "a": "<p>Absolutely! One of the core benefits of Alli AI is its user-friendliness. Setting up title A/B tests takes just a few minutes. Our intuitive interface and clear guidance make it simple, even if you’re new to SEO.</p>"
+        },
+        {
+          "q": "My website is built on a custom platform. Will this feature still work?",
+          "a": "<p>Alli AI’s automated A/B testing is designed to be adaptable to most website platforms. If you have concerns about compatibility, please contact our support team, and we’ll be happy to assess your specific setup.</p>"
+        },
+        {
+          "q": "I already have an SEO team. Won't this tool interfere with their work?",
+          "a": "<p>Alli AI’s A/B testing can seamlessly complement your SEO team’s efforts. It automates a time-consuming aspect of optimization, freeing up their expertise for more complex strategic tasks. Consider it a powerful assistant for their workflow.</p>"
+        },
+        {
+          "q": "The cost seems high. How can I be sure it's worth the investment?",
+          "a": "<p>We’re confident that Alli AI’s A/B testing delivers a significant return on investment. Increased search visibility often translates directly into more leads and revenue. We offer a free trial so you can experience the benefits before committing fully.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "No Coding Needed",
+        "tone": "yellow"
+      },
+      "title": "Start Optimizing Your\n_Page Titles_ Today",
+      "text": "Experience the power of data-driven titles. No technical expertise is required. See how automated A/B testing can boost your search rankings, all within an intuitive interface.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

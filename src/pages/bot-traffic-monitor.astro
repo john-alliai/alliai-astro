@@ -1,0 +1,706 @@
+---
+// AI Bot Traffic Live Monitor. Hand-written HTML and CSS, ported from the WordPress custom HTML embed.
+import Base from '../layouts/Base.astro';
+---
+<Base title="AI Bot Traffic Live Monitor – Alli AI" description="See which AI crawlers are hitting a live site right now, ChatGPT, Claude, Perplexity, and more. Explore the data, then check your own." wide>
+<div class="p-bot-traffic-monitor">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<script is:inline src="https://cdn.jsdelivr.net/npm/apexcharts" defer="defer"></script>
+
+<div class="main-content">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h2 class="page-title">AI Bot Traffic Live Monitor</h2>
+    <div class="range-selector" id="range-selector">
+      <button class="range-btn" data-range="1">Last 24 hours</button>
+      <button class="range-btn" data-range="2">48 hours</button>
+      <button class="range-btn active" data-range="7">Last 7 days</button>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero-section">
+    <p class="hero-sub">This is live traffic data from a sample of our network, classified into four categories: humans, bots, search engine crawlers, and AI crawlers. That last category is new. Most analytics tools still lump AI crawlers into generic bot traffic. This dashboard separates them so you can see what's actually happening as we countdown to bot traffic surpassing human traffic online.</p>
+    <div class="source-credit">
+      Data from Alli AI's Visibility Engine
+      <span class="separator">·</span>
+      Updated live
+      <span class="separator">·</span>
+      <a href="#methodology">Methodology</a>
+    </div>
+  </div>
+
+  <!-- Visits over time -->
+  <div class="chart-card">
+    <div class="chart-card-header"><span class="chart-card-title">Visits over time</span></div>
+    <div class="stats-row" id="visits-stats">
+      <div class="stat-card stat-card--human" data-series="human"><span class="stat-label">Human</span><span class="stat-value" id="sv-human">—</span></div>
+      <div class="stat-card stat-card--bots" data-series="bots"><span class="stat-label">Bots</span><span class="stat-value" id="sv-bots">—</span></div>
+      <div class="stat-card stat-card--se" data-series="se"><span class="stat-label">Search Engines</span><span class="stat-value" id="sv-se">—</span></div>
+      <div class="stat-card stat-card--llm" data-series="llm"><span class="stat-label">LLM</span><span class="stat-value" id="sv-llm">—</span></div>
+    </div>
+    <div class="chart-wrapper" id="visits-chart"><div class="loading-state"><div class="spinner"></div>Loading…</div></div>
+  </div>
+
+  <!-- Insight Callout 1 -->
+  <div class="insight-callout">
+    The LLM category is the one to watch. These are crawlers from OpenAI, Anthropic, Perplexity, and others requesting pages to power AI generated answers. This traffic category barely existed two years ago. Most analytics platforms still classify it as generic bot traffic, which means site owners have no visibility into how often AI platforms are accessing their content, or whether those platforms can actually read it.
+  </div>
+
+  <!-- Breakdown -->
+  <div class="breakdown-grid">
+    <div class="breakdown-card"><div class="breakdown-card-title">Top AI crawlers by traffic share</div><div id="llm-chart" style="min-height:220px"><div class="loading-state"><div class="spinner"></div>Loading…</div></div></div>
+    <div class="breakdown-card"><div class="breakdown-card-title">Top search engine crawlers by traffic share</div><div id="se-chart" style="min-height:220px"><div class="loading-state"><div class="spinner"></div>Loading…</div></div></div>
+  </div>
+
+  <!-- Insight Callout 2 -->
+  <div class="insight-callout insight-callout--neutral">
+    Non human traffic isn't just scrapers and spam anymore. A growing share comes from legitimate AI platform crawlers: OpenAI's GPTBot and ChatGPT-User, Anthropic's ClaudeBot, PerplexityBot, and others. These bots request pages to serve real user queries. That's a fundamentally different kind of bot traffic than what the internet has dealt with historically, and most websites have zero visibility into it.
+  </div>
+
+  <!-- Visitor Breakdown (full, ungated) -->
+  <div class="visitor-breakdown-card">
+    <div class="card-header"><h2 class="card-title">Visitor Breakdown</h2></div>
+    <div class="toolbar">
+      <div class="search-input-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        <input type="text" class="search-input" id="table-search" placeholder="Search by family, name, platform…">
+      </div>
+      <div class="filter-chips" id="filter-chips">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="human">Human</button>
+        <button class="chip" data-filter="bots">Bots</button>
+        <button class="chip" data-filter="se">Search Engines</button>
+        <button class="chip" data-filter="llm">LLM</button>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr>
+          <th data-col="family"><span class="th-content">Family <svg class="sort-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M7 8l3-3 3 3H7zM7 12l3 3 3-3H7z"></path></svg></span></th>
+          <th data-col="type"><span class="th-content">Type <svg class="sort-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M7 8l3-3 3 3H7zM7 12l3 3 3-3H7z"></path></svg></span></th>
+          <th data-col="visits" class="visits"><span class="th-content" style="justify-content:flex-end">Share <svg class="sort-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M7 8l3-3 3 3H7zM7 12l3 3 3-3H7z"></path></svg><span class="sort-order">1</span></span></th>
+        </tr></thead>
+        <tbody id="table-body"><tr><td colspan="3"><div class="loading-state"><div class="spinner"></div>Loading…</div></td></tr></tbody>
+      </table>
+    </div>
+    <!-- Pagination -->
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <!-- Methodology -->
+  <div class="methodology-section" id="methodology">
+    <h3>Methodology</h3>
+    <p>This dashboard displays live visitor data from a production website monitored by Alli AI's Visibility Engine. Every incoming request is classified into one of four categories based on user-agent analysis and behavioral signals.</p>
+    <div class="methodology-grid">
+      <div class="method-item">
+        <div class="method-label">Human</div>
+        <div class="method-value">Standard browser visits from real users. Identified by full browser user-agent strings and normal rendering behavior.</div>
+      </div>
+      <div class="method-item">
+        <div class="method-label">Bots</div>
+        <div class="method-value">Automated crawlers, scrapers, and monitoring tools that are not search engines or AI platforms. Includes SEO tool crawlers (Ahrefs, Majestic), uptime monitors, and unidentified automated agents.</div>
+      </div>
+      <div class="method-item">
+        <div class="method-label">Search Engines</div>
+        <div class="method-value">Crawlers from traditional search engines: Googlebot, Bingbot, YandexBot, and others. These bots index pages for conventional search results.</div>
+      </div>
+      <div class="method-item">
+        <div class="method-label">LLM</div>
+        <div class="method-value">AI platform crawlers requesting content to power AI-generated answers. Includes GPTBot, ChatGPT-User, OAI-SearchBot (OpenAI), ClaudeBot (Anthropic), PerplexityBot, and others. Matched against 50+ known AI crawler signatures, updated continuously.</div>
+      </div>
+    </div>
+    <p style="margin-top:16px">Traffic share percentages are calculated per time period based on the proportion of classified visits. The dashboard reflects data from the monitored site only and is not extrapolated to broader internet traffic. Data updates are live with each API refresh.</p>
+  </div>
+
+  <!-- Footer Credit -->
+  <div class="footer-credit">
+    <div class="footer-credit-text">Built by <strong>Alli AI</strong>. The Visibility Engine classifies site traffic into human, bot, search engine, and AI crawler categories, and serves pre-rendered content to 50+ AI platforms.</div>
+    <a href="" class="footer-credit-link" target="_blank" rel="noopener">Learn more about Alli AI →</a>
+  </div>
+
+</div>
+
+<script is:inline>
+(function() {
+  'use strict';
+
+  var API = 'https://api.alliai.com/api/v3/stats/visits';
+  var allRows = [];
+  var currentRange = '7';
+  var visitsChart = null;
+  var llmBarChart = null;
+  var seBarChart = null;
+  var visitsHidden = { human:false, bots:false, se:false, llm:false };
+  var tableGrandTotal = 0;
+
+  // Pagination state
+  var currentPage = 1;
+  var rowsPerPage = 25;
+
+  function classifyType(r) {
+    if (!r.bot && r.kind !== 'llm' && r.kind !== 'se') return 'human';
+    if (r.kind === 'llm') return 'llm';
+    if (r.kind === 'se') return 'se';
+    return 'bots';
+  }
+
+  function filterByRange(rows, range) {
+    if (!rows.length) return rows;
+    var days = parseInt(range, 10);
+    var maxT = 0;
+    rows.forEach(function(r) { if (r.period > maxT) maxT = r.period; });
+    var cutoff = maxT - (days * 24 * 3600);
+    return rows.filter(function(r) { return r.period >= cutoff; });
+  }
+
+  function processData(rows) {
+    var periods = {}, families = {}, totals = { human:0, bots:0, se:0, llm:0 };
+    rows.forEach(function(r) {
+      var t = r.period, type = classifyType(r);
+      if (!periods[t]) periods[t] = { human:0, bots:0, se:0, llm:0 };
+      periods[t][type] += r.percentage;
+      var key = r.family + '|' + type;
+      if (!families[key]) families[key] = { family:r.family, type:type, total:0 };
+      families[key].total += r.percentage;
+    });
+    Object.values(periods).forEach(function(p) {
+      totals.human += p.human; totals.bots += p.bots; totals.se += p.se; totals.llm += p.llm;
+    });
+    var grandTotal = totals.human + totals.bots + totals.se + totals.llm;
+    return { periods:periods, families:Object.values(families), totals:totals, grandTotal:grandTotal };
+  }
+
+  function renderStats(totals, grandTotal) {
+    function pct(v) { return grandTotal ? (v / grandTotal * 100).toFixed(1) + '%' : '—'; }
+    document.getElementById('sv-human').textContent = pct(totals.human);
+    document.getElementById('sv-bots').textContent = pct(totals.bots);
+    document.getElementById('sv-se').textContent = pct(totals.se);
+    document.getElementById('sv-llm').textContent = pct(totals.llm);
+  }
+
+  function renderVisitsChart(periods) {
+    var sorted = Object.keys(periods).map(Number).sort(function(a,b){ return a-b; });
+    var el = document.getElementById('visits-chart');
+    if (visitsChart) { visitsChart.destroy(); visitsChart = null; }
+    el.innerHTML = '';
+
+    function mk(name, key) {
+      return { name:name, data:sorted.map(function(t){
+        var p = periods[t], pt = p.human + p.bots + p.se + p.llm;
+        return { x:t*1000, y: pt ? +(p[key]/pt*100).toFixed(2) : 0 };
+      }) };
+    }
+
+    var opts = {
+      chart: {
+        type:'area', height:290, fontFamily:'Lato, sans-serif', toolbar:{show:false},
+        background:'transparent', animations:{enabled:true, easing:'easeinout', speed:500}
+      },
+      series: [mk('Human','human'), mk('Bots','bots'), mk('Search Engines','se'), mk('LLM','llm')],
+      colors: ['#047bf8','#626262','#4131ff','#a98900'],
+      stroke: { curve:'smooth', width:2 },
+      fill: { type:'gradient', gradient:{opacityFrom:.35, opacityTo:.02, shadeIntensity:1} },
+      xaxis: {
+        type:'datetime',
+        labels:{ style:{colors:'#626262',fontSize:'12px',fontFamily:'Lato'}, datetimeUTC:false },
+        axisBorder:{show:false}, axisTicks:{show:false}
+      },
+      yaxis: {
+        labels: {
+          style:{colors:'#626262',fontSize:'12px',fontFamily:'Lato'},
+          formatter:function(v){ return v.toFixed(0) + '%'; }
+        }
+      },
+      grid: { borderColor:'#f2f3f5', strokeDashArray:0, xaxis:{lines:{show:false}} },
+      legend: { show:false },
+      tooltip: { theme:'light', x:{format: (currentRange==='1'||currentRange==='2') ? 'MMM dd, HH:mm' : 'MMM dd'}, y:{formatter:function(v){return v.toFixed(1)+'%';}} },
+      dataLabels: { enabled:false }
+    };
+
+    visitsChart = new ApexCharts(el, opts);
+    visitsChart.render();
+
+    var seriesNames = ['Human','Bots','Search Engines','LLM'];
+    var keys = ['human','bots','se','llm'];
+    keys.forEach(function(k, i) {
+      if (visitsHidden[k]) visitsChart.hideSeries(seriesNames[i]);
+    });
+  }
+
+  var BAR_PALETTE = [
+    'rgba(4,123,248,0.85)',
+    'rgba(14,152,88,0.85)',
+    'rgba(169,137,0,0.85)',
+    'rgba(205,68,68,0.85)',
+    'rgba(65,49,255,0.85)'
+  ];
+
+  function renderHBar(existingChart, elId, items, maxItems, grandTotal) {
+    if (existingChart) { existingChart.destroy(); }
+    var el = document.getElementById(elId);
+    el.innerHTML = '';
+    var top = items.slice(0, maxItems||5);
+    if (!top.length) { el.innerHTML='<div style="padding:20px;color:#626262;text-align:center">No data</div>'; return null; }
+
+    var chart = new ApexCharts(el, {
+      chart: { type:'bar', height:Math.max(150,top.length*40+30), fontFamily:'Lato, sans-serif', toolbar:{show:false}, background:'transparent' },
+      series: [{ name:'Share', data:top.map(function(d){ return grandTotal ? +(d.total/grandTotal*100).toFixed(3) : 0; }) }],
+      plotOptions: { bar:{horizontal:true, borderRadius:3, barHeight:'55%', distributed:true} },
+      colors: top.map(function(_, i){ return BAR_PALETTE[i % BAR_PALETTE.length]; }),
+      legend: { show:false },
+      xaxis: {
+        categories: top.map(function(d){ return d.family.length>22?d.family.slice(0,20)+'…':d.family; }),
+        labels:{ style:{colors:'#626262',fontSize:'12px',fontFamily:'Lato'}, formatter:function(v){ return (+v).toFixed(2)+'%'; } },
+        axisBorder:{show:false}, axisTicks:{show:false}
+      },
+      yaxis: { labels:{style:{colors:'#0c2144',fontSize:'13px',fontFamily:'Lato'},maxWidth:160} },
+      grid: { borderColor:'#f2f3f5', xaxis:{lines:{show:true}}, yaxis:{lines:{show:false}} },
+      tooltip: { theme:'light', y:{formatter:function(v){return v.toFixed(2)+'% of traffic';}} },
+      dataLabels: { enabled:false }
+    });
+    chart.render();
+    return chart;
+  }
+
+  function renderAll() {
+    var filtered = filterByRange(allRows, currentRange);
+    var data = processData(filtered);
+
+    renderStats(data.totals, data.grandTotal);
+    renderVisitsChart(data.periods);
+
+    var all = data.families.slice().sort(function(a,b){return b.total-a.total;});
+    llmBarChart = renderHBar(llmBarChart, 'llm-chart', data.families.filter(function(f){return f.type==='llm';}).sort(function(a,b){return b.total-a.total;}), 6, data.grandTotal);
+    seBarChart = renderHBar(seBarChart, 'se-chart', data.families.filter(function(f){return f.type==='se';}).sort(function(a,b){return b.total-a.total;}), 5, data.grandTotal);
+
+    tableData = all;
+    tableGrandTotal = data.grandTotal;
+    currentPage = 1;
+    applyFiltersAndSort();
+  }
+
+  // Table state
+  var tableData=[], filteredData=[];
+  var sortCol='visits', sortDir='desc';
+  var activeFilter='all';
+
+  function typeBadge(type) {
+    var m = { human:'<span class="badge badge--human">Human</span>', bots:'<span class="badge badge--bot">Bot</span>', llm:'<span class="badge badge--llm">LLM</span>', se:'<span class="badge badge--se">Search Engine</span>' };
+    return m[type]||type;
+  }
+
+  function applyFiltersAndSort() {
+    var data = tableData.slice();
+    if (activeFilter!=='all') data = data.filter(function(d){return d.type===activeFilter;});
+    var q = document.getElementById('table-search').value.toLowerCase().trim();
+    if (q) data = data.filter(function(d){return d.family.toLowerCase().indexOf(q)!==-1;});
+    data.sort(function(a,b) {
+      var va,vb;
+      if (sortCol==='visits') {va=a.total;vb=b.total;}
+      else if (sortCol==='family') {va=a.family.toLowerCase();vb=b.family.toLowerCase();}
+      else {va=a.type;vb=b.type;}
+      if (va<vb) return sortDir==='asc'?-1:1;
+      if (va>vb) return sortDir==='asc'?1:-1;
+      return 0;
+    });
+    filteredData = data;
+    renderTable();
+  }
+
+  function renderTable() {
+    var tbody = document.getElementById('table-body');
+    var totalPages = Math.max(1, Math.ceil(filteredData.length / rowsPerPage));
+    if (currentPage > totalPages) currentPage = totalPages;
+    var start = (currentPage - 1) * rowsPerPage;
+    var page = filteredData.slice(start, start + rowsPerPage);
+
+    if (!page.length) {
+      tbody.innerHTML='<tr><td colspan="3" style="text-align:center;color:#626262;padding:24px">No results found.</td></tr>';
+      document.getElementById('pagination').innerHTML = '';
+      return;
+    }
+    tbody.innerHTML = page.map(function(d){
+      var share = tableGrandTotal ? (d.total/tableGrandTotal*100).toFixed(2)+'%' : '—';
+      return '<tr><td>'+d.family+'</td><td>'+typeBadge(d.type)+'</td><td class="visits">'+share+'</td></tr>';
+    }).join('');
+
+    renderPagination(totalPages);
+  }
+
+  function renderPagination(totalPages) {
+    var pag = document.getElementById('pagination');
+    if (filteredData.length <= rowsPerPage) { pag.innerHTML = ''; return; }
+
+    var start = (currentPage - 1) * rowsPerPage + 1;
+    var end = Math.min(currentPage * rowsPerPage, filteredData.length);
+
+    var html = '<span class="pagination-info">' + start + '–' + end + ' of ' + filteredData.length + '</span>';
+    html += '<div class="pagination-controls">';
+    html += '<button class="pagination-btn pagination-btn--icon" data-action="prev"' + (currentPage<=1?' disabled':'') + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>';
+    html += '<button class="pagination-btn pagination-btn--current-page">' + currentPage + ' / ' + totalPages + '</button>';
+    html += '<button class="pagination-btn pagination-btn--icon" data-action="next"' + (currentPage>=totalPages?' disabled':'') + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>';
+    html += '</div>';
+    html += '<div class="rows-per-page"><span>Rows per page</span><select class="rows-per-page-select" id="rows-per-page-select"><option value="10"' + (rowsPerPage===10?' selected':'') + '>10</option><option value="25"' + (rowsPerPage===25?' selected':'') + '>25</option><option value="50"' + (rowsPerPage===50?' selected':'') + '>50</option></select></div>';
+
+    pag.innerHTML = html;
+
+    pag.querySelector('[data-action="prev"]').addEventListener('click', function() {
+      if (currentPage > 1) { currentPage--; renderTable(); }
+    });
+    pag.querySelector('[data-action="next"]').addEventListener('click', function() {
+      if (currentPage < totalPages) { currentPage++; renderTable(); }
+    });
+    document.getElementById('rows-per-page-select').addEventListener('change', function() {
+      rowsPerPage = parseInt(this.value, 10);
+      currentPage = 1;
+      renderTable();
+    });
+  }
+
+  function setupEvents() {
+    document.querySelectorAll('.range-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.range-btn').forEach(function(b){b.classList.remove('active');});
+        this.classList.add('active');
+        currentRange = this.dataset.range;
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('#visits-stats .stat-card').forEach(function(card) {
+      card.addEventListener('click', function() {
+        var key = this.dataset.series;
+        var seriesMap = {human:'Human', bots:'Bots', se:'Search Engines', llm:'LLM'};
+        visitsHidden[key] = !visitsHidden[key];
+        this.classList.toggle('muted', visitsHidden[key]);
+        if (visitsChart) {
+          if (visitsHidden[key]) visitsChart.hideSeries(seriesMap[key]);
+          else visitsChart.showSeries(seriesMap[key]);
+        }
+      });
+    });
+
+    document.querySelectorAll('.chip').forEach(function(chip) {
+      chip.addEventListener('click', function() {
+        document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active');});
+        this.classList.add('active');
+        activeFilter = this.dataset.filter;
+        currentPage = 1;
+        applyFiltersAndSort();
+      });
+    });
+
+    document.getElementById('table-search').addEventListener('input', function() {
+      currentPage = 1;
+      applyFiltersAndSort();
+    });
+
+    document.querySelectorAll('th[data-col]').forEach(function(th) {
+      th.addEventListener('click', function() {
+        var col = this.dataset.col;
+        if (sortCol===col) sortDir = sortDir==='asc'?'desc':'asc';
+        else { sortCol=col; sortDir=col==='visits'?'desc':'asc'; }
+        document.querySelectorAll('th .sort-order').forEach(function(el){el.remove();});
+        var span = document.createElement('span');
+        span.className = 'sort-order';
+        span.textContent = '1';
+        this.querySelector('.th-content').appendChild(span);
+        applyFiltersAndSort();
+      });
+    });
+  }
+
+  fetch(API).then(function(res){return res.json();}).then(function(json) {
+    allRows = json['stats/visits'] || [];
+    if (!allRows.length) return;
+    setupEvents();
+    renderAll();
+  }).catch(function(e){ console.error('Failed:',e); });
+
+})();
+</script>
+</div>
+</Base>
+
+<style is:global>
+.p-bot-traffic-monitor { overflow-x: clip; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@scope (.p-bot-traffic-monitor) {
+:scope {
+  --font-family: 'Lato', sans-serif;
+  --text-primary: #0c2144;
+  --text-secondary: #626262;
+  --text-light: #8e8d8d;
+  --bg-page: #f6f9ff;
+  --bg-white: #ffffff;
+  --bg-grey1: #fafafa;
+  --bg-grey2: #f2f3f5;
+  --bg-grey3: #e6e6e6;
+  --color-human: #047bf8;
+  --color-bots: #626262;
+  --color-se: #4131ff;
+  --color-llm: #a98900;
+  --color-green: #0e9858;
+  --color-red: #cd4444;
+  --color-primary: #047bf8;
+  --color-primary-hover: #046ad7;
+  --border-color: #e6e6e6;
+  --border-subtle: #f2f3f5;
+  --border-radius: 8px;
+  --card-shadow:
+    0px 41px 11px 0px rgba(47,57,111,0),
+    0px 26px 10px 0px rgba(47,57,111,0),
+    0px 15px 9px 0px rgba(47,57,111,0.01),
+    0px 7px 7px 0px rgba(47,57,111,0.02),
+    0px 2px 4px 0px rgba(47,57,111,0.02);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+:scope {
+  font-family: var(--font-family); font-size:14px; color: var(--text-primary);
+  background: var(--bg-page); line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+.main-content { max-width:1120px; margin:0 auto; padding:24px; }
+.page-header { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.page-title { font-size:24px; font-weight:600; color:var(--text-primary); line-height:1.3; margin:0; }
+.range-selector {
+  display:flex; gap:4px; background:var(--bg-grey2);
+  border:1px solid var(--border-color); border-radius:8px; padding:4px;
+}
+.range-btn {
+  font-family:var(--font-family) !important; font-size:14px !important; font-weight:400 !important;
+  color:var(--text-secondary) !important; background:transparent !important; border:none !important;
+  outline:none !important; border-radius:6px !important; padding:4px 12px !important; cursor:pointer !important;
+  transition:color .15s, background .15s, box-shadow .15s !important; box-shadow:none !important;
+}
+.range-btn.active {
+  background:var(--bg-white) !important; color:var(--text-primary) !important; font-weight:500 !important;
+  box-shadow:0 1px 3px rgba(0,0,0,.08) !important;
+}
+.range-btn:hover:not(.active) { color:var(--text-primary) !important; background:transparent !important; }
+.range-btn:focus { outline:none !important; box-shadow:none !important; }
+.range-btn:focus-visible { outline:2px solid var(--color-primary) !important; outline-offset:2px !important; }
+.chart-card {
+  background:var(--bg-white); border:1px solid var(--border-color); border-radius:var(--border-radius);
+  box-shadow:var(--card-shadow); margin-top:16px; overflow:hidden;
+}
+.chart-card-header { display:flex; align-items:center; padding:16px 16px 0; }
+.chart-card-title { font-size:18px; font-weight:600; color:var(--text-primary); line-height:24px; }
+.stats-row { display:flex; justify-content:flex-end; gap:16px; padding:16px 16px 0; }
+.stat-card {
+  background:var(--bg-white); border-radius:8px;
+  border-right:1px solid var(--border-color); border-bottom:1px solid var(--border-color);
+  border-left:1px solid var(--border-color); border-top:3px solid transparent;
+  padding:12px; min-width:120px; box-shadow:var(--card-shadow);
+  cursor:pointer; transition:all .15s; user-select:none; position:relative;
+}
+.stat-card:hover { transform:translateY(-1px); }
+.stat-card.muted { opacity:.4; }
+.stat-card.muted:hover { opacity:.6; }
+.stat-card--human { border-top-color:var(--color-human); }
+.stat-card--bots { border-top-color:var(--color-bots); }
+.stat-card--se { border-top-color:var(--color-se); }
+.stat-card--llm { border-top-color:var(--color-llm); }
+.stat-label { font-size:14px; font-weight:400; color:var(--text-secondary); line-height:20px; display:block; }
+.stat-value { font-size:18px; font-weight:500; color:var(--text-primary); line-height:24px; display:block; margin-top:4px; }
+.chart-wrapper { height:315px; padding:0 8px; }
+.breakdown-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+.breakdown-card {
+  background:var(--bg-white); border:1px solid var(--border-color); border-radius:var(--border-radius);
+  padding:16px; box-shadow:var(--card-shadow);
+}
+.breakdown-card-title { font-size:18px; font-weight:600; color:var(--text-primary); line-height:24px; margin-bottom:4px; }
+.visitor-breakdown-card {
+  background:var(--bg-white); border:1px solid var(--border-color); border-radius:var(--border-radius);
+  padding:20px; box-shadow:var(--card-shadow); margin-top:16px; max-width:1440px; width:100%; overflow:hidden;
+}
+.card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+.card-title { font-size:18px; font-weight:600; color:var(--text-primary); line-height:24px; margin:0; }
+.toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:16px; gap:12px; }
+.search-input-wrapper {
+  display:flex !important; align-items:center !important; background:var(--bg-white) !important;
+  border:1px solid #e6e6e6 !important;
+  border-radius:8px !important; padding:9.92px 12px !important; width:250px !important; gap:8px !important;
+  transition:background .12s !important; box-shadow:none !important;
+}
+.search-input-wrapper:hover { background:var(--bg-white) !important; }
+.search-input-wrapper:focus-within { background:#f2f3f5 !important; }
+.search-icon { width:16px !important; height:16px !important; color:var(--text-secondary) !important; flex-shrink:0 !important; }
+.search-input {
+  border:none !important; outline:none !important; font-family:var(--font-family) !important;
+  font-size:14px !important; color:var(--text-primary) !important; background:transparent !important;
+  width:100% !important; font-weight:400 !important; line-height:1.6 !important; box-shadow:none !important;
+}
+.search-input::placeholder { color:var(--text-light) !important; }
+.filter-chips { display:flex; gap:4px; }
+.chip {
+  background:transparent !important;
+  border:1px solid #e6e6e6 !important;
+  border-radius:8px !important; padding:4px 12px !important; font-family:var(--font-family) !important; font-size:12px !important;
+  font-weight:500 !important; color:#626262 !important; cursor:pointer !important;
+  outline:none !important; box-shadow:none !important;
+  transition:background .15s ease, color .15s ease, border-color .15s ease !important;
+}
+.chip:focus { outline:none !important; box-shadow:none !important; }
+.chip:focus-visible { outline:2px solid #047bf8 !important; outline-offset:2px !important; }
+.chip:hover { color:#047bf8 !important; background:transparent !important; }
+.chip.active { background:#047bf8 !important; color:#ffffff !important; border-color:#047bf8 !important; }
+.chip.active:hover { background:#046ad7 !important; color:#ffffff !important; border-color:#046ad7 !important; }
+.table-wrapper {
+  border:1px solid var(--border-color) !important; border-radius:8px !important;
+  overflow:auto !important; box-shadow:var(--card-shadow) !important;
+}
+table { width:100% !important; border-collapse:separate !important; border-spacing:0 !important; background:var(--bg-white) !important; }
+th {
+  background:var(--bg-white) !important; color:var(--text-secondary) !important;
+  font-family:var(--font-family) !important; font-size:14px !important; font-weight:500 !important;
+  text-align:left !important; padding:12px 16px !important;
+  border-bottom:1px solid var(--border-color) !important; border-top:none !important;
+  border-left:none !important; border-right:none !important;
+  white-space:nowrap !important; overflow:hidden !important;
+  text-overflow:ellipsis !important; user-select:none !important; cursor:pointer !important;
+}
+th:first-child { border-top-left-radius:8px !important; }
+th:last-child { border-top-right-radius:8px !important; }
+th:hover { color:var(--text-primary) !important; }
+.th-content { display:inline-flex !important; align-items:center !important; gap:4px !important; }
+.sort-icon { display:inline-block !important; line-height:0 !important; flex-shrink:0 !important; color:var(--text-secondary) !important; }
+.sort-order { color:var(--color-primary) !important; font-size:.75em !important; line-height:0 !important; position:relative !important; top:-4px !important; }
+td {
+  background:var(--bg-white) !important; color:var(--text-primary) !important;
+  font-family:var(--font-family) !important; font-size:14px !important; font-weight:400 !important;
+  padding:12px 16px !important; border-bottom:1px solid var(--border-subtle) !important;
+  border-top:none !important; border-left:none !important; border-right:none !important;
+  white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis !important;
+}
+tbody tr:last-child td { border-bottom:none !important; }
+tbody tr:last-child td:first-child { border-bottom-left-radius:8px !important; }
+tbody tr:last-child td:last-child { border-bottom-right-radius:8px !important; }
+tbody tr:hover td { background:var(--bg-grey1) !important; }
+td.visits, th.visits { text-align:right !important; }
+td.visits { font-weight:500 !important; font-variant-numeric:tabular-nums !important; }
+.badge {
+  display:inline-flex !important; align-items:center !important; border-radius:8px !important;
+  padding:2px 8px !important; font-size:12px !important; font-weight:500 !important;
+}
+.badge--human { background:#ecf6ff !important; color:#0a70d6 !important; border:1px solid #90c6ff !important; }
+.badge--bot { background:#fafafa !important; color:#626262 !important; border:1px solid #e6e6e6 !important; }
+.badge--llm { background:#fffbec !important; color:#a98900 !important; border:1px solid #ffeba0 !important; }
+.badge--se { background:#eaeafc !important; color:#4131ff !important; border:1px solid #c0bdff !important; }
+.pagination { display:flex; justify-content:space-between; align-items:center; margin-top:16px; flex-wrap:wrap; gap:8px; width:100%; box-sizing:border-box; overflow:hidden; }
+.pagination-controls { display:flex; align-items:center; gap:4px; flex-wrap:nowrap; flex-shrink:1; min-width:0; overflow:hidden; }
+.pagination-btn {
+  background:#ffffff !important;
+  border:1px solid #e6e6e6 !important;
+  border-radius:8px !important; height:38px !important; color:#626262 !important;
+  font-size:14px !important; font-weight:400 !important; font-family:var(--font-family) !important;
+  cursor:pointer !important; display:flex !important; align-items:center !important;
+  justify-content:center !important; padding:10px 12px !important;
+  outline:none !important; box-shadow:none !important; transition:border-color .15s !important;
+}
+.pagination-btn:focus { outline:none !important; box-shadow:none !important; }
+.pagination-btn:focus-visible { outline:2px solid #047bf8 !important; outline-offset:2px !important; }
+.pagination-btn--icon { width:42px !important; padding:0 !important; }
+.pagination-btn:hover:not(:disabled) { border-color:#90c6ff !important; }
+.pagination-btn:disabled { opacity:.5 !important; cursor:not-allowed !important; }
+.pagination-btn--current-page { min-width:34px !important; line-height:1rem !important; color:#626262 !important; cursor:default !important; }
+.pagination-info { font-size:14px; color:var(--text-secondary); }
+.rows-per-page { display:flex; align-items:center; color:var(--text-secondary); font-size:14px; gap:8px; white-space:nowrap; flex-shrink:0; flex-wrap:nowrap; margin-left:auto; }
+.rows-per-page-select {
+  background:#ffffff !important;
+  border:1px solid #e6e6e6 !important;
+  border-radius:8px !important; padding:6px 10px !important; height:38px !important; width:72px !important; max-width:72px !important;
+  font-family:var(--font-family) !important; font-size:14px !important; color:#626262 !important;
+  cursor:pointer !important; outline:none !important; box-shadow:none !important; appearance:auto !important;
+  flex-shrink:0 !important; white-space:nowrap !important;
+}
+.rows-per-page-select:focus { outline:none !important; box-shadow:none !important; }
+.rows-per-page-select:focus-visible { outline:2px solid #047bf8 !important; outline-offset:2px !important; }
+.rows-per-page-select:hover { background:#ffffff !important; }
+.rows-per-page-select:disabled { background:#fafafa !important; }
+.loading-state {
+  display:flex; align-items:center; justify-content:center; min-height:200px;
+  color:var(--text-secondary); font-size:14px; gap:10px;
+}
+.spinner {
+  width:20px; height:20px; border:2.5px solid var(--border-color);
+  border-top-color:var(--color-primary); border-radius:50%; animation:spin .7s linear infinite;
+}
+.hero-section {
+  margin-top:16px; padding:24px; background:var(--bg-white);
+  border:1px solid var(--border-color); border-radius:var(--border-radius);
+  box-shadow:var(--card-shadow);
+}
+.hero-sub {
+  font-size:15px; color:var(--text-secondary); line-height:1.7;
+  max-width:780px; margin:0;
+}
+.source-credit {
+  margin-top:12px; font-size:13px; color:var(--text-light); line-height:1.5;
+}
+.source-credit a { color:var(--text-secondary); text-decoration:none; border-bottom:1px solid var(--border-color); }
+.source-credit a:hover { color:var(--color-primary); border-bottom-color:var(--color-primary); }
+.source-credit .separator { margin:0 6px; }
+.insight-callout {
+  margin-top:16px; padding:16px 20px;
+  border-left:3px solid var(--color-llm); background:#fffbec;
+  border-radius:0 var(--border-radius) var(--border-radius) 0;
+  font-size:15px; color:var(--text-primary); line-height:1.65;
+}
+.insight-callout.insight-callout--neutral {
+  border-left-color:var(--color-bots); background:var(--bg-grey1);
+}
+.methodology-section {
+  margin-top:24px; padding:24px; background:var(--bg-white);
+  border:1px solid var(--border-color); border-radius:var(--border-radius);
+  box-shadow:var(--card-shadow);
+}
+.methodology-section h3 {
+  font-size:18px; font-weight:600; color:var(--text-primary); margin-bottom:12px;
+}
+.methodology-section p {
+  font-size:14px; color:var(--text-secondary); line-height:1.7; margin-bottom:10px; max-width:780px;
+}
+.methodology-section p:last-child { margin-bottom:0; }
+.methodology-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;
+}
+.method-item { padding:12px 0; }
+.method-label { font-size:12px; font-weight:600; color:var(--text-light); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
+.method-value { font-size:14px; color:var(--text-primary); line-height:1.6; }
+.footer-credit {
+  margin-top:24px; padding:20px 24px; background:var(--bg-white);
+  border:1px solid var(--border-color); border-radius:var(--border-radius);
+  box-shadow:var(--card-shadow); display:flex; align-items:center;
+  justify-content:space-between; gap:16px; flex-wrap:wrap;
+}
+.footer-credit-text { font-size:14px; color:var(--text-secondary); line-height:1.6; max-width:700px; }
+.footer-credit-link {
+  font-size:14px; font-weight:500; color:var(--color-primary); text-decoration:none;
+  white-space:nowrap; flex-shrink:0;
+}
+.footer-credit-link:hover { color:var(--color-primary-hover); text-decoration:underline; }
+@media (max-width:768px) {
+  .page-header { flex-direction:column; align-items:flex-start; }
+  .range-selector { flex-wrap:wrap; }
+  .stats-row { flex-wrap:wrap; justify-content:flex-start; }
+  .stat-card { min-width:100px; flex:1; }
+  .breakdown-grid { grid-template-columns:1fr; }
+  .methodology-grid { grid-template-columns:1fr; }
+  .toolbar { flex-direction:column; align-items:stretch; }
+  .search-input-wrapper { width:100% !important; }
+  .filter-chips { flex-wrap:wrap; }
+  .footer-credit { flex-direction:column; align-items:flex-start; }
+}
+.apexcharts-tooltip {
+  background:var(--bg-white)!important; border:1px solid var(--border-color)!important;
+  color:var(--text-primary)!important; border-radius:8px!important;
+  box-shadow:var(--card-shadow)!important; font-family:var(--font-family)!important;
+}
+.apexcharts-tooltip-title {
+  background:var(--bg-grey1)!important; border-bottom:1px solid var(--border-color)!important;
+  color:var(--text-secondary)!important; font-family:var(--font-family)!important;
+}
+}
+</style>

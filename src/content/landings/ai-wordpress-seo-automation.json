@@ -1,0 +1,235 @@
+{
+  "title": "Wordpress SEO Automation Using AI – Alli AI",
+  "description": "Optimize your WordPress SEO effortlessly with Alli AI. Overcome slow site speed, eliminate duplicate content, and stay ahead with automated on-page SEO best practices.",
+  "path": "/ai-wordpress-seo-automation",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Attention WordPress Website Owners",
+        "tone": "green"
+      },
+      "title": "Scale Your *WordPress SEO* Beyond What Plugins Can Do",
+      "text": "Alli AI deploys optimizations across thousands of WordPress pages in under 60 seconds and makes your site visible to ChatGPT, Perplexity, and Claude. One dashboard for single sites or entire WordPress portfolios.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "youtube": "oDsoVZW-lcI"
+    },
+    {
+      "type": "rows",
+      "title": "What's Holding Your *WordPress SEO* Back",
+      "rows": [
+        {
+          "badge": {
+            "text": "The Plugin Ceiling",
+            "tone": "orange"
+          },
+          "title": "Yoast and RankMath Don't Deploy at Scale",
+          "text": "Your SEO plugin helps with individual pages but you're still updating meta tags one by one. 1,000 blog posts means 1,000 separate edits. Plugins recommend but don't deploy at scale.",
+          "bullets": [
+            "Page by page optimization doesn't scale",
+            "Bulk editing features are limited or require premium upgrades",
+            "Hours spent on repetitive manual work across large sites"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/15.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "The Multi Site Problem",
+            "tone": "green"
+          },
+          "title": "Managing Multiple WordPress Sites Means Multiple Everything",
+          "text": "Each WordPress site needs separate plugin configurations, separate logins, separate workflows. No unified view. No way to deploy the same optimization across 10 sites at once. Every update repeated per site, multiplying your workload.",
+          "bullets": [
+            "No single dashboard across WordPress installations",
+            "Plugin settings configured separately per site",
+            "Same optimizations deployed manually, site by site"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/07/19.webp",
+            "alt": "Automate SEO Reports"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "The AI Search Blind Spot",
+            "tone": "purple"
+          },
+          "title": "Your Modern Theme May Be Invisible to ChatGPT",
+          "text": "Elementor, Divi, and React based Gutenberg blocks often rely on JavaScript rendering. Headless WordPress is even worse. These sites look great to visitors but return blank pages to AI crawlers. Your content doesn't exist in AI search.",
+          "bullets": [
+            "JavaScript heavy page builders block AI crawlers",
+            "Headless WordPress setups return empty HTML",
+            "527% AI search growth and you're missing it"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/24.webp",
+            "alt": "Ecommerce SEO Automation"
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "title": "*WordPress SEO* That Actually Scales",
+      "rows": [
+        {
+          "badge": {
+            "text": "Deploy at Scale",
+            "tone": "orange"
+          },
+          "title": "Update Thousands of Pages in 60 Seconds",
+          "text": "Create one optimization rule, deploy to every matching page on your WordPress site instantly. Bulk update meta tags, titles, schema markup across thousands of pages with a single click. What plugins recommend, Alli AI implements.",
+          "bullets": [
+            "One rule deploys to unlimited pages",
+            "Bulk meta tags, titles, descriptions, schema",
+            "Works alongside Yoast, RankMath, or any SEO plugin"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/07/21.webp",
+            "alt": "Automating SEO Agency"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Unified Multi Site Control",
+            "tone": "green"
+          },
+          "title": "One Dashboard for All Your WordPress Sites",
+          "text": "Deploy the same optimization across 10, 50, or 100 sites simultaneously from a single interface. Same workflow whether it's one site or an entire portfolio. No more logging into each site separately.",
+          "bullets": [
+            "Single dashboard for unlimited WordPress sites",
+            "Deploy cross site optimizations in seconds",
+            "Consistent SEO standards across all properties"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/07/2.webp",
+            "alt": "SEO Rank Tracking"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Enable AI Search Visibility",
+            "tone": "purple"
+          },
+          "title": "Make Your WordPress Website Accessible to 50+ AI Crawlers",
+          "text": "Alli AI's server side rendering serves pre-rendered HTML to ChatGPT, Perplexity, and Claude. Your Elementor pages, Divi layouts, and headless setups become fully accessible, no theme changes required.",
+          "bullets": [
+            "Works with Elementor, Divi, Gutenberg, headless WordPress",
+            "Automatic detection for GPTBot, ClaudeBot, PerplexityBot",
+            "No theme or plugin changes needed"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/3.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "Will Alli AI integrate seamlessly with my existing WordPress setup, including plugins and themes?",
+          "a": "<p>Absolutely! Alli AI is designed to be fully compatible with your WordPress environment. It works alongside your existing plugins and themes without causing conflicts, ensuring a smooth integration that enhances your SEO efforts without disrupting your current setup.</p>"
+        },
+        {
+          "q": "Is Alli AI easy to use, even for those with limited SEO knowledge?",
+          "a": "<p>Absolutely! Alli AI is designed with user-friendliness in mind. Our intuitive interface and step-by-step guidance make it easy to implement SEO improvements, regardless of your experience level.</p>"
+        },
+        {
+          "q": "Is Alli AI cost-effective for my business?",
+          "a": "<p>Yes, Alli AI offers flexible pricing plans to suit different needs and budgets. By automating time-consuming SEO tasks and improving your site’s performance, it provides a strong return on investment. You’ll save time and resources while boosting your site’s visibility and traffic.</p>"
+        },
+        {
+          "q": "How does Alli AI handle my website data and ensure its security?",
+          "a": "<p>We take data security and privacy very seriously. We implement robust measures to protect your information, including encryption and secure data storage. Your website data is used solely for providing you with SEO insights and recommendations, and we never share it with third parties.</p>"
+        },
+        {
+          "q": "Will using Alli AI limit my control over my site's SEO?",
+          "a": "<p>No, Alli AI empowers you while keeping you in control. While it automates many SEO tasks to save you time, you have the final say on all changes. You can review, approve, or modify recommendations before they are implemented, ensuring they align with your goals.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Get Started Today",
+        "tone": "yellow"
+      },
+      "title": "Take Your _WordPress SEO_ Beyond Plugin Limits",
+      "text": "See how Alli AI deploys optimizations at scale, unifies multisite management, and enables AI search visibility for your WordPress sites.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

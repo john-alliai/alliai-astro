@@ -1,0 +1,235 @@
+{
+  "title": "Ecommerce SEO Tool – Alli AI",
+  "description": "Boost your eCommerce SEO with Alli AI. Automate optimization, enhance site performance, and drive more sales with our powerful AI-driven platform. Schedule a demo today!",
+  "path": "/ecommerce-seo-tool",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Attention Ecommerce Companies",
+        "tone": "green"
+      },
+      "title": "Scale Your *Ecommerce SEO* to Match Your Catalog",
+      "text": "Alli AI deploys optimizations across thousands of products in under 60 seconds on any platform, without developer dependencies. Update meta tags, schema, and content at scale while making your entire site visible to AI search platforms.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "youtube": "oDsoVZW-lcI"
+    },
+    {
+      "type": "rows",
+      "title": "The Hidden Challenges of *Ecommerce SEO*",
+      "rows": [
+        {
+          "badge": {
+            "text": "The Catalog Scale Problem",
+            "tone": "orange"
+          },
+          "title": "Your Catalog Grows Faster Than Your Team Can Optimize",
+          "text": "Thousands of SKUs. Seasonal collections. New arrivals every week. Each product needs optimized titles, descriptions, schema, and alt text. Manual optimization doesn't scale and your catalog never stops growing.",
+          "bullets": [
+            "New products launch faster than SEO can keep up",
+            "Seasonal updates require mass changes across categories",
+            "One by one optimization creates permanent backlog"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/22.webp",
+            "alt": "Ecommerce SEO | Time Limitation"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "The Platform Bottleneck",
+            "tone": "green"
+          },
+          "title": "Real SEO Changes Require Developers",
+          "text": "Magento, BigCommerce, headless, custom build - it doesn't matter. Schema markup, meta templates, and structured data live in your codebase. Marketing teams can't touch them without developer involvement. Every optimization becomes a ticket and a wait.",
+          "bullets": [
+            "Template level SEO requires code changes",
+            "Marketing depends on dev resources for basic updates",
+            "Platform complexity multiplies technical dependencies"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/12.webp",
+            "alt": "Ecommerce SEO Competition"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "The AI Search Blind Spot",
+            "tone": "purple"
+          },
+          "title": "I Crawlers See Empty Pages Instead of Your Products",
+          "text": "Product galleries, filters, reviews, specifications - modern eCommerce relies on JavaScript to render dynamic content. AI crawlers can't execute JavaScript. ChatGPT, Perplexity, and Claude see blank pages where your products should be.",
+          "bullets": [
+            "JavaScript rendered product pages invisible to AI",
+            "Dynamic filters and galleries block crawler access",
+            "Product reviews and specs missing from AI search results"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/26.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "title": "Ecommerce SEO *That Scales* With Your Catalog",
+      "rows": [
+        {
+          "badge": {
+            "text": "Deploy at Catalog Scale",
+            "tone": "orange"
+          },
+          "title": "Update Thousands of Products in 60 Seconds",
+          "text": "Create one optimization rule, deploy across your entire catalog instantly. Bulk update meta tags, titles, descriptions, and schema for every product, category, and collection page with a single click. SEO that scales with your inventory.",
+          "bullets": [
+            "One rule deploys to unlimited products",
+            "Bulk optimize entire categories and collections",
+            "Seasonal updates in seconds, not weeks"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/24.webp",
+            "alt": "Ecommerce SEO Automation"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "No Developers Required",
+            "tone": "green"
+          },
+          "title": "Skip the Dev Queue. Deploy SEO Changes Yourself.",
+          "text": "Alli AI's visual editor works on any eCommerce platform - Magento, BigCommerce, headless, custom builds. Update meta tags, schema, and content without touching code. Marketing controls SEO directly.",
+          "bullets": [
+            "Works on any eCommerce platform",
+            "Visual browser based editing",
+            "No code changes, no dev tickets"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/27.webp",
+            "alt": "Ecommerce SEO | Unique Product Descriptions"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Enable AI Search Visibility",
+            "tone": "purple"
+          },
+          "title": "Make Every Product Visible to AI Search Platforms",
+          "text": "Alli AI's server side rendering serves pre-rendered HTML to ChatGPT, Perplexity, Claude, and 50+ other AI crawlers. Your JavaScript rendered product pages, reviews, and specifications become fully accessible.",
+          "bullets": [
+            "Product galleries and filters accessible to AI",
+            "Reviews and specifications visible in AI search",
+            "Automatic detection for 50+ AI crawlers"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/23.webp",
+            "alt": "Ecommerce Website Speed Optimization"
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "Is implementing Alli AI too expensive for my Ecommerce business?",
+          "a": "<p>Alli AI offers scalable pricing plans tailored to businesses of all sizes. By automating time-consuming tasks, the platform reduces manual labor costs, making it a cost-effective investment that delivers long-term value.</p>"
+        },
+        {
+          "q": "What eCommerce platforms does Alli AI support?",
+          "a": "<p>Alli AI works on any eCommerce platform – Magento, BigCommerce, WooCommerce, Shopify, PrestaShop, custom builds, and headless setups. The same installation process applies regardless of your tech stack.</p>"
+        },
+        {
+          "q": "Will automating SEO with Alli AI mean losing control over our content and strategy?",
+          "a": "<p>No. Alli AI automates repetitive tasks while keeping you in control of your content and strategy. You can review and approve all changes before they go live, ensuring that your brand’s voice and SEO objectives are fully maintained.</p>"
+        },
+        {
+          "q": "How can I be sure that AI-powered SEO will deliver better results than our current manual efforts?",
+          "a": "<p>Alli AI is backed by proven algorithms and data-driven insights that consistently outperform traditional SEO methods. The platform continuously learns and adapts, optimizing your site for the latest search engine updates and trends, delivering superior results.</p>"
+        },
+        {
+          "q": "Will my team need significant time to learn how to use Alli AI effectively?",
+          "a": "<p>Alli AI is built with ease of use in mind. We provide comprehensive training resources, including tutorials and customer support, to help your team get up to speed quickly. Most users start benefiting from the platform within a few days.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Get Started Today",
+        "tone": "yellow"
+      },
+      "title": "Conquer Ecommerce _SEO Challenges_ with Alli AI",
+      "text": "See how Alli AI deploys optimizations at catalog scale, eliminates developer dependencies, and enables AI search visibility for your eCommerce site.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

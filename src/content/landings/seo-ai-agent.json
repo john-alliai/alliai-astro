@@ -1,0 +1,83 @@
+{
+  "title": "SEO AI Agent – Alli AI",
+  "description": "Brainstorm strategies, connect with your favorite tools, and watch as our AI agent automatically implements your entire SEO roadmap. Join the beta waitlist today.",
+  "path": "/seo-ai-agent",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Beyond Automation: A True SEO Partner",
+        "tone": "green"
+      },
+      "title": "Your Content Stack, Unified Under One *SEO AI Agent*",
+      "text": "For years, Alli AI’s platform has automated on-page fixes, technical optimizations, and keyword insights. Now, we’re taking a step further. Instead of just giving you recommendations, our new AI Agent brainstorms with you—translating your high level goals into actionable SEO plans. It doesn’t just tell you what to do; it does it for you.",
+      "buttons": []
+    },
+    {
+      "type": "cta",
+      "title": "Join The _Waitlist_",
+      "text": "Tell us about your site and we will add you to the beta waitlist.",
+      "buttons": [
+        {
+          "label": "Signup",
+          "href": "/contact",
+          "style": "primary"
+        }
+      ]
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cards",
+      "items": [
+        {
+          "title": "Interactive Strategy Sessions",
+          "text": "Brainstorm your SEO and content strategy with an AI agent that understands your business goals, market dynamics, and existing content ecosystem."
+        },
+        {
+          "title": "Seamless Tool Integration",
+          "text": "Works with your existing CMS and favorite SEO tools. Connect once and let our agent coordinate across your entire tech stack for flawless execution."
+        },
+        {
+          "title": "Built on Proven Automation",
+          "text": "Leveraging our 7 years of SEO automation expertise, enhanced with advanced AI capabilities for strategic thinking and autonomous implementation."
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "Will this beta affect my existing website content or rankings?",
+          "a": "<p>We’ve designed our AI Agent to make measured and best-practice changes. While any SEO experimentation carries some risk, the Agent prioritizes proven optimization methods. You’ll retain full control over approving changes, ensuring that your rankings and site integrity remain a top priority.</p>"
+        },
+        {
+          "q": "Do I need technical expertise to use the AI Agent?",
+          "a": "<p>Not at all. Our goal is to handle the complexity under the hood. Once integrated with your CMS and other tools, the Agent operates with minimal input. You tell it your goals; it handles the rest—no coding or technical know-how required.</p>"
+        },
+        {
+          "q": "What if I’m already using Alli AI’s existing automation features?",
+          "a": "<p><em>This new AI Agent builds on top of what you already have. Instead of merely suggesting optimizations, it goes a step further by brainstorming strategies and executing them automatically. Think of it as an upgrade to your current workflow, not a replacement.</em></p>"
+        },
+        {
+          "q": "Will I have control over the changes the AI Agent makes?",
+          "a": "<p>Yes. During the beta, you’ll have the option to review, approve, or revert changes. We want you to feel confident as you get used to working with the AI Agent, ensuring that no unexpected adjustments occur without your consent.</p>"
+        },
+        {
+          "q": "Is there a cost or commitment to join the beta?",
+          "a": "<p>Joining the beta is free of charge. Our goal is to gather valuable feedback to refine the product. You can opt out at any time if it doesn’t meet your needs. We’re here to make sure this tool genuinely enhances your SEO efforts before any official launch.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    }
+  ]
+}

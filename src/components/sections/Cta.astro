@@ -1,0 +1,29 @@
+---
+import Badge from '../Badge.astro';
+import Button from '../Button.astro';
+import Heading from '../Heading.astro';
+import type { ComponentProps } from 'astro/types';
+interface Props { badge?: ComponentProps<typeof Badge>; title: string; text?: string; buttons: ComponentProps<typeof Button>[] }
+const { badge, title, text, buttons } = Astro.props;
+---
+<section class="cta">
+  <div class="box">
+    {badge && <Badge {...badge} />}
+    <Heading text={title} />
+    {text && <p>{text}</p>}
+    <div class="buttons">{buttons.map((b) => <Button {...b} />)}</div>
+  </div>
+</section>
+
+<style>
+  .cta { padding: 110px 30px 138px; }
+  .box { max-width: 1220px; margin: 0 auto; padding: 64px; border-radius: var(--radius-lg); background: var(--blue-soft); display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .box :global(h2) { font-size: var(--fs-h2); max-width: 1092px; margin: 0 0 22px; }
+  p { margin: 0; max-width: 1092px; font-size: var(--fs-lead); line-height: 1.5; color: var(--text); }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 40px; }
+  @media (max-width: 767px) {
+    .cta { padding: 60px 20px 80px; }
+    .box { padding: 64px 10px; }
+    .buttons { width: 100%; padding: 0 10px; }
+  }
+</style>

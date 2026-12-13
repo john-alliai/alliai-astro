@@ -1,0 +1,23 @@
+---
+// A text block with headings, paragraphs, and lists (HTML from the content file).
+import Badge from '../Badge.astro';
+import Heading from '../Heading.astro';
+import type { ComponentProps } from 'astro/types';
+interface Props { badge?: ComponentProps<typeof Badge>; title?: string; html: string }
+const { badge, title, html } = Astro.props;
+---
+<section class="rich">
+  {badge && <Badge {...badge} />}
+  {title && <Heading text={title} />}
+  <div class="body" set:html={html} />
+</section>
+
+<style>
+  .rich { max-width: 960px; margin: 0 auto; padding: 60px 20px; }
+  .rich :global(h2) { font-size: var(--fs-h3); margin: 16px 0 24px; }
+  .body { font-size: 18px; line-height: 1.7; color: var(--text); }
+  .body :global(h3) { margin: 40px 0 12px; font-size: 24px; color: var(--ink); }
+  .body :global(p) { margin: 0 0 16px; }
+  .body :global(a) { color: var(--blue); }
+  .body :global(img) { max-width: 100%; height: auto; border-radius: var(--radius); }
+</style>

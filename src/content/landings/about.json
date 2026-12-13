@@ -1,0 +1,161 @@
+{
+  "title": "About – Alli AI",
+  "description": "Alli AI automates SEO at scale for agencies and in-house teams. Learn who we are and why we built software that deploys optimizations on 13K sites.",
+  "path": "/about",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "About Alli AI",
+        "tone": "green"
+      },
+      "title": "We Automate Search Engine Optimization *at Scale*",
+      "text": "We do everything we can to help SEO agencies and teams scale and automate their campaigns while saving time and money.",
+      "buttons": [],
+      "logos": {
+        "title": "Used by 20k+ companies",
+        "rating": true,
+        "images": [
+          {
+            "src": "../../assets/uploads/2023/09/getapp.svg",
+            "alt": "GetApp"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/capterra.svg",
+            "alt": "Capterra"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/crowd.svg",
+            "alt": "G2 Crowd"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/facebook.svg",
+            "alt": "Facebook"
+          }
+        ]
+      }
+    },
+    {
+      "type": "richText",
+      "title": "Who We Are",
+      "html": "<p>As SEOs, we’re often stuck in a vicious cycle in our relationships with clients. We’re called in to clean up someone else’s mess or to implement a long-term plan that gets thrown out the window once the impossible expectations come to light after month one. We all want to do what’s best for the long-term, and to maintain long-term client relationships, but the nature of the work forces us to prioritize the short-term.</p><p>We’re also always balancing the need to grow our client base with managing the work for our existing clients, while knowing that there’s always someone out there in their ear promising the impossible at half the price.</p>\n<h3>Our Team</h3>\n<p>We have multiple decades of SEO experience. From working late into the night to try to onboard that new client, to the gut punch when they cancel right when your hard work is starting to pay off, we at Alli AI have all been there and felt the struggle of trying to balance sales and service.<br><br>We knew there had to be a better way to scale both. That’s we why created Alli AI.</p>\n<h3>Our Mission</h3>\n<p>At Alli AI, we aim to simplify the process of acquiring more clients, do great work for them, and keep them happy for the long-term.<br><br>We’ve grown from humble beginnings as a simple link building tool to the full Automation and client content management platform you see today, and we promise to continue that mission of innovation and ease of use for years to come.</p>"
+    },
+    {
+      "type": "stats",
+      "items": [
+        {
+          "value": "2018",
+          "label": "Founded in"
+        },
+        {
+          "value": "Rehoboth Beach,\nDelaware, United States.",
+          "label": "Offices"
+        }
+      ]
+    },
+    {
+      "type": "stats",
+      "title": "Trusted by Thousands for Millions of Optimizations.",
+      "items": [
+        {
+          "value": "13K",
+          "label": "Sites"
+        },
+        {
+          "value": "4M",
+          "label": "Pages"
+        },
+        {
+          "value": "88M",
+          "label": "Optimizations"
+        },
+        {
+          "value": "20K",
+          "label": "Users"
+        }
+      ]
+    },
+    {
+      "type": "team",
+      "badge": {
+        "text": "The Team",
+        "tone": "blue"
+      },
+      "title": "Meet the people behind the product",
+      "people": [
+        {
+          "image": {
+            "src": "../../assets/uploads/2023/09/team1.webp",
+            "alt": "Kyle D."
+          },
+          "name": "Kyle D.",
+          "role": "Founder & CEO"
+        },
+        {
+          "image": {
+            "src": "../../assets/uploads/2023/09/team2.webp",
+            "alt": "Alexander Sherbakov"
+          },
+          "name": "Alexander Sherbakov",
+          "role": "Senior Software Engineer"
+        },
+        {
+          "image": {
+            "src": "../../assets/uploads/2023/09/team6.webp",
+            "alt": "Alexander Fisenko"
+          },
+          "name": "Alexander Fisenko",
+          "role": "Software Engineer"
+        },
+        {
+          "image": {
+            "src": "../../assets/uploads/2023/09/team5.webp",
+            "alt": "William Mabra"
+          },
+          "name": "William Mabra",
+          "role": "Director of Marketing and Sales"
+        },
+        {
+          "image": {
+            "src": "../../assets/uploads/2023/09/team3.webp",
+            "alt": "Sebastiaan Jooste"
+          },
+          "name": "Sebastiaan Jooste",
+          "role": "COO"
+        },
+        {
+          "image": {
+            "src": "../../assets/uploads/2023/10/John-S.webp",
+            "alt": "John Selvinraj"
+          },
+          "name": "John Selvinraj",
+          "role": "Marketing Manager"
+        },
+        {
+          "image": {
+            "src": "../../assets/uploads/2024/05/image-1.webp",
+            "alt": "Kevin Potter"
+          },
+          "name": "Kevin Potter",
+          "role": "Account Executive"
+        },
+        {
+          "image": {
+            "src": "../../assets/uploads/2023/10/Sharon-R.webp",
+            "alt": "Sharon Richardson"
+          },
+          "name": "Sharon Richardson",
+          "role": "Customer Success Agent"
+        },
+        {
+          "image": {
+            "src": "../../assets/uploads/2023/10/Kristine.webp",
+            "alt": "Kristine"
+          },
+          "name": "Kristine",
+          "role": "Customer Success Agent"
+        }
+      ]
+    }
+  ]
+}

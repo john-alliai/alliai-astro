@@ -1,0 +1,235 @@
+{
+  "title": "Squarespace SEO Automation Using AI – Alli AI",
+  "description": "Automate your Squarespace SEO and save valuable time. Alli AI's intelligent algorithms handle the heavy lifting, so you can focus on creating great content and growing your business.",
+  "path": "/ai-squarespace-seo-automation",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Attention Squarespace Website Owners",
+        "tone": "green"
+      },
+      "title": "Scale Your *Squarespace SEO*\nBeyond Built-in Limits",
+      "text": "Alli AI deploys optimizations across all your Squarespace pages in under 60 seconds - adding capabilities templates don't offer. Bulk update meta tags, add advanced schema, and make your site visible to AI search platforms.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "youtube": "oDsoVZW-lcI"
+    },
+    {
+      "type": "rows",
+      "title": "The Hidden Challenges of *Squarespace SEO*",
+      "rows": [
+        {
+          "badge": {
+            "text": "The Built In SEO Ceiling",
+            "tone": "orange"
+          },
+          "title": "Squarespace's SEO Tools Don't Deploy at Scale",
+          "text": "The SEO panel covers the basics: titles, descriptions, URL slugs. But you're still editing one page at a time. 100 blog posts means 100 separate edits. Built in tools don't bulk deploy.",
+          "bullets": [
+            "Page by page optimization doesn't scale",
+            "Same manual process for every new page",
+            "Hours spent on repetitive title and description updates"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/5.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "The Template Constraints",
+            "tone": "green"
+          },
+          "title": "You Can Only Optimize What Your Template Allows",
+          "text": "Squarespace templates limit what you can customize. Restricted schema options. Limited header injection. No code access beyond custom CSS. Real SEO often needs more than template boundaries allow.",
+          "bullets": [
+            "Limited structured data and schema options",
+            "Template restrictions limit SEO flexibility",
+            "Code injection limited to CSS and specific areas"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/30.webp",
+            "alt": "Enterprise SEO | Technical Challenge"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "The AI Search Blind Spot",
+            "tone": "purple"
+          },
+          "title": "AI Crawlers See Incomplete Pages Instead of Your Content",
+          "text": "Squarespace uses JavaScript for dynamic content, galleries, and animations. AI crawlers can't execute JavaScript. ChatGPT, Perplexity, and Claude see incomplete pages instead of your polished content.",
+          "bullets": [
+            "JavaScript rendered content invisible to AI",
+            "Galleries and animations don't load for crawlers",
+            "Missing from AI search results entirely"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/32.webp",
+            "alt": "Enterprise SEO | Rankings"
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "title": "*Squarespace SEO* That Actually Scales",
+      "rows": [
+        {
+          "badge": {
+            "text": "Deploy at Scale",
+            "tone": "orange"
+          },
+          "title": "Update Every Page in 60 Seconds",
+          "text": "Create one optimization rule, deploy across all your Squarespace pages instantly. Bulk update meta tags, titles, and descriptions with a single click. What takes hours manually happens in seconds.",
+          "bullets": [
+            "One rule deploys to unlimited pages",
+            "Bulk update - meta tags, titles, descriptions",
+            "Works alongside Squarespace's SEO panel"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/37.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Break Template Boundaries",
+            "tone": "green"
+          },
+          "title": "Add the SEO Features Templates Don't Offer",
+          "text": "Alli AI adds advanced schema markup, custom meta templates, and SEO capabilities beyond what Squarespace templates expose. Expand what's possible without leaving your platform.",
+          "bullets": [
+            "Advanced schema markup options",
+            "Custom meta tag templates",
+            "No platform migration required"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/13.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Enable AI Search Visibility",
+            "tone": "purple"
+          },
+          "title": "Make Your Squarespace Site Accessible to 50+ AI Crawlers",
+          "text": "Alli AI's server side rendering serves pre-rendered HTML to ChatGPT, Perplexity, Claude, and other AI search platforms. Your JavaScript-rendered pages become fully accessible.",
+          "bullets": [
+            "Automatic detection for 50+ AI crawlers",
+            "No template changes required",
+            "Galleries and animations accessible to AI"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/12.webp",
+            "alt": "Ecommerce SEO Competition"
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "Is Alli AI affordable for small businesses or individuals with limited budgets?",
+          "a": "<p>We understand budget constraints. That’s why we offer flexible pricing plans to accommodate businesses of all sizes. We also have a free trial so you can experience the benefits of Alli AI before committing.</p>"
+        },
+        {
+          "q": "I'm not very tech-savvy. Will I be able to use Alli AI effectively?",
+          "a": "<p>Yes, you will! Alli AI is built with user-friendliness in mind. Our intuitive interface and step-by-step guidance make it easy for users of all technical levels to optimize their websites. Plus, we offer comprehensive tutorials and customer support to help you navigate any challenges you might encounter.</p>"
+        },
+        {
+          "q": "Will using Alli AI override my existing Squarespace settings or content?",
+          "a": "<p>No, Alli AI respects your existing content and settings. Our platform allows you to make SEO enhancements without overwriting your current website elements. You retain full control over all changes, with the ability to review and approve optimizations before they go live.</p>"
+        },
+        {
+          "q": "Will Alli AI work seamlessly with my Squarespace website?",
+          "a": "<p>Yes, Alli AI is specifically designed to integrate smoothly with Squarespace. Our platform understands the unique structure and limitations of Squarespace, ensuring a hassle-free experience.</p>"
+        },
+        {
+          "q": "I'm already busy running my business. Will using Alli AI require a significant time commitment?",
+          "a": "<p>Alli AI is designed to save you time, not consume it. Our automated processes handle the heavy lifting, so you can focus on other aspects of your business while still reaping the benefits of improved SEO.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Get Started Today",
+        "tone": "yellow"
+      },
+      "title": "Take Your _Squarespace SEO_ Beyond Template Limits",
+      "text": "See how Alli AI deploys optimizations at scale, adds advanced SEO capabilities, and enables AI search visibility for your Squarespace site.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

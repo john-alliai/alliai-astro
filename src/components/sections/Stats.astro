@@ -1,0 +1,19 @@
+---
+// A row of big numbers with labels.
+interface Props { title?: string; items: { value: string; label: string }[] }
+const { title, items } = Astro.props;
+---
+<section class="stats">
+  {title && <p class="title">{title}</p>}
+  <dl>{items.map((i) => <div><dt>{i.label}</dt><dd set:html={i.value.replace(/\n/g, '<br>')} /></div>)}</dl>
+</section>
+
+<style>
+  .stats { max-width: var(--container); margin: 0 auto; padding: 40px 20px 80px; text-align: center; }
+  .title { margin: 0 0 32px; font-size: 20px; font-weight: 600; color: var(--ink); }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin: 0; }
+  div { display: flex; flex-direction: column-reverse; gap: 8px; padding: 32px 16px; border-radius: var(--radius); background: var(--blue-soft); }
+  dd { margin: 0; font-size: 48px; font-weight: 800; line-height: 1.1; color: var(--blue); }
+  dt { font-size: 18px; color: var(--text); }
+  @media (max-width: 767px) { dd { font-size: 36px; } }
+</style>

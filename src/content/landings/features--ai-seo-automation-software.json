@@ -1,0 +1,187 @@
+{
+  "title": "AI SEO Automation Software – Alli AI",
+  "description": "Tired of tedious on-page SEO?  Alli AI streamlines optimization across any website. Save time, break free of CMS limitations, and supercharge your SEO results.",
+  "path": "/features/ai-seo-automation-software",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Optimize more pages in less time",
+        "tone": "green"
+      },
+      "title": "The *World's Only* Onpage\nSEO Automation Software",
+      "text": "Alli AI was created for SEO professionals who demand complete control over their on-page SEO strategies, regardless of the underlying platform. Break free from the time-consuming manual work and complex CMS hurdles that prevent you from executing world-class SEO.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "../../assets/uploads/2024/08/Onpage-SEO-Automation.webp",
+      "alt": ""
+    },
+    {
+      "type": "rows",
+      "rows": [
+        {
+          "badge": {
+            "text": "Save Time & Resources",
+            "tone": "orange"
+          },
+          "title": "Reclaim Your Team's Time\nFor Strategic Growth",
+          "text": "Automate the tedious, time-consuming tasks of on-page SEO with Alli AI. Let our AI handle the technical work, freeing your team to focus on high-level strategy and creative content development.",
+          "bullets": [
+            "Intelligent Rule-Based Automation",
+            "Enterprise-Grade Optimization",
+            "Visual On-Page SEO Editor"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Onpage-SEO-Automation-Illustration-1.webp",
+            "alt": "Onpage SEO Automation Illustration 1"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Conquer Technical Barriers",
+            "tone": "green"
+          },
+          "title": "Master Technical SEO,\nNo CMS Limitations",
+          "text": "Alli AI identifies and fixes code-level issues that often hinder SEO, even in websites limited by complex CMS restrictions. Take full control of your on-page optimization.",
+          "bullets": [
+            "Comprehensive Site Audit",
+            "Direct Code Modification",
+            "Granular On-Page Rules"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Onpage-SEO-Automation-Illustration-2.webp",
+            "alt": "Onpage SEO Automation Illustration 2"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Scale Without Limits",
+            "tone": "purple"
+          },
+          "title": "Grow Your Business\nWith SEO That Scales",
+          "text": "Whether it's a small business website or a massive enterprise platform, optimize any site. Bulk actions and AI automation ensure your agency can handle any SEO project with efficiency and confidence.",
+          "bullets": [
+            "No Performance Impact",
+            "Platform Agnostic Integration",
+            "Unlimited Site Optimization"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/02/Site-Speed-Optimizer-1.webp",
+            "alt": "Site Speed Optimizer Illustration 1"
+          },
+          "reverse": false,
+          "tone": "purple"
+        },
+        {
+          "badge": {
+            "text": "Boost Rankings & Traffic",
+            "tone": "green"
+          },
+          "title": "See Improved Rankings\nIn Weeks, Not Months",
+          "text": "The result of Alli AI's streamlined on-page optimization is a website built for search engine success. Experience improved rankings, increased organic traffic, and a stronger online presence.",
+          "bullets": [
+            "Proactive SEO Monitoring",
+            "Instant SEO Improvements",
+            "AI-Powered Schema Generation"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Onpage-SEO-Automation-Illustration-4.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "How do I get Alli AI working on my website?",
+          "a": "<ul><li>Install our custom code snippet between the <head> tags of your site. Need help? Contact customer support, and we’ll walk you through.</li><li>If you use Cloudflare, you may need to adjust your firewall settings. See our <a href=\"http://help.alliai.com/en/articles/4433594-how-to-set-your-cloudflare-firewall-to-work-with-alli\">helpdesk article</a> for instructions.</li></ul>"
+        },
+        {
+          "q": "What do I do after installing the code snippet?",
+          "a": "<ul><li>Review your Recommendations in the Alli AI dashboard. You can adjust titles, meta descriptions, and more as needed.</li><li>Once you’re happy with the changes, click “Approve” to instantly push them live on your site.</li></ul>"
+        },
+        {
+          "q": "Can I add more pages for Alli AI to optimize?",
+          "a": "<p>Yes! You can easily upgrade your plan in the Billing area or contact support for assistance or special requests.</p>"
+        },
+        {
+          "q": "How do I confirm Alli AI's changes are live on my site?",
+          "a": "<ul><li>Option 1: Use your browser’s Developer Tools or “Inspect Element” function to view the updated elements directly.</li><li>Option 2: Check a page URL with active recommendations in our Automation Recommendation Highlight tool (accessible from the Pages view).</li><li>Option 3 (Most Accurate): Use Google Search Console’s URL Inspection tool.<br><br>Note: “View Source Code” in most browsers will NOT show updates, as it doesn’t execute JavaScript where Alli AI makes its changes.</li></ul>"
+        },
+        {
+          "q": "Does Alli AI continue providing new recommendations over time?",
+          "a": "<p>Absolutely! We’re constantly adding new automations. You’ll be notified when new recommendations become available; just click “Approve” to deploy them.</p>"
+        },
+        {
+          "q": "Where can I track which specific changes are live on my site?",
+          "a": "<p>In the Pages view of your site, click any URL to see our highlighter. This shows a list and visual highlights of every live automation for that page. (Remember to clear your browser cache for the most up-to-date view.)</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Future Proof Your Website",
+        "tone": "yellow"
+      },
+      "title": "Optimize _Thousands of Pages_\nin Minutes",
+      "text": "No coding knowledge necessary. Works with any website platform. Make thousands (or even millions) of code and content changes instantly. Manage your entire SEO strategy from a centralized dashboard.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

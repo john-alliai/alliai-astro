@@ -1,0 +1,26 @@
+---
+// Thank You Demo. Hand-written HTML and CSS, ported from the WordPress custom HTML embed.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Thank You Demo – Alli AI" description="Thank you for your interest in Alli AI. Pick a time for your demo call, and see how Alli AI automates SEO and AI search visibility." wide>
+<div class="p-thank-you-demo">
+<!-- Start of Meetings Embed Script -->
+    <div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/alli-ai?embed=true"></div>
+    <script is:inline type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js" defer="defer"></script>
+  <!-- End of Meetings Embed Script -->
+  <!-- Redirect to demo reminder after a HubSpot meeting is booked -->
+  <script is:inline type="text/javascript">
+    window.addEventListener('message', function (e) {
+      if (!/^https:\/\/meetings(-[a-z0-9]+)?\.hubspot\.com$/.test(e.origin)) return;
+      if (e.data && e.data.meetingBookSucceeded) {
+        window.location.href = '/demo-reminder';
+      }
+    });
+  </script>
+</div>
+</Base>
+
+<style is:global>
+.p-thank-you-demo { overflow-x: clip; }
+
+</style>

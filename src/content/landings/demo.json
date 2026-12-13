@@ -1,0 +1,27 @@
+{
+  "title": "Demo – Alli AI",
+  "description": "Book a demo of Alli AI and see how it automates SEO and AI search visibility for your website or agency.",
+  "path": "/demo",
+  "sections": [
+    {
+      "type": "split",
+      "badge": {
+        "text": "Join a Live Demo with an SEO Consultant",
+        "tone": "green"
+      },
+      "title": "See what Alli can do for you...",
+      "subtitle": "With Alli, you'll be able to:",
+      "bullets": [
+        "Automate SEO Fulfillment",
+        "Improve Client Retention",
+        "Get more SEO done with less",
+        "Test and Deploy OnPage Changes Instantly",
+        "Scale Link Building Campaigns",
+        "Send Work and Progress Reports",
+        "Optimize for Any CMS from One Platform"
+      ],
+      "html": "<p>Fill out the form to schedule a free demo customized for your specific SEO needs, or give us a call at <a href=\"tel:+18889009638\">+1-888-900-9638</a></p>",
+      "side": "<script charset=\"utf-8\" src=\"https://js.hsforms.net/forms/embed/v2.js\"></script>\n<script>hbspt.forms.create({ region: \"na1\", portalId: \"23539997\", formId: \"aea233c9-30e4-4f3d-bfd9-a5a11373bbdc\" });</script>"
+    }
+  ]
+}

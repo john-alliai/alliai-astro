@@ -1,0 +1,32 @@
+---
+// Before/after slider: a range input moves the clip edge. No library.
+import { Image } from 'astro:assets';
+interface Props { before: { src: ImageMetadata; alt: string }; after: { src: ImageMetadata; alt: string }; beforeLabel: string; afterLabel: string }
+const { before, after, beforeLabel, afterLabel } = Astro.props;
+---
+<section class="compare">
+  <div class="frame" style="--pos: 50%">
+    <Image src={after.src} alt={after.alt} widths={[640, 1280]} sizes="(max-width: 1260px) 90vw, 1134px" />
+    <div class="before"><Image src={before.src} alt={before.alt} widths={[640, 1280]} sizes="(max-width: 1260px) 90vw, 1134px" /></div>
+    <span class="label l">{beforeLabel}</span><span class="label r">{afterLabel}</span>
+    <input type="range" min="0" max="100" value="50" aria-label={`Drag to compare: ${beforeLabel} and ${afterLabel}`} />
+  </div>
+</section>
+
+<script>
+  for (const r of document.querySelectorAll<HTMLInputElement>('.compare input')) {
+    r.addEventListener('input', () => r.parentElement!.style.setProperty('--pos', `${r.value}%`));
+  }
+</script>
+
+<style>
+  .compare { padding: 10px; display: flex; justify-content: center; }
+  .frame { position: relative; width: 90%; max-width: 1134px; border-radius: var(--radius); overflow: hidden; }
+  img { display: block; width: 100%; height: auto; }
+  .before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .frame::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; translate: -50%; background: #fff; box-shadow: 0 0 8px rgb(0 0 0 / 0.4); pointer-events: none; }
+  .label { position: absolute; top: 16px; padding: 4px 12px; border-radius: 20px; background: rgb(0 0 0 / 0.6); color: #fff; font-size: 14px; }
+  .l { left: 16px; } .r { right: 16px; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  input:focus-visible + * , .frame:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+</style>

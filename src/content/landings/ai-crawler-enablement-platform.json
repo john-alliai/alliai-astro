@@ -1,0 +1,235 @@
+{
+  "title": "AI Crawler Enablement Platform – Alli AI",
+  "description": "Our AI Search Visibility Engine ensures your content reaches every search platform, instantly.",
+  "path": "/ai-crawler-enablement-platform",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "AI Search Engine Optimization",
+        "tone": "green"
+      },
+      "title": "Can AI Crawlers\n*Access* Your Client Sites?",
+      "text": "Modern search has evolved beyond Google. Today, ChatGPT, Claude, and Perplexity drive millions of queries daily, but they can't see JavaScript rendered content, struggle with dynamic pages, and get blocked by security tools. Our AI Crawler Enablement Platform ensures your content reaches every AI search platform, instantly.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "youtube": "hRHcGPA40ao"
+    },
+    {
+      "type": "rows",
+      "title": "The Hidden Challenge of *Answer Engine* Visibility",
+      "rows": [
+        {
+          "badge": {
+            "text": "The Problem With AEO",
+            "tone": "orange"
+          },
+          "title": "Technical Roadblock Preventing Your AI Search Visibility",
+          "text": "While Google learned to handle JavaScript rendering years ago, AI crawlers like GPTBot, ClaudeBot, and PerplexityBot cannot execute JavaScript at all. They see your beautifully designed modern websites as empty pages with no content.",
+          "bullets": [
+            "AI crawlers can't execute JavaScript, missing 60 - 90% of modern website content",
+            "Dynamic content, interactive elements, and lazy loaded sections remain completely hidden",
+            "Your competitors using static HTML get cited while your superior content goes unnoticed"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/AI-Crawler-Enablement-Illustration-1.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "The Implementation Bottleneck",
+            "tone": "green"
+          },
+          "title": "Security Tools Block Legitimate Search Traffic",
+          "text": "Cloudflare blocks AI crawlers by default, treating GPTBot's 569 million monthly requests as threats rather than opportunities. With 35% of enterprise sites inadvertently blocking these crawlers, your content never reaches the AI systems that reference it, while competitors with proper access get all the citations.",
+          "bullets": [
+            "GPTBot blocked by 35% of enterprise sites using Cloudflare or similar protection",
+            "Rate limiting prevents comprehensive content indexing, leaving pages undiscovered",
+            "Security rules designed for malicious bots inadvertently block legitimate AI systems"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/AI-Crawler-Enablement-Illustration-2.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Generative Engine Optimization",
+            "tone": "purple"
+          },
+          "title": "Traditional SEO Completely Misses GEO",
+          "text": "Traditional SEO tools optimize content that crawlers can already see. But if AI crawlers literally cannot access your pages to read them, no amount of schema markup, keyword optimization, or content improvements will help. The foundation must come first: enabling crawler access across your website.",
+          "bullets": [
+            "AI systems prefer structured data and clear factual statements over keyword optimization",
+            "Content formatted for Google rankings often performs poorly for AI citations",
+            "No visibility into which pages AI systems can actually access and understand"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/AI-Crawler-Enablement-Illustration-3.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "title": "The *AI Search* Visibility Engine Solution",
+      "rows": [
+        {
+          "badge": {
+            "text": "One Click Optimization For AI Search",
+            "tone": "orange"
+          },
+          "title": "The AI Crawler Enablement Platform",
+          "text": "Our engine automatically detects all search and AI crawlers, serving them pre-rendered static HTML of your JavaScript content. One snippet installation makes your React, Vue, or Angular site fully visible to 50+ crawlers. No development work, no platform changes needed.",
+          "bullets": [
+            "Automatic detection and static serving for 50+ search and AI crawlers",
+            "Full content visibility including dynamically loaded elements and lazy loaded sections",
+            "Seamless integration with any CMS or custom built platform"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/Enterprise-SEO-Tool-Illustration-5.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Smart Access Control",
+            "tone": "green"
+          },
+          "title": "Intelligent Crawler Management and Access Control",
+          "text": "Take control of which AI systems access your content with automatic whitelist management and real time analytics showing GPTBot, ClaudeBot, and PerplexityBot activity. We configure Cloudflare and security tools automatically, ensuring legitimate crawlers get through while malicious bots stay blocked.",
+          "bullets": [
+            "Automatic Cloudflare and security tool configuration for optimal access",
+            "Custom rules for different crawlers based on your content strategy",
+            "Real time dashboard showing all AI and search crawler activity"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/AI-Crawler-Enablement-Illustration-4.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "AI Ready Architecture",
+            "tone": "purple"
+          },
+          "title": "Works With Any CMS or Tech Stack",
+          "text": "WordPress, Shopify, custom builds, modern web frameworks - our crawler enablement works with any platform. No migrations, no rebuilding, no complicated integrations. Install one code snippet per site and AI crawlers gain immediate access.",
+          "bullets": [
+            "Automatic schema markup generation for every page type",
+            "AI friendly content formatting for improved citation rates",
+            "Bulk deployment of optimizations across unlimited pages"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/AI-Crawler-Enablement-Illustration-5.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "How is this different from traditional technical SEO?",
+          "a": "<p>Traditional SEO focuses on ranking in Google search results. The Search Visibility Engine ensures your content is accessible and optimized for both traditional search engines AND AI systems like ChatGPT, Claude, and Perplexity, which have completely different technical requirements and access patterns.</p>"
+        },
+        {
+          "q": "Do I need to change my website platform or CMS?",
+          "a": "<p>No changes required. The Search Visibility Engine works with any platform—WordPress, Shopify, React apps, or custom builds. Simply install our JavaScript snippet and the engine handles everything automatically.</p>"
+        },
+        {
+          "q": "How quickly will I see results?",
+          "a": "<p>Most sites see immediate improvements in crawler accessibility within 24 hours. AI systems typically begin citing newly visible content within 7-14 days, depending on their crawl schedules and content relevance.</p>"
+        },
+        {
+          "q": "Can this help with sites already blocked by Cloudflare?",
+          "a": "<p>Yes. Our engine includes intelligent crawler management that properly identifies legitimate search and AI crawlers to security tools, ensuring they’re whitelisted while maintaining protection against malicious bots.</p>"
+        },
+        {
+          "q": "What kind of ROI can I expect?",
+          "a": "<p>Clients typically see 40-60% increases in total search visibility, with some reporting 3x improvements in AI-driven traffic. The actual impact depends on your current JavaScript usage and security configuration.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Get Started Today",
+        "tone": "yellow"
+      },
+      "title": "Stop Losing _AI Search Traffic_ to Invisible Content\nwith Alli AI",
+      "text": "Your competitors are already optimizing for AI discovery. Every day you wait, ChatGPT, Claude, and Perplexity are recommending other sites instead of yours. Get your free visibility audit and see exactly what search engines and AI can't see on your site.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

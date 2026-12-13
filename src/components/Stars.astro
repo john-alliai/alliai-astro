@@ -1,0 +1,9 @@
+---
+// A row of five stars. `count` of them are filled.
+interface Props { size: number; label: string; count?: number }
+const { size, label, count = 5 } = Astro.props;
+const star = 'M10.04 1.61a.5.5 0 0 1 .92 0l2.07 4.97a.5.5 0 0 0 .42.31l5.36.43a.5.5 0 0 1 .29.88l-4.09 3.5a.5.5 0 0 0-.16.5l1.25 5.23a.5.5 0 0 1-.75.54l-4.59-2.8a.5.5 0 0 0-.52 0l-4.59 2.8a.5.5 0 0 1-.75-.54l1.25-5.23a.5.5 0 0 0-.16-.5L1.9 8.19a.5.5 0 0 1 .29-.88l5.36-.43a.5.5 0 0 0 .42-.31Z';
+---
+<svg class="stars" width={size} height={(size * 20) / 117} viewBox="0 0 117 20" role="img" aria-label={label}>
+  {[0, 1, 2, 3, 4].map((i) => <path d={star} transform={`translate(${i * 24} 0)`} fill={i < count ? '#fdb022' : '#f2f4f7'} />)}
+</svg>

@@ -1,0 +1,158 @@
+{
+  "title": "Alli AI vs Otterly.ai – Alli AI",
+  "description": "Content audits won't fix blank HTML. Ensure bots from ChatGPT and Perplexity can see your site with Alli AI’s pre-rendered HTML for 50+ AI crawlers.",
+  "path": "/alli-ai-vs-otterly-ai",
+  "competitor": "Otterly.ai",
+  "hero": {
+    "eyebrow": "Otterly.ai alternative",
+    "title": "Otterly tells you how to rewrite your content. The AI crawler still cannot _read the page it is on._",
+    "text": "Otterly tracks your share of voice in AI answers and now adds GEO recommendations and a content audit to help you rewrite and restructure for ChatGPT and Perplexity. That is useful advice with one precondition it does not address: the crawler has to be able to read the page. If your javascript site returns blank HTML to AI crawlers, better content changes nothing they can see. Alli AI serves pre-rendered HTML to 50+ AI crawlers, so your content is actually readable.",
+    "secondary": {
+      "label": "See if AI crawlers can read your site",
+      "href": "/ai-visibility-check"
+    },
+    "captions": {
+      "them": [
+        "Otterly",
+        "tells you how to rewrite the page"
+      ],
+      "us": "serves the page, so the content is readable"
+    }
+  },
+  "reframe": {
+    "tag": "The layer beneath content",
+    "title": "Rewriting content the crawler never receives _changes nothing._",
+    "width": 26,
+    "paragraphs": [
+      "Otterly started as a share-of-voice monitor and has grown into a GEO tool: it now offers actionable recommendations and a full content audit that tells you how to restructure your pages for AI answers. For a content-led GEO strategy, that is real and useful guidance.",
+      "But its remediation lives entirely at the content layer. Otterly’s answer to low visibility is better, more AI-friendly content. That advice is sound only if the crawler can read the page the content sits on, and for a large share of modern sites it cannot, because the page renders client-side and arrives empty. You can follow every Otterly recommendation, rewrite every paragraph, and a crawler receiving blank HTML still sees nothing."
+    ],
+    "card": {
+      "label": "AI Search Visibility Engine",
+      "text": "Alli AI fixes the precondition. AI crawlers receive fully rendered HTML, so the content becomes readable, indexable, and citable."
+    }
+  },
+  "question": {
+    "tag": "The real question",
+    "title": "You cannot optimize content into an answer engine that _never receives the page._"
+  },
+  "concession": {
+    "tag": "Where Otterly.ai is genuinely strong",
+    "title": "Where Otterly.ai is _genuinely strong._",
+    "paragraphs": [
+      "For an affordable read on how AI represents your brand, share of voice, sentiment, and now content-level recommendations on how to improve, Otterly is a capable, accessible tool, and a sensible choice for content-led teams that want tracking and rewrite guidance in one place.",
+      "Alli AI is not a content tool. It is the technical layer that makes whatever you publish, on Otterly’s advice or anyone’s, readable to AI crawlers in the first place."
+    ]
+  },
+  "compare": {
+    "tag": "Side by side",
+    "title": "Concede the share of voice. Win the layer _it sits on top of._",
+    "width": 24,
+    "rows": [
+      {
+        "label": "Share of voice and sentiment tracking",
+        "win": false,
+        "them": {
+          "mark": "yes",
+          "text": "Yes, its origin and a real strength"
+        },
+        "us": {
+          "text": "Not the product. Confirms readability via <b>LLM Mode</b>"
+        }
+      },
+      {
+        "label": "Remediation",
+        "win": true,
+        "them": {
+          "text": "Content: GEO recommendations and content audit"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "Technical: serves <b>pre-rendered HTML</b> so crawlers can read the page"
+        }
+      },
+      {
+        "label": "Makes a React / Vue / Next.js / Angular page readable to AI",
+        "win": true,
+        "them": {
+          "mark": "no",
+          "text": "No. Advises on content, not rendering"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "<b>Yes</b>, no rebuild"
+        }
+      },
+      {
+        "label": "Traditional SEO deployment",
+        "win": true,
+        "them": {
+          "mark": "no",
+          "text": "No"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "Yes, across <b>100+ sites in under 60 seconds</b>"
+        }
+      },
+      {
+        "label": "Price",
+        "win": false,
+        "them": {
+          "text": "From $29/mo, very accessible"
+        },
+        "us": {
+          "text": "Higher entry, the technical fix rather than advice"
+        }
+      },
+      {
+        "label": "Best when",
+        "win": false,
+        "them": {
+          "text": "You want tracking plus content rewrite guidance"
+        },
+        "us": {
+          "text": "<b>Your pages are unreadable to AI crawlers and content alone will not fix it</b>"
+        }
+      }
+    ]
+  },
+  "how": {
+    "title": "How Alli AI actually _makes you visible._",
+    "steps": [
+      {
+        "title": "Install once.",
+        "text": "One snippet, a WordPress plugin, or your existing tag manager. Under an hour, no rebuild."
+      },
+      {
+        "title": "Detect the crawler.",
+        "text": "Alli AI recognizes 50+ AI crawlers at request time, including GPTBot, ClaudeBot, and PerplexityBot."
+      },
+      {
+        "title": "Serve readable HTML.",
+        "text": "Crawlers receive fully populated, pre-rendered HTML. Human visitors keep getting your normal site."
+      },
+      {
+        "title": "Deploy SEO at the same time.",
+        "text": "The SEO Automation Engine runs across 100+ sites in under 60 seconds, for traditional and AI search from one source of truth."
+      }
+    ]
+  },
+  "additive": {
+    "tag": "Keep the recommendations — make the pages reachable",
+    "title": "Keep the recommendations. Just make the _pages reachable._",
+    "text": "If Otterly is how you track AI visibility and guide content, keep it. The two fit together. Alli AI makes your pages readable to AI crawlers; Otterly helps you fill those pages with content worth citing. Fix the reachability first, then the content advice has somewhere to land.",
+    "keepLabel": "Keep using · tracking & content audit",
+    "keep": [
+      "Otterly.ai",
+      "Your CMS",
+      "SEMrush"
+    ]
+  },
+  "final": {
+    "secondary": {
+      "label": "Run a free visibility check",
+      "href": "/ai-visibility-check"
+    }
+  }
+}

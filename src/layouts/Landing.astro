@@ -1,0 +1,54 @@
+---
+// A landing page: typed sections from src/content/landings, or section components in the slot (src/pages/*.astro).
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import Hero from '../components/sections/Hero.astro';
+import Video from '../components/sections/Video.astro';
+import Media from '../components/sections/Media.astro';
+import Compare from '../components/sections/Compare.astro';
+import Rows from '../components/sections/Rows.astro';
+import Quote from '../components/sections/Quote.astro';
+import Faq from '../components/sections/Faq.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import AsSeenOn from '../components/sections/AsSeenOn.astro';
+import Cta from '../components/sections/Cta.astro';
+import Stats from '../components/sections/Stats.astro';
+import Cards from '../components/sections/Cards.astro';
+import Team from '../components/sections/Team.astro';
+import RichText from '../components/sections/RichText.astro';
+import Embed from '../components/sections/Embed.astro';
+import Split from '../components/sections/Split.astro';
+type Props = Pick<CollectionEntry<'landings'>['data'], 'title' | 'description' | 'image'> & { noindex?: boolean; sections?: CollectionEntry<'landings'>['data']['sections'] };
+const { title, description, image, noindex, sections = [] } = Astro.props;
+---
+<Base wide title={title} description={description} image={image} noindex={noindex}>
+  <div class="landing">
+    {sections.map((s) => {
+      switch (s.type) {
+        case 'hero': return <Hero {...s} />;
+        case 'video': return <Video {...s} />;
+        case 'image': return <Media {...s} />;
+        case 'compare': return <Compare {...s} />;
+        case 'rows': return <Rows {...s} />;
+        case 'quote': return <Quote {...s} />;
+        case 'faq': return <Faq {...s} />;
+        case 'testimonials': return <Testimonials />;
+        case 'asSeenOn': return <AsSeenOn />;
+        case 'cta': return <Cta {...s} />;
+        case 'stats': return <Stats {...s} />;
+        case 'cards': return <Cards {...s} />;
+        case 'team': return <Team {...s} />;
+        case 'richText': return <RichText {...s} />;
+        case 'embed': return <Embed {...s} />;
+        case 'split': return <Split {...s} />;
+      }
+    })}
+    <slot />
+  </div>
+</Base>
+
+<style>
+  .landing { position: relative; isolation: isolate; overflow-x: clip; }
+  /* Later sections paint above the hero background art, which runs down behind them. */
+  .landing > :global(section) { position: relative; }
+</style>

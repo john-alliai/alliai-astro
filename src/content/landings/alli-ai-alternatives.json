@@ -1,0 +1,286 @@
+{
+  "title": "Alli AI Alternatives – Alli AI",
+  "description": "Discover why businesses are switching from Search Atlas to Alli AI. Get responsive 2 hour support, transparent flat fee pricing, and free migration assistance. Start your free trial today.",
+  "path": "/alli-ai-alternatives",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Alli AI vs Alternatives",
+        "tone": "green"
+      },
+      "title": "Why Businesses Are\n*Switching* to Alli AI",
+      "text": "Don't settle for empty promises. Discover why frustrated customers from our competitors are making the switch to Alli AI for guaranteed support, genuinely transparent pricing, and white glove migration assistance.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ],
+      "logos": {
+        "title": "As Featured on",
+        "images": [
+          {
+            "src": "../../assets/uploads/2024/09/clickup-1.svg",
+            "alt": ""
+          },
+          {
+            "src": "../../assets/uploads/2024/09/backlinko-4.svg",
+            "alt": ""
+          },
+          {
+            "src": "../../assets/uploads/2024/09/forbes-1.svg",
+            "alt": ""
+          },
+          {
+            "src": "../../assets/uploads/2024/09/HubSpot-Logo-1.svg",
+            "alt": ""
+          },
+          {
+            "src": "../../assets/uploads/2024/09/Jasper-1.svg",
+            "alt": ""
+          },
+          {
+            "src": "../../assets/uploads/2024/09/yahoo-1.svg",
+            "alt": ""
+          },
+          {
+            "src": "../../assets/uploads/2024/09/exploding-topics.svg",
+            "alt": ""
+          },
+          {
+            "src": "../../assets/uploads/2024/10/search-engine-land.svg",
+            "alt": ""
+          },
+          {
+            "src": "../../assets/uploads/2024/09/AIM-logo.webp",
+            "alt": ""
+          },
+          {
+            "src": "../../assets/uploads/2024/09/influencer-hub.svg",
+            "alt": ""
+          },
+          {
+            "src": "../../assets/uploads/2024/09/logo.svg",
+            "alt": ""
+          },
+          {
+            "src": "../../assets/uploads/2024/09/logotransparent-header-dark.svg",
+            "alt": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "rows",
+      "title": "How Alli AI Compares to *Competition*",
+      "table": {
+        "head": [
+          "Feature",
+          "Alli AI",
+          "Competitors"
+        ],
+        "rows": [
+          {
+            "feature": "Customer Support",
+            "detail": "How quickly can you get help when you need it?",
+            "cells": [
+              {
+                "ok": true,
+                "text": "Live chat with 2 hour response guarantee"
+              },
+              {
+                "ok": false,
+                "text": "Limited support with extended wait times"
+              }
+            ]
+          },
+          {
+            "feature": "Pricing Model",
+            "detail": "What you see is what you pay",
+            "cells": [
+              {
+                "ok": true,
+                "text": "Transparent, flat fee pricing"
+              },
+              {
+                "ok": false,
+                "text": "Advertised low rates with hidden fees"
+              }
+            ]
+          },
+          {
+            "feature": "Migration Support",
+            "detail": "How easy is it to switch platforms?",
+            "cells": [
+              {
+                "ok": true,
+                "text": "Complimentary migration assistance"
+              },
+              {
+                "ok": false,
+                "text": "Self service migration"
+              }
+            ]
+          },
+          {
+            "feature": "AI Powered Automation",
+            "detail": "Advanced AI tools to streamline SEO",
+            "cells": [
+              {
+                "ok": true,
+                "text": "Comprehensive AI features"
+              },
+              {
+                "ok": true,
+                "text": "Limited SEO AI assistant"
+              }
+            ]
+          },
+          {
+            "feature": "Bulk Optimization",
+            "detail": "Make changes across multiple pages at once",
+            "cells": [
+              {
+                "ok": true,
+                "text": "Apply changes across thousands of pages"
+              },
+              {
+                "ok": true,
+                "text": "Similar capabilities"
+              }
+            ]
+          },
+          {
+            "feature": "Free Trial",
+            "detail": "Try before you buy",
+            "cells": [
+              {
+                "ok": true,
+                "text": "10 day free trial with full access"
+              },
+              {
+                "ok": true,
+                "text": "Limited trial available"
+              }
+            ]
+          }
+        ]
+      },
+      "rows": [
+        {
+          "badge": {
+            "text": "The Support Guarantee",
+            "tone": "orange"
+          },
+          "title": "Responsive Support When You Need It Most",
+          "text": "At Alli AI, we believe exceptional SEO results require exceptional support. While others leaves you waiting, our team is ready to help within hours.",
+          "bullets": [
+            "Live chat support with guaranteed 2 hour response time for all customers, regardless of plan level",
+            "Personalized video calls to solve complex issues and provide hands on guidance",
+            "Proactive optimization recommendations from SEO experts who understand your business goals"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2025/04/3.gif",
+            "alt": "Alli AI Support"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "The No Surprise Billing Model",
+            "tone": "green"
+          },
+          "title": "True Transparency in Pricing",
+          "text": "Stop worrying about unexpected costs and complex billing structures. Alli AI offers straightforward pricing that makes budgeting simple and predictable.",
+          "bullets": [
+            "Clear, flat fee pricing with all features explicitly listed under each plan",
+            "No surprise charges or hidden fees that suddenly appear on your invoice",
+            "Predictable monthly budget that stays consistent as you scale your SEO efforts"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2025/04/2.gif",
+            "alt": "Alli AI Pricing"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "The White Glove Transition",
+            "tone": "purple"
+          },
+          "title": "Seamless Migration Experience",
+          "text": "Switching SEO platforms shouldn't be painful. Our white glove migration service ensures a smooth transition without losing valuable data or momentum.",
+          "bullets": [
+            "Free migration assistance handled by dedicated specialists who understand both platforms",
+            "Zero data loss guarantee for all your historical rankings, reports, and settings",
+            "Comprehensive onboarding and training to get your team productive immediately"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2025/04/1.gif",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "How difficult is it to switch from others to Alli AI?",
+          "a": "<p>A: Not difficult at all! Our migration specialists handle the entire process for you at no additional cost, ensuring all your data, keywords, and settings transfer smoothly.</p>"
+        },
+        {
+          "q": "How quickly can I expect support from Alli AI versus others?",
+          "a": "<p>While our competitors’ customers often wait days for support responses, Alli AI guarantees a response within 2 hours for all customers, regardless of plan level.</p>"
+        },
+        {
+          "q": "Are there any hidden costs with Alli AI?",
+          "a": "<p>Absolutely not. We believe in complete transparency. The price you see is the price you pay, with all features clearly listed under each plan.</p>"
+        },
+        {
+          "q": "Can I try Alli AI before committing?",
+          "a": "<p>Yes! We offer a full featured 10-day free trial so you can experience the Alli AI difference risk free.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Get Started Today",
+        "tone": "yellow"
+      },
+      "title": "Ready to Experience the _Alli AI Difference?_",
+      "text": "Join the growing number of businesses that have made the switch from our competitors to Alli AI. Start your 10 day free trial today and see the difference for yourself.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

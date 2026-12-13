@@ -1,0 +1,235 @@
+{
+  "title": "Enterprise SEO Tool – Alli AI",
+  "description": "Alli AI empowers large organizations to automate, optimize, and conquer search rankings at scale.  Learn how to overcome technical hurdles, navigate global markets, and achieve sustainable organic growth.",
+  "path": "/enterprise-seo-tool",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "For Enterprise Teams",
+        "tone": "green"
+      },
+      "title": "Scale Your *Enterprise SEO* with Precision and Efficiency",
+      "text": "Alli AI automates SEO implementation across all your brand properties - updating millions of pages in under 60 seconds while enabling AI search platforms like ChatGPT and Perplexity to access your modern websites.",
+      "buttons": [
+        {
+          "label": "Schedule a Demo",
+          "href": "/demo",
+          "style": "primary"
+        },
+        {
+          "label": "Download Technical Architecture",
+          "href": "/resources/technical-architecture",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "youtube": "oDsoVZW-lcI"
+    },
+    {
+      "type": "rows",
+      "title": "The Hidden Bottlenecks of *Enterprise SEO*",
+      "rows": [
+        {
+          "badge": {
+            "text": "The Implementation Gap",
+            "tone": "orange"
+          },
+          "title": "Your SEO Team Identifies Problems. Developers Control the Fixes.",
+          "text": "Enterprise SEO teams know exactly what needs to change - but every optimization becomes a ticket, a sprint planning discussion, and a 2 to 4 week wait. Title tag updates across 20 brand properties? That's months of developer coordination.",
+          "bullets": [
+            "SEO changes compete with product roadmap priorities",
+            "Simple meta tag updates require engineering resources",
+            "Optimization backlogs grow faster than deployment capacity"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/Enterprise-SEO-Tool-Illustration-1.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "The AI Search Blind Spot",
+            "tone": "green"
+          },
+          "title": "Your Modern Websites Are Invisible to ChatGPT",
+          "text": "AI search platforms grew 527% in 2025 - but they can't execute JavaScript. Your modern web properties return blank pages to ChatGPT, Perplexity, and Claude. While competitors capture AI citations, your sites don't exist in this channel.",
+          "bullets": [
+            "63% of enterprise sites use JavaScript frameworks AI crawlers can't read",
+            "Security tools and CDNs often block AI crawlers entirely",
+            "Traditional SEO tools can't solve this infrastructure problem"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/Enterprise-SEO-Tool-Illustration-2.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "The Coordination Challenge",
+            "tone": "purple"
+          },
+          "title": "Multiple Brand Properties & CMS Platforms. Zero Unified Control.",
+          "text": "Enterprise portfolios span WordPress marketing sites, Shopify storefronts, custom React applications, and legacy systems. Each requires different tools, different workflows, and different specialists. Coordinating a single optimization across all properties takes weeks - if it happens at all.",
+          "bullets": [
+            "No single tool works across all your technology stacks",
+            "Brand consistency requires manual enforcement site-by-site",
+            "Optimization velocity decreases as portfolio complexity increases"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/Enterprise-SEO-Tool-Illustration-3.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "title": "Deploy *Enterprise Wide* SEO From One Dashboard",
+      "rows": [
+        {
+          "badge": {
+            "text": "Eliminate Developer Dependencies",
+            "tone": "orange"
+          },
+          "title": "Implement SEO Changes Yourself - In Seconds",
+          "text": "Create optimization rules that deploy to millions of pages across all your brand properties simultaneously. Update title tags, meta descriptions, schema markup, and content elements without developer tickets. One rule. All sites. Under 60 seconds.",
+          "bullets": [
+            "Bulk deployment to unlimited pages across unlimited sites",
+            "Visual browser editor - edit directly on the page",
+            "No FTP, SSH, or CMS backend access required"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/Enterprise-SEO-Tool-Illustration-4.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Enable AI Search Visibility",
+            "tone": "green"
+          },
+          "title": "Make Your Sites Accessible to 50+ AI Crawlers",
+          "text": "Alli AI's server side rendering infrastructure automatically serves pre-rendered HTML to ChatGPT, Perplexity, Claude, and other AI search platforms. Your sites go from invisible to fully accessible - without platform migrations or code changes.",
+          "bullets": [
+            "Automatic detection and rendering for GPTBot, ClaudeBot, PerplexityBot",
+            "Intelligent Cloudflare and security tool configuration",
+            "Zero impact on site performance for human visitors"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/Enterprise-SEO-Tool-Illustration-5.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Unify Your Portfolio",
+            "tone": "purple"
+          },
+          "title": "One Platform for WordPress, Shopify, and Everything Else",
+          "text": "Install a single code snippet on any website - regardless of CMS or framework and manage all properties from one dashboard. Deploy brand wide optimizations instantly. Maintain consistency across diverse technology stacks without learning multiple tools.",
+          "bullets": [
+            "Works on any CMS: WordPress, Shopify, custom builds",
+            "Full support for JavaScript frameworks: React, Vue, Next.js, Angular",
+            "Same workflow across your entire portfolio"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/12/Enterprise-SEO-Tool-Illustration-6.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "How does Alli AI deploy changes without accessing our backend systems?",
+          "a": "<p>Alli AI uses an encrypted code snippet that creates an overlay on your site. Changes deploy through this overlay without modifying your CMS, database, or core site code. Your engineering team maintains full control of the underlying infrastructure while marketing deploys SEO optimizations independently.</p>"
+        },
+        {
+          "q": "We have a large in-house SEO team. How will Alli AI impact their roles?",
+          "a": "<p>Alli AI is designed to empower, not replace, your SEO team. Our platform automates time consuming tasks, freeing your team to focus on strategic planning and high-impact initiatives. Alli AI becomes a valuable tool that enhances their capabilities and productivity.</p>"
+        },
+        {
+          "q": "How does the AI crawler enablement actually work?",
+          "a": "<p>When AI crawlers like GPTBot or ClaudeBot request your pages, Alli AI automatically serves them pre-rendered static HTML instead of JavaScript that requires execution. This happens at the infrastructure level – no changes to your site code, no platform migrations, no impact on human visitor experience.</p>"
+        },
+        {
+          "q": "We're concerned about the cost. Is Alli AI a worthwhile investment for our enterprise?",
+          "a": "<p>Alli AI is designed to deliver measurable results, improving your SEO efficiency and effectiveness at scale. By automating time consuming tasks, reducing errors, and optimizing your website for better search rankings, you’ll see an increase in organic traffic, higher visibility, and ultimately, a positive impact on your bottom line. Our customers typically see a significant return on investment through improved SEO performance and time savings.</p>"
+        },
+        {
+          "q": "Can Alli AI handle the scale and complexity of our enterprise operations?",
+          "a": "<p>Alli AI is specifically designed to manage large-scale SEO operations for enterprises. It can efficiently handle thousands or even millions of pages, offering bulk editing, automated optimizations, and advanced reporting features that scale with your business needs. Our platform is engineered to meet the demands of even the most complex enterprise environments.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Get Started Today",
+        "tone": "yellow"
+      },
+      "title": "Deploy Enterprise SEO _Without_ Enterprise Bottleneck",
+      "text": "See how Alli AI automates SEO implementation across your portfolio - eliminating developer dependencies while enabling AI search visibility for all your properties.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

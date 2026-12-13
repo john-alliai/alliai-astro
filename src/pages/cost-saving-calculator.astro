@@ -1,0 +1,269 @@
+---
+// Cost Saving Calculator. The calculator is a hand-written widget ported from WordPress as-is.
+import Landing from '../layouts/Landing.astro';
+import Hero from '../components/sections/Hero.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import AsSeenOn from '../components/sections/AsSeenOn.astro';
+import Cta from '../components/sections/Cta.astro';
+import { reviewLogos } from '../data/review-logos';
+---
+<Landing title="Cost Saving Calculator – Alli AI" description="Estimate how much time and money your company can save on SEO with Alli AI automation. Based on SEO industry averages and our usage data.">
+  <Hero badge={{ text: "Calculate your SEO ROI", tone: 'green' }} title="Cost Saving *Calculator*" text="Use our calculator below to estimate how much time and money your company can save with our Automation tool. Estimates our based on SEO industry averages and our own usage data. Run the numbers for yourself and see if Alli AI makes sense for your business!" buttons={[]} logos={reviewLogos} />
+  <section class="p-cost-saving-calculator">
+<!-- Calculator Container -->
+<div class="calculator-container" style="max-width: 1200px; margin: 0 auto; background: #ffffff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; font-family: var(--font), sans-serif;">
+    <div class="calculator-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem;">
+      <div class="input-section" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <h2 style="font-size: 1.75rem; font-weight: 600; margin: 0; color: #060606;">Cost Saving Calculator</h2>
+        <div class="currency-toggle" style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+          <button class="currency-button active" data-currency="USD" style="padding: 0.5rem 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #397dea; color: white; cursor: pointer; transition: all 0.2s;">$ USD</button>
+          <button class="currency-button" data-currency="GBP" style="padding: 0.5rem 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; color: #626262; cursor: pointer; transition: all 0.2s;">£ GBP</button>
+        </div>
+        
+        <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="sites" style="font-size: 1rem; font-weight: 500; color: #626262;">Number of Sites: <span class="slider-value" id="sites-value">1</span></label>
+          <input type="range" id="sites" min="1" max="100" value="1" step="1" style="width: 100%; height: 6px; background: #e2e8f0; border-radius: 3px; outline: none;">
+        </div>
+        
+        <div class="input-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="pages" style="font-size: 1rem; font-weight: 500; color: #626262;">Number of Pages Per Site: <span class="slider-value" id="pages-value">10</span></label>
+          <input type="range" id="pages" min="10" max="100000" value="10" step="10" style="width: 100%; height: 6px; background: #e2e8f0; border-radius: 3px; outline: none;">
+        </div>
+      </div>
+  
+      <div class="output-section" style="display: flex; flex-direction: column; justify-content: center;">
+        <div class="result" style="text-align: center; padding: 2rem; background: #f8fafc; border-radius: 12px;">
+          <p style="margin: 0;">Total Savings</p>
+          <span id="savings" style="display: block; font-size: 3rem; font-weight: 600; color: #397dea; margin-top: 0.5rem;">$0</span>
+          <div class="time-period" style="font-size: 1rem; color: #626262; margin-top: 0.25rem;">per year</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="info-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem; background: #f8fafc; border-top: 1px solid #e2e8f0;">
+      <div class="calculation-info">
+        <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; color: #060606;">Calculation Methodology</h3>
+        <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem;">
+          <li style="font-size: 1rem; color: #626262; display: flex; align-items: center; gap: 0.5rem;">• Every page has an average of 50 recommendations</li>
+          <li style="font-size: 1rem; color: #626262; display: flex; align-items: center; gap: 0.5rem;">• An SEO Expert completes 12 optimizations per hour</li>
+          <li class="hourly-rate" style="font-size: 1rem; color: #626262; display: flex; align-items: center; gap: 0.5rem;">• An SEO Expert charges <span class="currency-display">$20 per hour</span></li>
+        </ul>
+      </div>
+      <div id="plan-recommendation" class="hover-lift" style="display: none; margin-top: 1rem; transform: translateY(0); transition: transform 0.3s ease;">
+        <div style="background: #397dea; color: white; border-radius: 12px; overflow: hidden;">
+          <a href="/pricing" style="text-decoration: none; color: white; display: block;">
+            <div style="padding: 1.5rem;">
+              <h4 style="margin: 0 0 0.25rem; font-size: 1rem; font-weight: 500; opacity: 0.9; text-align: center;">Recommended Plan</h4>
+              <div id="plan-details" style="margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center;"></div>
+            </div>
+          </a>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+  
+  <!-- Calculator Script -->
+  <script is:inline>
+  (function() {
+    // Main functions
+    function updateSliderValues() {
+      const sitesValue = parseFloat(document.getElementById('sites').value);
+      const pagesValue = parseFloat(document.getElementById('pages').value);
+      document.getElementById('sites-value').textContent = sitesValue.toLocaleString();
+      document.getElementById('pages-value').textContent = pagesValue.toLocaleString();
+    }
+  
+    function recommendPlan(sites, pages) {
+      const totalPages = sites * pages;
+      
+      // Enterprise Plan: Over 5,000 total pages or over 15 sites
+      if (totalPages > 5000 || sites > 15) {
+        return {
+          name: 'Enterprise',
+          price: '$1,249',
+          description: 'For corporations, large agencies, global retailers, and tech hubs'
+        };
+      }
+      
+      // Agency Plan: Up to 5,000 total pages or up to 15 sites
+      if (totalPages > 2250 || sites > 5) {
+        return {
+          name: 'Agency',
+          price: '$699',
+          description: 'For mid-sized agencies and e-comm stores'
+        };
+      }
+      
+      // Consultant Plan: Default for remaining cases
+      return {
+        name: 'Consultant',
+        price: '$399',
+        description: 'For consultants and small agencies'
+      };
+    }
+  
+    function calculateSavings() {
+      const sites = parseFloat(document.getElementById('sites').value);
+      const pages = parseFloat(document.getElementById('pages').value);
+      const activeCurrency = document.querySelector('.currency-button.active').dataset.currency;
+      
+      updateSliderValues();
+      
+      if (isNaN(sites) || isNaN(pages)) {
+        alert('Please enter valid numbers');
+        return;
+      }
+      
+      const hourlyRate = 20;
+      const totalSavings = Math.round(sites * pages * 50 / 12 * hourlyRate);
+      const formattedSavings = activeCurrency === 'USD' 
+        ? `$${totalSavings.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}` 
+        : `£${totalSavings.toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+        
+      document.getElementById('savings').textContent = formattedSavings;
+  
+      const recommendedPlan = recommendPlan(sites, pages);
+      const planRecommendation = document.getElementById('plan-recommendation');
+      const planDetails = document.getElementById('plan-details');
+      
+      planRecommendation.style.display = 'block';
+      planDetails.setAttribute('data-plan', `${recommendedPlan.name} Plan`);
+      planDetails.setAttribute('data-description', recommendedPlan.description);
+      planDetails.innerHTML = `
+          <strong style="font-size: 2rem; font-weight: 700; line-height: 1.2; display: block; margin-top: 0.5rem;">
+            ${recommendedPlan.name} Plan
+          </strong>
+          <div style="font-size: 1.5rem; font-weight: 600; margin: 0.5rem 0;">${recommendedPlan.price}/month</div>
+          <span style="font-size: 0.875rem; font-weight: 400; opacity: 0.85; line-height: 1.4; display: block; margin-top: 0.5rem;">${recommendedPlan.description}</span>
+      `;
+    }
+  
+    function updateCurrencyDisplay() {
+      const activeCurrency = document.querySelector('.currency-button.active').dataset.currency;
+      const rateDisplay = document.querySelector('.currency-display');
+      rateDisplay.textContent = activeCurrency === 'USD' ? '$20 per hour' : '£20 per hour';
+    }
+  
+    function handleCurrencyChange(event) {
+      document.querySelectorAll('.currency-button').forEach(button => {
+        button.classList.remove('active');
+        button.style.background = '#ffffff';
+        button.style.color = '#626262';
+      });
+      event.target.classList.add('active');
+      event.target.style.background = '#397dea';
+      event.target.style.color = 'white';
+      updateCurrencyDisplay();
+      calculateSavings();
+    }
+  
+    // Initialize calculator
+    updateSliderValues();
+    calculateSavings();
+    
+    // Event listeners
+    document.getElementById('sites').addEventListener('input', updateSliderValues); // Update display while sliding
+    document.getElementById('sites').addEventListener('change', calculateSavings); // Calculate on release
+    document.getElementById('pages').addEventListener('input', updateSliderValues); // Update display while sliding
+    document.getElementById('pages').addEventListener('change', calculateSavings); // Calculate on release
+    document.querySelectorAll('.currency-button').forEach(button => {
+      button.addEventListener('click', handleCurrencyChange);
+    });
+  })();
+  </script>
+  
+  <!-- Responsive Styles -->
+  </section>
+  <AsSeenOn />
+  <Testimonials />
+  <Cta badge={{ text: "No Contracts, No Setup Fees, Cancel Anytime", tone: 'yellow' }} title="Custom Billing Tailored for _Your Needs_" text="Scale your billing up and down based on your usage as you add clients and stakeholders. Join hundreds of successful SEO companies who trust us with their clients and websites. Start your free trial today." buttons={[{ label: 'Start a Free Trial', href: '/pricing', style: 'primary' }]} />
+</Landing>
+
+<style>
+  .p-cost-saving-calculator { padding: 0 20px 80px; }
+</style>
+
+<style is:global>
+@scope (.p-cost-saving-calculator) {
+.hover-lift {
+        cursor: pointer;
+        transform: translateY(0);
+        transition: transform 0.3s ease !important;
+      }
+.hover-lift:hover {
+        transform: translateY(-4px) !important;
+      }
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #397dea;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #397dea;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+  }
+input[type="range"]:hover {
+    opacity: 1;
+  }
+@media (max-width: 768px) {
+    .calculator-grid {
+      grid-template-columns: 1fr !important;
+      gap: 1rem !important;
+      padding: 0.5rem !important;
+    }
+    
+    .input-section, .output-section {
+      gap: 1rem !important;
+    }
+    
+    .currency-toggle {
+      flex-direction: column !important;
+      gap: 0.5rem !important;
+    }
+    
+    .currency-button {
+      width: 100% !important;
+      text-align: center !important;
+    }
+    
+    #savings {
+      font-size: 2rem !important;
+    }
+    
+    .info-grid {
+      grid-template-columns: 1fr !important;
+      gap: 1rem !important;
+      padding: 1rem !important;
+    }
+    
+    .calculation-info h3 {
+      font-size: 1.25rem !important;
+    }
+    
+    .calculation-info li {
+      font-size: 0.875rem !important;
+    }
+  }
+}
+</style>

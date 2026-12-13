@@ -6,14 +6,7 @@
 - Images referenced by posts and pages copied to `public/wp-content/uploads/` (same paths as WordPress).
 - Sitemap (`/sitemap-index.xml`), canonical, Open Graph, 404 page, RSS feed at `/feed`.
 - Site header and footer with the full WordPress menus (`src/layouts/Base.astro`).
-- Home rebuilt by hand (`src/pages/index.astro`). Pricing is imported as a native Elementor page, with its live animations.
-- The other 68 WordPress pages imported to `src/content/pages/*.json` (`node scripts/import-pages.mjs`), with the live design:
-  - 26 embed pages (custom HTML widgets: landing, comparison, and funnel pages) are kept as-is, like the homepage
-    sections: full width, with their CSS inside `@scope`. The 3 "Elementor Canvas" funnel pages have no site header or footer.
-  - 42 native Elementor pages keep the Elementor markup. Their stylesheets are copied to the same paths in `public/`
-    and scoped to the Elementor kit wrapper, so they cannot style the Astro header and footer. Elementor's JavaScript
-    is not loaded: toggles use `<details>`, videos are YouTube iframes, entrance animations are off. Pages with jQuery
-    code (testimonial masonry, logo marquee, carousel, before/after slider) load WordPress's own jQuery.
+- Every WordPress page is rebuilt natively in Astro (phase 2, below). No Elementor markup, CSS, or jQuery is left.
 - `noindex` kept on the 4 pages that had it (offer and survey landing pages). They are left out of the sitemap.
 - Tracking from the WordPress theme: VWO, Segment, Google Tag Manager (which loads Intercom chat), Reditus,
   the Alli AI widget, the UTM cookie script, and the status badge (`src/components/Tracking*.astro`).
@@ -21,11 +14,10 @@
 
 ## Not done yet (needs a person)
 - [ ] The 3 Elementor forms (`/seo-ai-agent`, `/agency-partners`, `/agency-partner-application`) posted to WordPress.
-  Their buttons now go to `/contact`. Create HubSpot forms for them and put the embed code in the JSON files.
+  Their buttons now go to `/contact`. Create HubSpot forms for them and put the embed code in their files in `src/content/landings/`.
 - [ ] Export the full redirect list from WP Engine (Web Rules / redirect rules) into `public/_redirects`.
 - [ ] `/niche-links` and `/ai-visibility-check` are 404 on WordPress too. `/ai-visibility-check` has a temporary 302 to the Chrome extension page. Pick real targets.
 - [ ] Add the site domain to Intercom's allowed domains if chat does not show on the new host.
-- [ ] To change an imported page, edit it in WordPress and rerun the importer, or rebuild it as an `.astro` file. The importer skips any path that has a file in `src/pages`.
 - [ ] Point the `www.alliai.com` custom domain at the Worker (Workers → alliai-site → Settings → Domains & Routes). Do this last, after a review of the pages on the workers.dev URL.
 
 ## Elementor pages (67)
@@ -91,8 +83,40 @@
 - [x] `/agency-partner-application` — Agency Partner Application
 - [x] `/about` — About
 - [x] `/demo` — Demo
-- [x] `/pricing` — Pricing (imported native Elementor page, same signup forms and price IDs)
+- [x] `/pricing` — Pricing (same plans table, signup forms, and price IDs)
 - [x] `/support` — Support (redirects to help.alliai.com)
 - [x] `/blog` — Updates (post list, `src/pages/blog.astro`)
 - [x] `/privacy-policy` — Privacy Policy
 - [x] `/terms-of-service` — Terms of Service
+
+## Native rebuild (phase 2): done
+
+Every page now comes from Astro components and typed content. Paths, titles, descriptions, canonicals, and headings did not change.
+`scripts/check-urls.mjs` fails the build if one of the WordPress URLs (`scripts/wordpress-pages.txt`, posts, categories) has no page.
+
+| Pages | Source | Layout |
+|---|---|---|
+| Industry, platform, feature, alternatives, and one-off pages (about, contact, demo, careers, ...) | `src/content/landings/*.json` (typed sections) | `src/layouts/Landing.astro` |
+| `/alli-ai-vs-*` (6) | `src/content/versus/*.json` | `src/layouts/Versus.astro` |
+| Legal pages and `/crawler` | `src/pages/*.md` | `src/layouts/Prose.astro` |
+| Pricing and the 2 calculators | `src/pages/*.astro` with the shared sections | `Landing.astro` |
+| Funnel and tool pages with a custom HTML design (20) | `src/pages/*.astro`, their CSS in `@scope (.p-<slug>)` | `Base.astro` |
+| Home | `src/pages/index.astro` + `src/components/home/` | `Base.astro` |
+
+What changed:
+- One design system: tokens in `Base.astro`, Inter self-hosted with the Astro Fonts API, shared components in `src/components/` and `src/components/sections/`.
+- Testimonials, "As Seen On", FAQ, CTA, crawler wall, and YouTube facade are components. Testimonials data is in `src/data/testimonials.json`.
+- Page images go through `astro:assets` (`src/assets/uploads/`).
+- Deleted: the Elementor stylesheets and plugins, WordPress jQuery, `src/templates/`, `src/content/pages/`, and the page importer.
+- The pricing table and calculators are the WordPress widgets with jQuery replaced by plain DOM code.
+
+Decisions:
+- `public/wp-content/uploads/` stays complete. Google Images and other sites link to those URLs. Pages use the `src/assets` copies.
+- Tracking scripts are not delayed. They are already async. VWO must run before the first paint to show its test variant, and GTM, Segment, and Reditus must see the first page view.
+- The 20 custom HTML pages keep their own markup and CSS. They are funnel and tool pages with one-off designs. Rebuild one with the shared sections when its design changes.
+
+### Open decision: who edits content after the rebuild?
+
+- **Files in git (recommended to start):** Markdown and JSON in content collections. Edits are pull requests with a preview URL. No new service.
+- **Git-based CMS on top (later, if marketing needs a UI):** for example Keystatic or Decap. They edit the same files, so phase 2 does not change.
+- **Headless WordPress:** keeps the WordPress editor, but keeps WordPress as a service to run and secure. Not recommended.

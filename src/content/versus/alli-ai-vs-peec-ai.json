@@ -1,0 +1,160 @@
+{
+  "title": "Alli AI vs Peec.ai – Alli AI",
+  "description": "Peec.ai tracks whether you appear in ChatGPT, Claude, and Perplexity. It does not make your website readable to the crawlers behind them.",
+  "path": "/alli-ai-vs-peec-ai",
+  "competitor": "Peec AI",
+  "hero": {
+    "eyebrow": "Peec AI alternative",
+    "title": "Peec AI is analytics for AI search. Analytics _will not make you visible._",
+    "text": "Peec tracks your brand visibility and sentiment across ChatGPT, Perplexity, and Google AI Overviews, and the dashboard is clean. But a dashboard reports what is happening. It does not change it. If your Website returns blank HTML to AI crawlers, Peec will measure your absence accurately and indefinitely. Alli AI serves pre-rendered HTML to 50+ AI crawlers so the absence ends.",
+    "secondary": {
+      "label": "See if AI crawlers can read your site",
+      "href": "/ai-visibility-check"
+    },
+    "captions": {
+      "them": [
+        "Peec AI",
+        "measures your absence, indefinitely"
+      ],
+      "us": "serves pre-rendered HTML, so the absence ends"
+    }
+  },
+  "reframe": {
+    "tag": "Measurement is the whole product",
+    "title": "A clean dashboard of a problem _it cannot touch._",
+    "width": 26,
+    "paragraphs": [
+      "Peec is well-funded and deliberately focused. It does one thing, brand visibility tracking across AI models, and keeps the interface simple. That focus is genuinely a strength for what it is.",
+      "But the focus is also the ceiling. Unlike the bigger platforms in this category, Peec does not bolt on a content layer or any remediation. It measures. So when Peec shows you that you are absent from AI answers, the next move is entirely yours, and if the reason is technical, that you are built on a framework that AI crawlers cannot read, then no amount of measuring changes it."
+    ],
+    "card": {
+      "label": "AI Search Visibility Engine",
+      "text": "Alli AI removes that reason. AI crawlers receive fully rendered HTML, so your content is readable, indexable, and citable."
+    }
+  },
+  "question": {
+    "tag": "The real question",
+    "title": "You can watch the number every day. _Watching it does not move it._"
+  },
+  "concession": {
+    "tag": "Where Peec AI is genuinely strong",
+    "title": "Where Peec AI is _genuinely strong._",
+    "paragraphs": [
+      "If you are already visible in AI search and want a focused, affordable way to track how that visibility trends, where you stand against competitors, and how sentiment shifts, Peec is a clean tool for the job. Its simplicity is a real advantage over heavier platforms that take longer to set up and learn.",
+      "Alli AI is not competing with that dashboard. Alli AI is the reason there would be anything on it."
+    ]
+  },
+  "compare": {
+    "tag": "Side by side",
+    "title": "Concede the dashboard. The cause it cannot _touch is the point._",
+    "width": 24,
+    "rows": [
+      {
+        "label": "AI visibility tracking",
+        "win": false,
+        "them": {
+          "mark": "yes",
+          "text": "Yes: brand mentions, sentiment, competitor view, prompt-based"
+        },
+        "us": {
+          "text": "Not the product. Proves readability via <b>LLM Mode</b> and crawler-traffic monitoring"
+        }
+      },
+      {
+        "label": "Content or technical remediation",
+        "win": true,
+        "them": {
+          "mark": "no",
+          "text": "None. Measurement only"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "Fixes the technical cause: serves <b>pre-rendered HTML</b>"
+        }
+      },
+      {
+        "label": "Makes a React / Vue / Next.js / Angular page readable to AI",
+        "win": true,
+        "them": {
+          "mark": "no",
+          "text": "No"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "<b>Yes</b>, no rebuild"
+        }
+      },
+      {
+        "label": "AI crawlers covered",
+        "win": false,
+        "them": {
+          "text": "Base ChatGPT, Perplexity, Google AIO; others as $30 to $140/mo add-ons"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "<b>50+, included</b>"
+        }
+      },
+      {
+        "label": "Traditional SEO deployment",
+        "win": true,
+        "them": {
+          "mark": "no",
+          "text": "No"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "Yes, across <b>100+ sites in under 60 seconds</b>"
+        }
+      },
+      {
+        "label": "Best when",
+        "win": false,
+        "them": {
+          "text": "You are visible and want focused analytics"
+        },
+        "us": {
+          "text": "<b>You are invisible to AI crawlers and need that fixed</b>"
+        }
+      }
+    ]
+  },
+  "how": {
+    "title": "How Alli AI actually _makes you visible._",
+    "steps": [
+      {
+        "title": "Install once.",
+        "text": "One snippet, a WordPress plugin, or your existing tag manager. Under an hour, no rebuild."
+      },
+      {
+        "title": "Detect the crawler.",
+        "text": "Alli AI recognizes 50+ AI crawlers at request time, including GPTBot, ClaudeBot, and PerplexityBot."
+      },
+      {
+        "title": "Serve readable HTML.",
+        "text": "Crawlers receive fully populated, pre-rendered HTML. Human visitors keep getting your normal site."
+      },
+      {
+        "title": "Deploy SEO at the same time.",
+        "text": "The SEO Automation Engine runs across 100+ sites in under 60 seconds, for traditional and AI search from one source of truth."
+      }
+    ]
+  },
+  "additive": {
+    "tag": "Fix the cause first",
+    "title": "Measure later if you want. Fix the _cause first._",
+    "text": "If you like Peec’s analytics, there is no reason to drop them. Just be clear about the order of operations. Measurement is useful once you are readable. Until then it only re-confirms a problem you already know you have. Alli AI makes you readable. Then the dashboard finally has good news to report.",
+    "keepLabel": "Keep using · AI visibility monitoring",
+    "keep": [
+      "Peec AI",
+      "Ahrefs",
+      "SEMrush"
+    ]
+  },
+  "final": {
+    "secondary": {
+      "label": "Run a free visibility check",
+      "href": "/ai-visibility-check"
+    }
+  }
+}

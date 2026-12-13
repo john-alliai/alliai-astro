@@ -1,0 +1,235 @@
+{
+  "title": "Shopify SEO Automation Using AI – Alli AI",
+  "description": "Boost your Shopify SEO with Alli AI. Overcome limitations, fix duplicate content, and effortlessly optimize your product catalog with AI-driven solutions.",
+  "path": "/ai-shopify-seo-automation",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Shopify Store Owners, This is For You",
+        "tone": "green"
+      },
+      "title": "Scale Your *Shopify SEO* Beyond What Apps Can Do",
+      "text": "Alli AI deploys optimizations across thousands of products in under 60 seconds, no Liquid editing required. Update meta tags, schema, and content at scale while making your entire site visible to AI search platforms.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "youtube": "oDsoVZW-lcI"
+    },
+    {
+      "type": "rows",
+      "title": "What's Holding Your *Shopify SEO* Back",
+      "rows": [
+        {
+          "badge": {
+            "text": "The App Ceiling",
+            "tone": "orange"
+          },
+          "title": "SEO Apps Don't Deploy at Scale",
+          "text": "Your SEO app helps with individual pages but you're still updating product descriptions, meta tags, and alt text one by one. 500 products means 500 manual updates. Apps audit and recommend. They don't bulk deploy.",
+          "bullets": [
+            "Page by page optimization doesn't scale",
+            "Bulk editing features are limited or premium locked",
+            "Hours spent on repetitive work across large catalogs"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/28.webp",
+            "alt": "Enterprise SEO | Scale Challenge"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "The Theme Bottleneck",
+            "tone": "green"
+          },
+          "title": "Real SEO Changes Require a Developer",
+          "text": "Schema markup, meta tag templates, structured data - these live in your theme code. Marketing teams can't touch Liquid without a developer. Every optimization becomes a ticket, a sprint, and a wait.",
+          "bullets": [
+            "Theme level SEO requires Liquid code changes",
+            "Marketing depends on dev resources for basic update",
+            "2 - 4 week delays for meta tag template changes"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/07/18.webp",
+            "alt": "Manual SEO Tasks"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "The AI Search Gap",
+            "tone": "purple"
+          },
+          "title": "ChatGPT Has Your Products. But What About Everything Else?",
+          "text": "Shopify's ChatGPT integration covers product discovery. But Perplexity, Claude, and Gemini still crawl your site directly and your blog posts, buying guides, and landing pages aren't covered by any integration. Modern themes return blank pages to these crawlers.",
+          "bullets": [
+            "Perplexity, Claude, Gemini have no native Shopify integration",
+            "Blog content, guides, and landing pages need direct crawling",
+            "Dynamic theme elements block AI crawlers from reading content"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/32.webp",
+            "alt": "Enterprise SEO | Rankings"
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "title": "*Shopify SEO* That Actually Scales",
+      "rows": [
+        {
+          "badge": {
+            "text": "Deploy at Scale",
+            "tone": "orange"
+          },
+          "title": "Update Thousands of Products in 60 Seconds",
+          "text": "Create one optimization rule, deploy to every matching product instantly. Bulk update meta tags, titles, descriptions, and schema across your entire catalog with a single click. What apps recommend, Alli AI implements.",
+          "bullets": [
+            "One rule deploys to unlimited products",
+            "Bulk meta tags, titles, descriptions, alt text",
+            "Works alongside any Shopify SEO app"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/33.webp",
+            "alt": "Enterprise SEO | Automation"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "No Liquid Editing Required",
+            "tone": "green"
+          },
+          "title": "Skip the Developer Queue. Deploy SEO Changes Yourself.",
+          "text": "Alli AI's visual editor lets you update meta tags, schema, and content without touching Liquid code. No developer tickets. No sprint planning. Marketing controls SEO directly.",
+          "bullets": [
+            "Visual browser based editing",
+            "No theme code changes required",
+            "Deploy in seconds, not sprints"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/15.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Complete AI Visibility",
+            "tone": "purple"
+          },
+          "title": "Make Your Entire Site Accessible to Every AI Platform",
+          "text": "Alli AI's server side rendering serves pre-rendered HTML to Perplexity, Claude, Gemini, and 50+ other AI crawlers. Your blogs, guides, and landing pages become fully accessible - complementing Shopify's product integration with complete site visibility.",
+          "bullets": [
+            "Works for content ChatGPT's integration doesn't cover",
+            "Blog posts, guides, landing pages fully accessible",
+            "Automatic detection for 50+ AI crawlers"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/27.webp",
+            "alt": "Ecommerce SEO | Unique Product Descriptions"
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "I'm not an SEO expert. Is Alli AI easy to use?",
+          "a": "<p>Absolutely! Alli AI is designed to be user-friendly, even for those without extensive SEO knowledge. Our intuitive interface and AI-powered recommendations guide you through the optimization process, making it simple to implement effective SEO strategies.</p>"
+        },
+        {
+          "q": "Is Alli AI affordable for small Shopify businesses?",
+          "a": "<p>We understand that budget is a key consideration for small businesses. Alli AI offers flexible pricing plans to accommodate different needs and budgets. We also offer a free trial so you can experience the value of our platform before committing.</p>"
+        },
+        {
+          "q": "I'm already busy running my Shopify store. Will using Alli AI take up too much of my time?",
+          "a": "<p>Alli AI is designed to save you time, not consume it. Our automation features handle many tedious SEO tasks, freeing you up to focus on other aspects of your business. You’ll also gain valuable insights to make informed decisions quickly.</p>"
+        },
+        {
+          "q": "Will this work with my theme (Dawn, Prestige, custom)?",
+          "a": "<p>Yes. Alli AI works with any Shopify theme regardless of complexity. The same installation process applies whether you’re using Dawn, Prestige, Impulse, a custom theme, or headless Hydrogen.</p>"
+        },
+        {
+          "q": "How quickly can I expect to see results from using Alli AI?",
+          "a": "<p>SEO is a long-term strategy, and results can vary depending on your industry, competition, and existing SEO efforts. However, many of our users see improvements in their search rankings and organic traffic within a few months of using Alli AI. We’re committed to helping you achieve sustainable, long-term SEO success.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Get Started Today",
+        "tone": "yellow"
+      },
+      "title": "Take Your _Shopify SEO_ Beyond App Limits",
+      "text": "See how Alli AI deploys optimizations at scale, eliminates developer dependencies, and enables complete AI search visibility for your Shopify store.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

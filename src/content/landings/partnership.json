@@ -1,0 +1,180 @@
+{
+  "title": "Partnership – Alli AI",
+  "description": "Launch your own white-label SEO platform with Alli AI. Your branding, fully managed infrastructure, no development, live in 2 to 4 weeks.",
+  "path": "/partnership",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Scale Revenue in Weeks",
+        "tone": "green"
+      },
+      "title": "*Launch Your* White Label SEO Platform",
+      "text": "Add enterprise grade SEO automation and LLM optimization to your product suite. Fully managed infrastructure, your branding, zero development required. Go from partnership to launch in 2 - 4 weeks.",
+      "buttons": [
+        {
+          "label": "Schedule Partnership Call",
+          "href": "/partnership-call",
+          "style": "primary"
+        },
+        {
+          "label": "Learn More",
+          "href": "/features",
+          "style": "secondary"
+        }
+      ],
+      "logos": {
+        "title": "Trusted by 26,100+ companies",
+        "rating": true,
+        "images": []
+      }
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "rows",
+      "title": "What You're Licensing",
+      "rows": [
+        {
+          "badge": {
+            "text": "1",
+            "tone": "blue"
+          },
+          "title": "SEO Automation Platform",
+          "bullets": [
+            "Deploy on page optimizations to thousands of pages instantly",
+            "Auto generate title tags, meta descriptions, and schema markup",
+            "Bulk optimization across unlimited sites",
+            "Visual browser based editor",
+            "Works with any CMS"
+          ],
+          "tone": "blue",
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/11/85.webp",
+            "alt": "The Alli AI SEO Automation Platform"
+          },
+          "reverse": false
+        },
+        {
+          "badge": {
+            "text": "2",
+            "tone": "purple"
+          },
+          "title": "LLM Visibility Engine",
+          "bullets": [
+            "Make JavaScript sites visible to ChatGPT, Claude, Perplexity",
+            "Automatic AI crawler optimization",
+            "Real time citation tracking",
+            "Pre-rendered content delivery",
+            "Zero platform changes needed"
+          ],
+          "tone": "purple",
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2025/11/86.webp",
+            "alt": "The Alli AI LLM Visibility Engine"
+          },
+          "reverse": true
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "How it _Works_",
+      "items": [
+        {
+          "number": "01",
+          "title": "Brand it",
+          "text": "Apply your logo, colors, and domain. Display your branding across the entire platform interface."
+        },
+        {
+          "number": "02",
+          "title": "Price it",
+          "text": "Set your own pricing and margins. Choose your revenue model. Keep 100% of the margin above our licensing fee."
+        },
+        {
+          "number": "03",
+          "title": "Sell it",
+          "text": "Own your customer data and billing. We handle infrastructure, updates, and maintenance while you focus on sales and support."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "Why _Partner_ With Us",
+      "items": [
+        {
+          "title": "Retain More Customers",
+          "text": "Add high value SEO automation to keep clients longer"
+        },
+        {
+          "title": "Expand Your Offering",
+          "text": "Launch new revenue streams without building from scratch"
+        },
+        {
+          "title": "No Technical Overhead",
+          "text": "Fully managed infrastructure, we handle all updates and maintenance"
+        },
+        {
+          "title": "Fast Time to Market",
+          "text": "Go live with your branded solution in weeks, not years"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 100 Partners",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "What's included in the white label license?",
+          "a": "<p>You get access to our full SEO Automation platform and LLM Visibility Engine with your own branding. This includes all features, ongoing updates, infrastructure management, and technical support.</p>"
+        },
+        {
+          "q": "How long does implementation take?",
+          "a": "<p>Most partners are live within 2 – 4 weeks. We handle the technical setup while you focus on branding and go to market strategy.</p>"
+        },
+        {
+          "q": "Do I need technical resources?",
+          "a": "<p>No. We manage all infrastructure, updates, and maintenance. You simply resell under your brand.</p>"
+        },
+        {
+          "q": "What kind of support do you provide?",
+          "a": "<p>We provide dedicated partner support including technical documentation, training materials, and direct access to our engineering team for escalations.</p>"
+        },
+        {
+          "q": "Can I set my own pricing?",
+          "a": "<p>Yes. You have complete control over your pricing structure and keep 100% of the margin above our licensing fee.</p>"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Get Started Today",
+        "tone": "yellow"
+      },
+      "title": "Ready to Launch Your SEO Automation Platform?",
+      "text": "Schedule a 30 minute partnership call to discuss your use case and explore how white labeling Alli AI can accelerate your business.",
+      "buttons": [
+        {
+          "label": "Schedule Partnership Call",
+          "href": "/partnership-call",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

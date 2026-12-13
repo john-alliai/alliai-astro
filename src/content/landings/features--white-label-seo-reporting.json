@@ -1,0 +1,160 @@
+{
+  "title": "White Label SEO Reporting – Alli AI",
+  "description": "AI powered SEO reporting tool that automates client reports, saving agencies hours of manual work while delivering professional, white labeled insights.",
+  "path": "/features/white-label-seo-reporting",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Increase Time Spent on Your Website",
+        "tone": "green"
+      },
+      "title": "Create Impressive *Client SEO Reports* in Minutes",
+      "text": "Automate your agency's reporting process with our AI powered tool. Generate white labeled, insightful reports from Alli AI combined with Google Analytics, Search Console, and more.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "../../assets/uploads/2025/03/AI-SEO-Reports.webp",
+      "alt": ""
+    },
+    {
+      "type": "rows",
+      "rows": [
+        {
+          "badge": {
+            "text": "Streamline Your Agency Workflow",
+            "tone": "orange"
+          },
+          "title": "Transform Hours of Manual Reporting into Minutes",
+          "text": "Our AI powered platform automates the entire reporting process, eliminating the countless hours agencies spend collecting data, creating visualizations, and writing reports – freeing your team to focus on strategic client work and growth.",
+          "bullets": [
+            "Seamless data integration from GA4, GSC, and Alli AI",
+            "Remove the risk of human error in reporting",
+            "Get narrative summaries of key trends and opportunities"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/12.webp",
+            "alt": "Ecommerce SEO Competition"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Client Friendly Communication",
+            "tone": "green"
+          },
+          "title": "Reports That Speak Your Clients' Language",
+          "text": "Our AI transforms complex SEO data into clear, actionable insights that demonstrate your agency's value and keep clients engaged, solving the challenge of communicating technical data effectively.",
+          "bullets": [
+            "Jargon free summaries that clients actually understand",
+            "Automated charts that illustrate performance at a glance",
+            "White labeled templates that match your agency's brand"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/32.webp",
+            "alt": "Enterprise SEO | Rankings"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Scale Without Limits",
+            "tone": "purple"
+          },
+          "title": "Grow Your Agency Without Growing Overhead",
+          "text": "s your client roster expands, our platform scales with you, handling increased reporting demands without requiring additional resources or creating workflow bottlenecks.",
+          "bullets": [
+            "Effortlessly handle reporting across your entire client base",
+            "Easily adapt reports for different client needs and industries",
+            "Redirect saved time toward growth opportunities"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/17.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "What data sources can I connect to?",
+          "a": "<p>We integrate seamlessly with Google Analytics 4, Google Search Console, and our proprietary Alli AI API. More integrations are coming soon.</p>"
+        },
+        {
+          "q": "How customizable are the reports?",
+          "a": "<p>Highly customizable. Add your agency’s branding, choose metrics to display, and use our chat interface to refine reports. You can even upload custom data via CSV.</p>"
+        },
+        {
+          "q": "Is my data secure?",
+          "a": "<p>Absolutely. We use enterprise grade encryption and follow strict data protection protocols. Your data and client information are always secure.</p>"
+        },
+        {
+          "q": "What type of agencies is this best for?",
+          "a": "<p>Our solution works for agencies of all sizes, from boutique SEO firms to full service digital marketing agencies managing multiple clients.</p>"
+        },
+        {
+          "q": "Is there a learning curve?",
+          "a": "<p>Our chat interface makes customization intuitive, and we provide comprehensive onboarding support to get your team up to speed quickly.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Streamline Your Workflow",
+        "tone": "yellow"
+      },
+      "title": "Ready to Transform _Your Agency's Reporting?_",
+      "text": "Join forward thinking agencies who have automated their reporting and freed up time for strategic growth. Start your free trial today and see the difference AI powered reporting can make.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

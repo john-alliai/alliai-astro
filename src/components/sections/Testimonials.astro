@@ -1,0 +1,79 @@
+---
+// Customer reviews (src/data/testimonials.json) in a CSS masonry. "Show more" reveals the rest.
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Badge from '../Badge.astro';
+import Heading from '../Heading.astro';
+import Stars from '../Stars.astro';
+import order from '../../data/testimonials.json';
+interface Props { title?: string; badge?: string }
+const { title = "Don't just take our word for it,\n_Our Partners_ Know Best.", badge = 'Testimonials' } = Astro.props;
+const ids = order.map((t) => t.id);
+const reviews = (await getCollection('testimonials')).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+const sites = [
+  ['2024/09/capterra.svg', 'Capterra', 271], ['2024/09/getapp.svg', 'GetApp', 327],
+  ['2024/09/crowd.svg', 'G2 Crowd', 214], ['2024/09/facebook.svg', 'Facebook', 305],
+] as const;
+---
+<section class="testimonials">
+  <div class="box">
+    <Stars size={153} label="Rated 5 out of 5" />
+    <ul class="sites">{sites.map(([f, alt, w]) => <li><img src={`/wp-content/uploads/${f}`} alt={alt} width={w} height="60" loading="lazy" /></li>)}</ul>
+    <Badge text={badge} />
+    <Heading text={title} />
+    <div class="wall" id="reviews">
+      {reviews.map(({ data: r }) => (
+        <figure class="card">
+          <Stars size={116} label={`${r.stars} out of 5 stars`} count={r.stars} />
+          <blockquote><h3>{r.title}</h3><p>{r.quote}</p></blockquote>
+          <figcaption>
+            <Image src={r.image} alt="" width={64} height={64} />
+            <span><strong>{r.name}</strong><br />{r.role}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <button type="button" class="more" aria-controls="reviews" aria-expanded="false">Show more</button>
+  </div>
+</section>
+
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.testimonials .more')) {
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? 'Show less' : 'Show more';
+      if (!open) b.closest('.testimonials')!.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+</script>
+
+<style>
+  .testimonials { padding: 0 20px 60px; }
+  .box { max-width: 1400px; margin: 0 auto; padding: 100px 20px 80px; border-radius: var(--radius-lg); background: var(--yellow-soft); display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .sites { list-style: none; padding: 0 0 36px; margin: 0 0 36px; width: 80%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3em; align-items: center; }
+  .sites img { width: 100%; height: auto; display: block; }
+  .box > :global(h2) { font-size: var(--fs-h2); max-width: 962px; margin: 0 0 22px; }
+  .wall { position: relative; width: 100%; max-width: 1200px; margin-top: 106px; columns: 3; column-gap: 3.4%; text-align: left; max-height: 1200px; overflow: hidden; }
+  .wall::after { content: ''; position: absolute; inset: auto 0 0; height: 500px; background: linear-gradient(0deg, var(--yellow-soft) 40%, rgb(255 246 212 / 0)); pointer-events: none; transition: opacity 0.7s; }
+  .box:has(.more[aria-expanded='true']) .wall { max-height: none; }
+  .box:has(.more[aria-expanded='true']) .wall::after { opacity: 0; }
+  .card { break-inside: avoid; margin: 0 0 38px; padding: 40px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+  blockquote { margin: 24px 0 32px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+  h3 { margin: 8px 0 22px; font-size: 20px; line-height: 1.2; font-weight: 600; color: var(--ink); }
+  p { margin: 0; }
+  figcaption { display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); }
+  figcaption img { border-radius: 50%; width: 64px; height: 64px; object-fit: cover; }
+  strong { font-size: 16px; color: var(--ink); font-weight: 600; }
+  .more { margin-top: 40px; padding: 16px 28px; border: 1px solid var(--blue); border-radius: var(--radius-sm); background: transparent; color: var(--blue); font: 600 18px/1.55 var(--font); cursor: pointer; }
+  .more:hover { background: var(--blue-soft); }
+  .more:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  @media (max-width: 1024px) { .wall { columns: 2; column-gap: 5%; margin-top: 80px; } .box { padding-bottom: 40px; } }
+  @media (max-width: 767px) {
+    .testimonials { padding: 0 0 40px; }
+    .box { padding: 100px 10px 40px; }
+    .wall { columns: 1; }
+    .sites { width: 100%; gap: 1em; }
+    .card { padding: 24px; }
+  }
+</style>

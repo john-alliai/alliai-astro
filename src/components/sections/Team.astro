@@ -1,0 +1,32 @@
+---
+// Team members: photo, name, role.
+import { Image } from 'astro:assets';
+import Badge from '../Badge.astro';
+import Heading from '../Heading.astro';
+import type { ComponentProps } from 'astro/types';
+interface Props { badge?: ComponentProps<typeof Badge>; title: string; people: { image: { src: ImageMetadata; alt: string }; name: string; role: string }[] }
+const { badge, title, people } = Astro.props;
+---
+<section class="team">
+  <header>{badge && <Badge {...badge} />}<Heading text={title} /></header>
+  <ul>
+    {people.map((p) => (
+      <li>
+        <Image src={p.image.src} alt={p.image.alt || p.name} width={400} />
+        <h3>{p.name}</h3>
+        <p>{p.role}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .team { max-width: var(--container); margin: 0 auto; padding: 80px 20px; }
+  header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 56px; }
+  header :global(h2) { font-size: var(--fs-h2); margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 24px; }
+  li { text-align: center; }
+  img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); background: #f2f4f7; }
+  h3 { margin: 16px 0 4px; font-size: 20px; color: var(--ink); }
+  p { margin: 0; color: var(--muted); }
+</style>

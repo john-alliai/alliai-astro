@@ -1,0 +1,13 @@
+{
+  "title": "Partnership Call – Alli AI",
+  "description": "Schedule a call with Alli AI about a white-label SEO platform partnership.",
+  "path": "/partnership-call",
+  "sections": [
+    {
+      "type": "split",
+      "title": "Schedule Your\nPartnership Call",
+      "html": "<p>Pick a time for a 30 minute call about launching your own white label SEO platform. Prefer the phone? Call us at <a href=\"tel:+18889009638\">+1-888-900-9638</a></p>",
+      "side": "<div class=\"meetings-iframe-container\" data-src=\"https://meetings.hubspot.com/sebastiaan-jooste?embed=true\"></div>\n<script src=\"https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js\"></script>"
+    }
+  ]
+}

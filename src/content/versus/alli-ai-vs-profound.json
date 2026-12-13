@@ -1,0 +1,170 @@
+{
+  "title": "Alli AI vs Profound – Alli AI",
+  "description": "Profound tracks how Al sees your brand. Alli Al serves pre-rendered HTML to 50+ Al crawlers, so there is something for Al to read in the first place.",
+  "path": "/alli-ai-vs-profound",
+  "competitor": "Profound",
+  "hero": {
+    "eyebrow": "Profound alternative",
+    "title": "Profound measures how AI sees your brand. Alli AI _makes sure AI can read it_ at all.",
+    "text": "Profound tracks your presence across millions of AI answers, and it does that well. But if your site returns blank HTML to GPTBot, ClaudeBot, and PerplexityBot, there is nothing for those models to read or recommend. Alli AI serves pre-rendered HTML to 50+ AI crawlers, no rebuild, so the content is there to be found.",
+    "secondary": {
+      "label": "See if AI crawlers can read your site",
+      "href": "/ai-visibility-check"
+    },
+    "captions": {
+      "them": [
+        "Profound",
+        "reports that you are missing"
+      ],
+      "us": "serves pre-rendered HTML, so you are cited"
+    }
+  },
+  "reframe": {
+    "tag": "Profound built a tool to measure the problem Alli AI fixes",
+    "title": "Profound built a tool to measure the problem _Alli AI fixes._",
+    "width": 26,
+    "paragraphs": [
+      "Profound is the most advanced platform in this category. It tracks how AI models describe and recommend your brand across millions of prompts, benchmarks you against competitors, and now generates optimized content through Profound Agents. It also includes Agent Analytics, which reads your server logs to show which AI bots are hitting your site and what they retrieve.",
+      "That feature is the tell. Profound built a way to measure whether AI crawlers can reach and read your site, and it stops at measurement. When the answer is that they cannot, because your pages render client-side and arrive empty, Profound reports it in the logs. <b>Alli AI fixes it.</b>"
+    ],
+    "card": {
+      "label": "AI Search Visibility Engine",
+      "text": "The AI Search Visibility Engine detects AI crawlers at request time and serves them fully rendered HTML, so the content Profound is trying to track actually exists for the crawler to see."
+    }
+  },
+  "question": {
+    "tag": "The real question",
+    "title": "Measuring whether crawlers can read you is not the same as _making them able to._"
+  },
+  "concession": {
+    "tag": "Where Profound is genuinely strong",
+    "title": "Where Profound is _genuinely strong._",
+    "paragraphs": [
+      "This is not an argument that Profound is weak. For brand-perception analytics in AI answers, it is the category leader, and deservedly so. If you need to know how ChatGPT and Perplexity describe you, how that shifts week to week, how you compare to competitors, and want content generated against those gaps, <b>Profound is built for exactly that, at enterprise depth.</b>",
+      "Alli AI is not trying to replace that. Alli AI is the layer underneath it: the one that makes your pages readable so the analytics have something real to measure."
+    ]
+  },
+  "compare": {
+    "tag": "Side by side",
+    "title": "Concede the analytics. Win the layer _underneath it._",
+    "width": 24,
+    "rows": [
+      {
+        "label": "AI brand analytics",
+        "win": false,
+        "them": {
+          "mark": "yes",
+          "text": "Deep: millions of prompts, share of voice, sentiment, competitor benchmarking"
+        },
+        "us": {
+          "text": "Not an analytics suite. Proves readability via <b>LLM Mode</b> and crawler-traffic monitoring"
+        }
+      },
+      {
+        "label": "Serves pre-rendered HTML to AI crawlers",
+        "win": true,
+        "them": {
+          "mark": "no",
+          "text": "No"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "<b>Yes</b>, for 50+ AI crawlers"
+        }
+      },
+      {
+        "label": "Makes a React / Vue / Next.js / Angular page readable to AI",
+        "win": true,
+        "them": {
+          "mark": "no",
+          "text": "No. Agent Analytics measures bot access via server logs, does not fix it"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "<b>Yes</b>, no rebuild"
+        }
+      },
+      {
+        "label": "Content remediation",
+        "win": false,
+        "them": {
+          "mark": "yes",
+          "text": "Yes (Profound Agents generate copy)"
+        },
+        "us": {
+          "text": "Out of scope. Alli AI fixes the page, not the prose"
+        }
+      },
+      {
+        "label": "Traditional SEO deployment",
+        "win": true,
+        "them": {
+          "mark": "no",
+          "text": "No"
+        },
+        "us": {
+          "mark": "yes",
+          "text": "Yes, across <b>100+ sites in under 60 seconds</b>"
+        }
+      },
+      {
+        "label": "Buyer and price",
+        "win": false,
+        "them": {
+          "text": "Mid-market to enterprise, from about $100/mo to $5,000+/mo"
+        },
+        "us": {
+          "text": "The visibility fix is <b>included in every plan</b>, not a tier you graduate into"
+        }
+      },
+      {
+        "label": "Best when",
+        "win": false,
+        "them": {
+          "text": "You are already readable and want to measure and shape perception"
+        },
+        "us": {
+          "text": "<b>Your site is invisible to AI crawlers and you need that fixed</b>"
+        }
+      }
+    ]
+  },
+  "how": {
+    "title": "How Alli AI actually _makes you visible._",
+    "steps": [
+      {
+        "title": "Install once.",
+        "text": "One snippet, a WordPress plugin, or your existing tag manager. Under an hour, no rebuild, no engineering project."
+      },
+      {
+        "title": "Detect the crawler.",
+        "text": "Alli AI recognizes 50+ AI crawlers at request time, including GPTBot, ClaudeBot, and PerplexityBot."
+      },
+      {
+        "title": "Serve readable HTML.",
+        "text": "Those crawlers receive fully populated, pre-rendered HTML instead of an empty shell. Human visitors keep getting your normal site."
+      },
+      {
+        "title": "Deploy SEO at the same time.",
+        "text": "The same install runs the SEO Automation Engine across 100+ sites in under 60 seconds, for traditional search and AI search from one source of truth."
+      }
+    ]
+  },
+  "additive": {
+    "tag": "Keep Profound if you want the analytics",
+    "title": "Keep Profound if you want the _analytics._",
+    "text": "If your team relies on Profound for AI brand monitoring, keep it. The two are not substitutes. Profound measures the outcome. Alli AI creates the precondition for that outcome to be possible. The honest sequence is simple: make your site readable first, then measure the visibility you have now earned the right to have.",
+    "keepLabel": "Keep using · AI brand analytics",
+    "keep": [
+      "Profound",
+      "Agent Analytics",
+      "Profound Agents"
+    ]
+  },
+  "final": {
+    "secondary": {
+      "label": "Run a free visibility check",
+      "href": "/ai-visibility-check"
+    }
+  }
+}

@@ -1,23 +1,23 @@
 ---
-// Home page. The animated sections are the live WordPress homepage embed ("alli-homepage"),
-// ported as-is into src/home/ (HTML) and src/home/home.css (scoped styles and keyframes).
-// To change a section, edit its file in src/home/. The other sections are built here.
-// The testimonials are the Elementor template shared with other pages (src/templates/4601.html).
+// Home page. The animated sections (src/components/home/) are the live WordPress homepage design ("alli-homepage"),
+// styled by src/styles/home.css. Testimonials and the mission quote are the shared section components.
 // ponytail: the "Ask ChatGPT about us" pop-up is not rebuilt.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import testimonials from '../templates/4601.html?raw';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Quote from '../components/sections/Quote.astro';
 import { press } from '../data/logos';
-import '../home/home.css';
-import hero from '../home/hero.html?raw';
-import problem from '../home/problem.html?raw';
-import solution from '../home/solution.html?raw';
-import visibilityEngine from '../home/visibility-engine.html?raw';
-import automationEngine from '../home/automation-engine.html?raw';
-import research from '../home/research.html?raw';
-import dashboard from '../home/dashboard.html?raw';
-import winTwice from '../home/win-twice.html?raw';
-import cta from '../home/cta.html?raw';
+import '../styles/home.css';
+import Hero from '../components/home/Hero.astro';
+import Problem from '../components/home/Problem.astro';
+import Solution from '../components/home/Solution.astro';
+import VisibilityEngine from '../components/home/VisibilityEngine.astro';
+import AutomationEngine from '../components/home/AutomationEngine.astro';
+import Research from '../components/home/Research.astro';
+import Dashboard from '../components/home/Dashboard.astro';
+import WinTwice from '../components/home/WinTwice.astro';
+import Cta from '../components/home/Cta.astro';
+import author from '../assets/uploads/2023/09/author-1024x955.webp';
 
 const updates = (await getCollection('posts'))
   .filter((p) => p.data.categories.includes('product-updates'))
@@ -36,16 +36,7 @@ const cases = [
 
 const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
 
-// The testimonials section is the Elementor template shared with 22 other pages (src/templates/).
-// These are the stylesheets it needs, as on the live homepage.
-const E = '/wp-content/plugins/elementor/assets/css';
-const C = '/wp-content/uploads/elementor/css';
-const styles = [
-  '/wp-content/themes/hello-elementor/assets/css/reset.css', `${E}/frontend.min.css`, `${C}/post-554.css`,
-  `${E}/widget-heading.min.css`, `${E}/widget-icon-list.min.css`, `${E}/widget-image-gallery.min.css`, `${E}/widget-testimonial.min.css`,
-  // ponytail: the inline-<hash> name changes if the WordPress head CSS changes. Update it after a re-import.
-  `${C}/base-desktop.css`, `${C}/base-mobile.css`, `${C}/post-4601.css`, `${C}/inline-055ce943.css`,
-];
+
 ---
 
 <Base
@@ -53,9 +44,8 @@ const styles = [
   title="Alli AI – AI Search Visibility Platform & AEO/GEO/SEO Automation"
   description="Optimize your SEO with Alli AI's automated tools for modern web frameworks, ensuring visibility across all search platforms."
   image="/wp-content/uploads/2026/03/Alli-AI-Social-Share-Image-1.png"
-  styles={styles}
 >
-  <Fragment set:html={hero} />
+  <Hero />
 
   <!-- Press -->
   <section class="wrap press">
@@ -65,7 +55,13 @@ const styles = [
     </ul>
   </section>
 
-  <Fragment set:html={problem + solution + visibilityEngine + automationEngine + research + dashboard + winTwice} />
+  <Problem />
+  <Solution />
+  <VisibilityEngine />
+  <AutomationEngine />
+  <Research />
+  <Dashboard />
+  <WinTwice />
 
   <!-- Case studies -->
   <section class="wrap section">
@@ -82,20 +78,9 @@ const styles = [
     </div>
   </section>
 
-  <!-- Testimonials -->
-  <script is:inline src="/wp-includes/js/jquery/jquery.min.js"></script>
-  <div class="elementor-default elementor-kit-554" set:html={testimonials} />
+  <Testimonials />
 
-  <!-- Mission -->
-  <section class="wrap section split mission">
-    <img src={`${U}/2023/09/author-1024x955.png`} alt="Kyle Duck, founder of Alli AI" width="400" height="373" loading="lazy" />
-    <div>
-      <h2 class="mission-h">Our mission is simple:</h2>
-      <p class="lead">We do everything we can to help businesses get their websites seen by AI and read by humans.</p>
-      <p><b>Kyle Duck</b><br /><span class="muted">Founder at Alli AI</span></p>
-      <p><a href="https://www.linkedin.com/in/kyleduck/">Follow Kyle on LinkedIn</a></p>
-    </div>
-  </section>
+  <Quote image={{ src: author, alt: 'Kyle Duck, founder of Alli AI' }} title="Our mission is simple:" quote="We do everything we can to help businesses get their websites seen by AI and read by humans." author="Kyle Duck" role="Founder at Alli AI" link={{ label: 'Follow Kyle on LinkedIn', href: 'https://www.linkedin.com/in/kyleduck/', style: 'outline' }} />
 
   <!-- Updates -->
   <section class="wrap section center">
@@ -114,7 +99,7 @@ const styles = [
     </div>
   </section>
 
-  <Fragment set:html={cta} />
+  <Cta />
 </Base>
 
 <style>
@@ -140,8 +125,4 @@ const styles = [
   .grid3 > .case:nth-child(3n + 2) { background: #fffbec; }
   .grid3 > .case:nth-child(3n + 3) { background: #f4f3ff; }
 
-  /* Mission */
-  .mission { background: #fffbec; border-radius: 32px; padding-inline: clamp(16px, 4vw, 48px); margin-block: 2rem; }
-  .mission-h { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 600; margin: 0 0 1rem; }
-  .mission img { border-radius: 16px; max-width: 420px; width: 100%; }
 </style>

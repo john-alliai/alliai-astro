@@ -1,0 +1,88 @@
+{
+  "title": "Reviews – Alli AI",
+  "description": "Read what customers say about Alli AI and how it helped their SEO. Reviews from agencies, businesses, and SEO teams.",
+  "path": "/reviews",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "What People Are Saying...",
+        "tone": "green"
+      },
+      "title": "Alli AI *Reviews*",
+      "text": "Check out what some of our many wonderful, talented and prosperous customers have had to say about how Alli AI has helped their SEO. Yeah, they're biased, but so are we!",
+      "buttons": [
+        {
+          "label": "Start a Free Trial",
+          "href": "/pricing",
+          "style": "primary"
+        }
+      ],
+      "logos": {
+        "title": "Used by 20k+ companies",
+        "rating": true,
+        "images": [
+          {
+            "src": "../../assets/uploads/2023/09/getapp.svg",
+            "alt": "GetApp"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/capterra.svg",
+            "alt": "Capterra"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/crowd.svg",
+            "alt": "G2 Crowd"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/facebook.svg",
+            "alt": "Facebook"
+          }
+        ]
+      }
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "quote",
+      "image": {
+        "src": "../../assets/uploads/2023/09/author-1024x955.webp",
+        "alt": "Kyle Duck, founder of Alli AI"
+      },
+      "title": "Our mission is simple:",
+      "quote": "We do everything we can to help SEO agencies and teams scale and automate their campaigns while saving time and money.",
+      "author": "Kyle Duck",
+      "role": "Founder at Alli AI",
+      "link": {
+        "label": "About company",
+        "href": "/about",
+        "style": "outline"
+      }
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "image",
+      "src": "../../assets/uploads/2022/08/cms_compatible-a729238301d990d96c2505a6bc7d30812904cd7eaadc9a061f4af978050c47c9.webp",
+      "alt": "Alli AI works with WordPress, Shopify, Wix, Squarespace, Webflow, and any other CMS"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "The only seo tool your team will need",
+        "tone": "yellow"
+      },
+      "title": "Optimize Any Website. No Coding Required.",
+      "text": "No Coding Required. Works with any CMS. Make thousands to millions of code and content changes in minutes. Manage all your SEO from one dashboard. Automate, scale and save",
+      "buttons": [
+        {
+          "label": "Start a Free Trial",
+          "href": "/pricing",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

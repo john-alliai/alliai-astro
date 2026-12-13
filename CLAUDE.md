@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-The Alli AI marketing site (www.alliai.com). It moves from WordPress (Elementor) to Astro.
+The Alli AI marketing site (www.alliai.com). It moved from WordPress (Elementor) to Astro.
 The output is fully static. Cloudflare Workers Static Assets serves it. There is no Worker script.
 
 ## Commands
@@ -10,7 +10,6 @@ npm run dev        # Astro dev server, http://localhost:4321
 npm run build      # static build to dist/
 npm run preview    # build, then serve dist/ with wrangler dev (same routing as production)
 npm run import:wp  # re-import posts and images from the live WordPress REST API (overwrites src/content/posts)
-node scripts/import-pages.mjs  # re-import Elementor pages (overwrites src/content/pages, skips paths with a file in src/pages)
 ```
 
 ## Deploy
@@ -24,17 +23,17 @@ node scripts/import-pages.mjs  # re-import Elementor pages (overwrites src/conte
 
 - `src/content/posts/*.md` — the blog. Frontmatter `path` is the public URL. Never change a `path` without a redirect in `public/_redirects`.
 - `src/data/categories.json` — category names and paths, from WordPress.
-- `src/pages/[...path].astro` — renders every post and category archive at its WordPress path.
-- `src/layouts/Base.astro` — the only layout. It holds the `<head>` SEO tags and global CSS.
-- `public/wp-content/uploads/` — images copied from WordPress at their original paths.
-- `src/content/pages/*.json` — Elementor pages imported as HTML (`html` field). To rebuild one by hand, add `src/pages/<path>.astro` and delete its JSON file.
-  Custom HTML widgets are kept as-is in `<div class="embed">` with their CSS in `@scope`. `canvas: true` pages have no header or footer.
-  Native Elementor pages keep their markup. Their `css` field lists Elementor stylesheets copied to `public/wp-content/`, scoped to the kit wrapper div.
-- `src/pages/index.astro` — the hand-built homepage. Its testimonials are the shared Elementor template `src/templates/4601.html`.
-- `src/templates/<id>.html` — Elementor templates (testimonials, "As Seen On", ...) that many pages share, written by the page importer. Imported pages hold a `<!--template:<id>-->` marker, and `src/pages/[...path].astro` puts the file there. Edit the file once to change every page.
-- `src/home/*.html`, `src/home/home.css` — the animated homepage sections, ported as-is from the live WordPress embed. `home.css` is wrapped in `@scope (.alli-homepage)` so it cannot style other pages.
+- `src/pages/[...path].astro` — renders every post, category archive, landing page, and comparison page at its WordPress path.
+- `src/layouts/Base.astro` — the outer layout: `<head>` SEO tags, header, footer, design tokens, global CSS. `wide` for full-width pages, `bare` for no header or footer, `noindex` to hide a page (also from the sitemap).
+- `src/layouts/Landing.astro` — marketing pages. Data in `src/content/landings/*.json`: a list of typed sections (schema in `src/content.config.ts`), one component each in `src/components/sections/`. `.astro` pages can also put section components in its slot.
+- `src/layouts/Versus.astro` — the `/alli-ai-vs-*` pages, data in `src/content/versus/*.json`.
+- `src/layouts/Prose.astro` — Markdown pages in `src/pages/*.md` (legal pages, `/crawler`).
+- `src/pages/<path>.astro` — one-off pages: pricing, calculators, and funnel pages with a custom HTML design (their CSS in `@scope (.p-<slug>)`).
+- `src/pages/index.astro` — the homepage. Its animated sections are `src/components/home/*.astro`, styled by `src/styles/home.css` (wrapped in `@scope (.alli-homepage)`).
+- Title markup in data: `*word*` is the yellow highlight, `_word_` is the underline, `\n` is a line break (`src/lib/markup.ts`).
+- `src/assets/uploads/` — page images, used through `astro:assets`. `public/wp-content/uploads/` keeps every WordPress upload at its old URL (indexed by Google Images). Do not prune it.
 - `src/components/Tracking.astro`, `TrackingFooter.astro` — VWO, Segment, GTM, Reditus, Alli AI widget, UTM cookie. Copied as-is from WordPress.
-- `scripts/import-wordpress.mjs`, `scripts/import-pages.mjs` — the one-time imports.
+- `scripts/import-wordpress.mjs` — the one-time post import. `scripts/wordpress-pages.txt` — every WordPress page path, checked after each build.
 - `MIGRATION.md` — what is left to migrate.
 
 ## URL rules (SEO: this is an SEO company, rankings must not drop)

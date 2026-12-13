@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+interface Props { src: ImageMetadata; alt: string }
+const { src, alt } = Astro.props;
+---
+<section class="media"><Image src={src} alt={alt} widths={[640, 1024, 1400, 2048]} sizes="(max-width: 1260px) 90vw, 1134px" /></section>
+
+<style>
+  .media { padding: 10px; display: flex; justify-content: center; }
+  img { width: 90%; max-width: 1134px; height: auto; border-radius: var(--radius); }
+</style>

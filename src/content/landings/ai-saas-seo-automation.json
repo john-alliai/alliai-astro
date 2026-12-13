@@ -1,0 +1,235 @@
+{
+  "title": "SaaS SEO Automation Using AI – Alli AI",
+  "description": "Alli AI is built for the unique SEO needs of SaaS.  Go beyond generic keywords, optimize complex pricing pages, and outrank your competitors. Start your free trial today!",
+  "path": "/ai-saas-seo-automation",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Attention SaaS Leaders",
+        "tone": "green"
+      },
+      "title": "Scale Your SaaS Without *Engineering Dependencies*",
+      "text": "Alli AI lets marketing deploy SEO changes across your product site, help center, and blog in under 60 seconds without developer tickets. Update meta tags, schema, and content at scale while making your JavaScript app visible to AI search platforms.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "youtube": "oDsoVZW-lcI"
+    },
+    {
+      "type": "rows",
+      "title": "The Unique Challenges of *SaaS SEO*",
+      "rows": [
+        {
+          "badge": {
+            "text": "The Developer Bottleneck",
+            "tone": "orange"
+          },
+          "title": "Every SEO Change Requires a Developer Ticket",
+          "text": "Your product site is built with React, Next.js, or Vue. Every meta tag update, schema change, or content optimization requires developer involvement. Marketing waits in the sprint queue while competitors ship faster.",
+          "bullets": [
+            "SEO changes stuck behind product priorities",
+            "2 - 4 week delays for simple meta tag updates",
+            "Marketing dependent on engineering resources"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/32.webp",
+            "alt": "Enterprise SEO | Rankings"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "The Multi Property Problem",
+            "tone": "green"
+          },
+          "title": "Marketing Site, Help Center, Blog - All Need SEO, None Are Connected",
+          "text": "Product pages, documentation, blog, regional domains - each property needs optimization. Different tech stacks, different workflows, no unified control. Every property becomes a separate project with separate bottlenecks.",
+          "bullets": [
+            "Multiple properties, no unified SEO workflow",
+            "Different tech stacks require different approaches",
+            "Inconsistent optimization across properties"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/07/21.webp",
+            "alt": "Automating SEO Agency"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "The AI Search Blind Spot",
+            "tone": "purple"
+          },
+          "title": "Your Modern Web App Is Invisible to AI Search",
+          "text": "Your React or Next.js app looks great to users but returns blank pages to AI crawlers. ChatGPT, Perplexity, and Claude can't execute JavaScript - prospects searching via AI assistants never find you.",
+          "bullets": [
+            "JavaScript rendered app invisible to AI crawlers",
+            "Prospects using AI search can't discover your product",
+            "Competitors with static sites appear instead"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/15.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "title": "*SaaS SEO* Without the Bottlenecks",
+      "rows": [
+        {
+          "badge": {
+            "text": "Skip the Sprint Queue",
+            "tone": "orange"
+          },
+          "title": "Marketing Deploys SEO Changes Directly",
+          "text": "Alli AI's visual editor lets marketing update meta tags, schema, and content without touching code. No Jira tickets. No sprint planning. No waiting. Deploy SEO changes in seconds while developers focus on product.",
+          "bullets": [
+            "Visual editor - no code changes needed",
+            "Deploy in seconds, not sprints",
+            "Developers stay focused on product work"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/17.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Unified Multi Property Control",
+            "tone": "green"
+          },
+          "title": "One Dashboard for Every Property - Regardless of Tech Stack",
+          "text": "Manage SEO across your marketing site, product pages, help center, blog, and regional domains from one dashboard. Same workflow, same capabilities, regardless of whether each property runs on Next.js, WordPress, or anything else.",
+          "bullets": [
+            "One dashboard for all properties",
+            "Works on any framework or CMS",
+            "Consistent optimization across your entire web presence"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/13.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Enable AI Search Visibility",
+            "tone": "purple"
+          },
+          "title": "Make Your Modern Site Visible to 50+ AI Crawlers",
+          "text": "Alli AI's server side rendering serves pre-rendered HTML to ChatGPT, Perplexity, Claude, and other AI search platforms. Your React, Next.js, or Vue app becomes fully accessible so prospects find you wherever they search.",
+          "bullets": [
+            "JavaScript sites accessible to AI crawlers",
+            "Automatic detection for 50+ AI platforms",
+            "Get discovered in AI powered search results"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/07/2.webp",
+            "alt": "SEO Rank Tracking"
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "Is Alli AI only for large SaaS companies?",
+          "a": "<p>Not at all! Alli AI is designed to be scalable and affordable for SaaS businesses of all sizes. Whether you’re a startup just starting out with SEO or an established enterprise looking to optimize your efforts, Alli AI can help. We offer flexible plans to fit your specific needs and budget.</p>"
+        },
+        {
+          "q": "We're concerned about integrating a new tool into our existing systems. How seamless is the integration of Alli AI?",
+          "a": "<p><strong>Alli AI</strong> is built for easy integration with a variety of platforms commonly used by SaaS businesses. Whether your website is on WordPress, custom-built, or uses other content management systems, Alli AI provides straightforward integration processes. Our support team is also available to assist you during setup, ensuring a smooth and hassle-free implementation so you can start optimizing your site immediately.</p>"
+        },
+        {
+          "q": "Is investing in Alli AI cost-effective compared to hiring an SEO agency or consultant?",
+          "a": "<p>Absolutely. Investing in <strong>Alli AI</strong> can be more cost-effective and scalable than hiring traditional SEO agencies or consultants. While agencies may require long-term contracts and significant fees, Alli AI offers flexible pricing tailored to your needs. It empowers your in-house team to execute effective SEO strategies, reducing dependency on external services and providing a higher return on investment over time.</p>"
+        },
+        {
+          "q": "How does this eliminate developer dependencies?",
+          "a": "<p>Alli AI uses a visual editor that overlays on your site. Marketing can update meta tags, schema, and content directly through the browser – no code changes, no deployments, no engineering involvement required.</p>"
+        },
+        {
+          "q": "How long does it take to see results with Alli AI?",
+          "a": "<p>While SEO is a long-term strategy, Alli AI can help you accelerate your progress. Many of our clients see improvements in their website traffic and rankings within the first few months of using Alli AI. The exact timeframe will depend on factors such as your current website’s SEO status, the competitiveness of your industry, and the effort you put into implementing Alli AI’s recommendations.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Get Started Today",
+        "tone": "yellow"
+      },
+      "title": "SEO That Moves at _Marketing Speed_",
+      "text": "See how Alli AI eliminates developer dependencies, unifies multi property SEO, and enables AI search visibility for your SaaS company.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

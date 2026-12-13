@@ -1,0 +1,256 @@
+{
+  "title": "Features – Alli AI",
+  "description": "Get clear, actionable recommendations to optimize your website, content, and internal linking strategy.",
+  "path": "/features",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Effortless Optimization, Powerful Results",
+        "tone": "green"
+      },
+      "title": "*The New Standard* for SEO",
+      "text": "Get clear, actionable recommendations to optimize your website, content, and internal linking strategy. Effortlessly improve your search visibility and drive organic traffic while simplifying SEO collaboration for your entire team.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "../../assets/uploads/2024/05/Features-Page.webp",
+      "alt": ""
+    },
+    {
+      "type": "rows",
+      "rows": [
+        {
+          "badge": {
+            "text": "Optimize At Scale",
+            "tone": "orange"
+          },
+          "title": "Bulk Onpage SEO Optimization",
+          "text": "Break free from the time-consuming manual work and complex CMS hurdles that prevent you from executing world-class SEO. Optimize onpage SEO at Scale.",
+          "bullets": [
+            "Effortless A/B Testing Setup",
+            "Data-Driven Insights",
+            "Self-Optimizing for Peak Performance"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/02/Site-Speed-Optimizer-1.webp",
+            "alt": "Site Speed Optimizer Illustration 1"
+          },
+          "button": {
+            "label": "Learn More",
+            "href": "/features/onpage-seo-automation-software",
+            "style": "outline"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Point, Click, Publish",
+            "tone": "green"
+          },
+          "title": "Live Editor",
+          "text": "Reclaim hours lost to developer delays and CMS constraints. Make on-the-fly SEO optimizations keeping your website nimble and search-engine friendly – all directly in your browser.",
+          "bullets": [
+            "Visualize Changes Before Publishing",
+            "Works Across Platforms",
+            "Instant Deployment"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Live-Editor-Illustration-1.webp",
+            "alt": "Live Editor Illustration 1"
+          },
+          "button": {
+            "label": "Learn More",
+            "href": "/features/live-editor",
+            "style": "outline"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Instantly Accelerate Your Websites",
+            "tone": "purple"
+          },
+          "title": "Site Speed Optimizer",
+          "text": "Our AI based optimization platform seamlessly integrates with your workflow and reduces your website page load times by up to 80%. Get more pages seen by Google. Give visitors a better experience.",
+          "bullets": [
+            "Server Side Rendering for Any Site or Framework",
+            "Image and Font Optimization",
+            "Lightning Fast Page Loads"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Live-Editor-Illustration-3.webp",
+            "alt": "Live Editor Illustration 3"
+          },
+          "button": {
+            "label": "Learn More",
+            "href": "/features/website-speed-optimizer",
+            "style": "outline"
+          },
+          "reverse": false,
+          "tone": "purple"
+        },
+        {
+          "badge": {
+            "text": "Maximize Click Through Rate",
+            "tone": "green"
+          },
+          "title": "SEO A/B Testing",
+          "text": "Our automated A/B testing continuously analyzes real user behavior to refine your page titles, ensuring they outperform the competition for maximum search visibility.",
+          "bullets": [
+            "Effortless A/B Testing Setup",
+            "Respond to Search Trend Shifts",
+            "Instant Deployment"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/SEO-AB-Testing-1.webp",
+            "alt": ""
+          },
+          "button": {
+            "label": "Learn More",
+            "href": "/features/seo-a-b-testing",
+            "style": "outline"
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Guaranteed Rich Results",
+            "tone": "orange"
+          },
+          "title": "AI Schema Markup",
+          "text": "Give search engines the rich data they crave, without the technical headaches. Get richer listings and attract more clicks with automatically generated, perfectly implemented schema for your website.",
+          "bullets": [
+            "Increased Click-Through Rates",
+            "Effortless Integration",
+            "Customized Schema For You"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/AI-Schema-Markup-Illustration-2-1.webp",
+            "alt": ""
+          },
+          "button": {
+            "label": "Learn More",
+            "href": "/features/ai-schema-markup",
+            "style": "outline"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Increase Time Spent on Your Website",
+            "tone": "purple"
+          },
+          "title": "Internal Linking Automation",
+          "text": "Streamline your workflow with the right internal link recommendations at your fingertips. Help visitors easily discover the information they need while spending more time on your site.",
+          "bullets": [
+            "Optimized Anchor Text Suggestions",
+            "Reduce Bounce Rates",
+            "Improve Site Crawlability"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Internal-Linking-Illustration-1.webp",
+            "alt": "Internal Linking Illustration 1"
+          },
+          "button": {
+            "label": "Learn More",
+            "href": "/features/internal-linking-automation",
+            "style": "outline"
+          },
+          "reverse": true,
+          "tone": "purple"
+        },
+        {
+          "badge": {
+            "text": "Monitor Progress and Identify Trends",
+            "tone": "green"
+          },
+          "title": "Keyword Rank Tracking",
+          "text": "Ditch the guesswork and get crystal-clear, real-time data on how your website ranks for your target keywords. Understand your progress, pinpoint areas for improvement, and make informed SEO decisions backed by reliable ranking information.",
+          "bullets": [
+            "Real-time Rank Monitoring",
+            "Location-Specific Tracking",
+            "Ranking Change Alerts"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/04/Keyword-Rank-Tracking-Illustration-3.webp",
+            "alt": ""
+          },
+          "button": {
+            "label": "Learn More",
+            "href": "/features/keyword-rank-tracking",
+            "style": "outline"
+          },
+          "reverse": false,
+          "tone": "green"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Identify Areas for Improvement",
+        "tone": "yellow"
+      },
+      "title": "_Take Control_ of Your Onpage SEO Today",
+      "text": "Get crystal-clear, step-by-step SEO recommendations to improve your website, content, and internal linking for maximum search visibility and increased organic traffic.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "title": "Affiliates Assets – Alli AI",
+  "description": "Alli AI affiliate assets: tutorial videos and pre-approved graphics for ads, banners, and blog posts to share Alli AI with your audience.",
+  "path": "/affiliates-assets",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Make money with Alli AI",
+        "tone": "green"
+      },
+      "title": "Alli AI Affiliate *Assets*",
+      "text": "Welcome to your Alli AI Affiliate asset page where you can learn more about how our software works. You have access to everything that you'll need to share with your community or network. Feel free to watch the tutorial videos and download the pre-approved graphics to use in ads, banner ads, and on your blog.",
+      "buttons": [
+        {
+          "label": "Let's do this",
+          "href": "#videos",
+          "style": "primary"
+        }
+      ],
+      "logos": {
+        "title": "Used by 20k+ companies",
+        "rating": true,
+        "images": [
+          {
+            "src": "../../assets/uploads/2023/09/getapp.svg",
+            "alt": "GetApp"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/capterra.svg",
+            "alt": "Capterra"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/crowd.svg",
+            "alt": "G2 Crowd"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/facebook.svg",
+            "alt": "Facebook"
+          }
+        ]
+      }
+    },
+    {
+      "type": "rows",
+      "badge": {
+        "text": "USED BY MORE THAN 10,000 WEBSITES",
+        "tone": "blue"
+      },
+      "title": "The _Video Library_\non How Alli AI Works",
+      "rows": [
+        {
+          "title": "*Automation* Demo",
+          "html": "<p>The World’s Only OnpageSEO Automation Software</p><p>Alli AI was created for SEO professionals who demand complete control over their on-page SEO strategies, regardless of the underlying platform. Break free from the time-consuming manual work and complex CMS hurdles that prevent you from executing world-class SEO.</p>",
+          "tone": "blue",
+          "youtube": "kn6YgUADuYk",
+          "reverse": false
+        },
+        {
+          "title": "*Live Editor* Demo",
+          "html": "<p>SEO Changes Without Code Point, Click, Publish</p><p>Reclaim hours lost to developer delays and CMS constraints. Alli AI’s Live Editor empowers you to make on-the-fly SEO optimizations keeping your website nimble and search-engine friendly – all directly in your browser.</p>",
+          "tone": "purple",
+          "youtube": "fnaydGYHRk4",
+          "reverse": true
+        },
+        {
+          "title": "*Full Walkthrough* Demo",
+          "html": "<p>Optimize, Automate, Deploy and Scale SEO</p><p>Attention Agencies and SEO teams: No Coding Required. Works with any CMS. Make thousands to millions of code and content changes in minutes. Manage all your SEO from one dashboard. Install, automate, and scale with AI.</p>",
+          "tone": "green",
+          "youtube": "M-Dk1jx4x9A",
+          "reverse": false
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "Alli AI's *Creative* Assets",
+      "items": [
+        {
+          "number": "01",
+          "title": "Promotional Video",
+          "text": "This video demonstrates and highlights Alli AI' latest features",
+          "link": {
+            "label": "Watch the video",
+            "href": "https://drive.google.com/file/d/1bPjSrbSJdaVi5lxZi0OD8pe3-VUQUlID/view?usp=sharing"
+          }
+        },
+        {
+          "number": "02",
+          "title": "Graphics",
+          "text": "Feel free to use these graphics on your blogs or in your Social Media post when promoting Alli AI.",
+          "link": {
+            "label": "Open the graphics",
+            "href": "https://drive.google.com/drive/folders/12WvKfEL_1sqeQ90v-20gDxVPDL_WDRQ7?usp=sharing"
+          }
+        },
+        {
+          "number": "03",
+          "title": "One-Pager",
+          "text": "All of the Alli AI benefits and latest features in one place.",
+          "link": {
+            "label": "Open the one-pager",
+            "href": "https://drive.google.com/file/d/1A7c0tqHqnAFZpPY5wGpT8pYkxo9bpRGr/view?usp=sharing"
+          }
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Join our mission to\n_Automate SEO_ at scale!",
+      "buttons": [
+        {
+          "label": "Start a Free Trial",
+          "href": "/pricing",
+          "style": "primary"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "image": {
+        "src": "../../assets/uploads/2023/09/author-1024x955.webp",
+        "alt": "Kyle Duck, founder of Alli AI"
+      },
+      "title": "Our mission is simple:",
+      "quote": "We do everything we can to help businesses get their websites seen by AI and read by humans.",
+      "author": "Kyle Duck",
+      "role": "Founder at Alli AI",
+      "link": {
+        "label": "Follow Kyle on LinkedIn",
+        "href": "https://www.linkedin.com/in/kyleduck/",
+        "style": "outline"
+      }
+    },
+    {
+      "type": "asSeenOn"
+    }
+  ]
+}

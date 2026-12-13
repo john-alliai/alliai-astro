@@ -1,0 +1,126 @@
+{
+  "title": "Careers – Alli AI",
+  "description": "Work at Alli AI. Join a driven team that changes how agencies and teams do SEO. See our benefits and current job openings.",
+  "path": "/careers",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Join the Team",
+        "tone": "green"
+      },
+      "title": "Alli AI *Careers*",
+      "text": "Be a part of a driven team that is changing the way agencies and teams do SEO forever. We are always looking for growth-oriented, high-performance people ready to deliver amazing results for our clients.",
+      "buttons": [
+        {
+          "label": "See Our Openings",
+          "href": "#openings",
+          "style": "primary"
+        }
+      ],
+      "logos": {
+        "title": "Used by 20k+ companies",
+        "rating": true,
+        "images": [
+          {
+            "src": "../../assets/uploads/2023/09/getapp.svg",
+            "alt": "GetApp"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/capterra.svg",
+            "alt": "Capterra"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/crowd.svg",
+            "alt": "G2 Crowd"
+          },
+          {
+            "src": "../../assets/uploads/2023/09/facebook.svg",
+            "alt": "Facebook"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cards",
+      "title": "Our Values",
+      "items": [
+        {
+          "title": "Growth Mindset",
+          "text": "We focus on 1% improvements and believe in the compound effect of growth. Creating a better future and inspiring continuous self-improvement are our ultimate drivers. Whenever we reach the edge of our comfort zone, we jump out of it – again and again."
+        },
+        {
+          "title": "Candid Communication",
+          "text": "We don’t sugarcoat anything, and you’ll never wonder where we stand. We’re direct, honest, and candid for the greater good. Constructive feedback is our oxygen, and we stay focused on creating the best outcome for our clients and team all while having fun."
+        },
+        {
+          "title": "Machine Builders",
+          "text": "We’re process-driven so we can deliver magical moments at scale. Looking for repeatability in our operations (and documenting it) is how we build freedom and consistency in our work to benefit our team and our clients."
+        },
+        {
+          "title": "Customer Backwards",
+          "text": "Our mantra is to create more value for our clients than anyone else in the world. We work backward from a world-class experience, mapping out the touch points that will lead to “WOW!” We give unconditionally. It’s not a business strategy; it’s who we are."
+        },
+        {
+          "title": "Create Leaders",
+          "text": "We’ve created an environment that grows our team members, who then create value for our clients. The business then works with our clients, team, and community to solve problems impacting our world and teach them to be courageous. We build the people, and the people build the business."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "badge": {
+        "text": "We take care of our team",
+        "tone": "blue"
+      },
+      "title": "Our Benefits",
+      "items": [
+        {
+          "title": "Generous Benefits",
+          "text": "We believe that when we take care of our team, our team will take care of our members. Join a 100% remote team from all over the world."
+        },
+        {
+          "title": "Completely Distributed",
+          "text": "Work from a small town in South Africa or live the city life in Vancouver. As long as you have a stable internet connection, you’re set."
+        },
+        {
+          "title": "High-Efficiency Teammates",
+          "text": "Everyone is incredible at what they do – so you don’t have to slow down."
+        },
+        {
+          "title": "Yearly Company Retreat",
+          "text": "Once a year, we get together in cool locations around the globe to collaborate and celebrate."
+        },
+        {
+          "title": "Top-Notch Culture (and Free Swag)",
+          "text": "Even though we don’t have an office, we strive to be as connected and coordinated as possible"
+        },
+        {
+          "title": "Work-Life Balance",
+          "text": "We believe in working hard and playing hard, and that there’s a time and place for both. Snooze your notifications. We respect weekends, holidays and family and fun time."
+        }
+      ]
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cards",
+      "id": "openings",
+      "badge": {
+        "text": "Apply if you see anything that matches your skillset",
+        "tone": "green"
+      },
+      "title": "Career Openings",
+      "items": [
+        {
+          "title": "Product Manager",
+          "link": {
+            "label": "Contact us to apply",
+            "href": "/contact"
+          }
+        }
+      ]
+    }
+  ]
+}

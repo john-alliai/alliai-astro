@@ -1,0 +1,131 @@
+{
+  "title": "Agency Partners – Alli AI",
+  "description": "Find an Alli AI agency partner. These agencies use Alli AI to automate SEO and AI search visibility for their clients.",
+  "path": "/agency-partners",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "SEO Agencies recommended by Alli AI",
+        "tone": "green"
+      },
+      "title": "*Agency Partners*",
+      "text": "Alli AI Agency and Enterprise plan subscribers can now apply to Agency Partner Program and get listed as an Agency Partner on our website. Click here for more information about our <a href=\"/agency-partner-application\">Agency Partner Program</a>",
+      "buttons": [],
+      "logos": {
+        "title": "Trusted by 20,600+ clients",
+        "rating": true,
+        "images": []
+      }
+    },
+    {
+      "type": "cta",
+      "title": "Join The _Application List_",
+      "text": "Agency and Enterprise plan subscribers can apply. Send us your details and we will review your application.",
+      "buttons": [
+        {
+          "label": "Join us",
+          "href": "/contact",
+          "style": "primary"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "_SEO Agencies_",
+      "items": [
+        {
+          "title": "Steele Solutions",
+          "text": "<p><strong>Indianapolis, USA</strong></p><p>Digitally Enhanced SEO, Website Design, Digital Marketing, Trained AI blog writers (Intellimark) Google ad management, Social Media Management, App Development, Geo- Fencing full service client dashboard</p>",
+          "link": {
+            "label": "Visit their Website",
+            "href": "http://www.steelesolutions.ai"
+          }
+        },
+        {
+          "title": "OptiSEOn",
+          "text": "<p><strong>Dallas, Texas, USA</strong></p><p>From higher Google rankings to smarter AI visibility, we combine proven SEO strategies with LLM optimization to get your brand seen everywhere that matters.</p>",
+          "link": {
+            "label": "Visit their Website",
+            "href": "https://optiseon.com/"
+          }
+        },
+        {
+          "title": "KAiDA SEO",
+          "text": "<p><strong>UK, NL, ZA</strong></p><p>SEO, Content Creation, Backlinks, Website Audit</p>",
+          "link": {
+            "label": "Visit their Website",
+            "href": "http://www.kaida-seo.com"
+          }
+        },
+        {
+          "title": "Red Rocket Digital",
+          "text": "<p><strong>Ipswich, UK</strong></p><p>Web Design, SEO, Google &amp; Facebook Ads, Social Media Management, Lead Generation</p>",
+          "link": {
+            "label": "Visit their Website",
+            "href": "http://www.redrocket.digital"
+          }
+        },
+        {
+          "title": "Repeat Digital",
+          "text": "<p><strong>United Kingdom</strong></p><p>SEO and PPC.</p>",
+          "link": {
+            "label": "Visit their Website",
+            "href": "http://www.repeatdigital.com"
+          }
+        },
+        {
+          "title": "Netsicle",
+          "text": "<p><strong>United States</strong></p><p>Subscription based Web Development, SEO, Local SEO, Paid Ads, Social Media, Creative &amp; Logo Design, Reputation Management &amp; More</p>",
+          "link": {
+            "label": "Visit their Website",
+            "href": "http://netsicle.com"
+          }
+        },
+        {
+          "title": "Search Monster",
+          "text": "<p><strong>Eagle, Idaho</strong></p><p>Search Engine Optimization</p>",
+          "link": {
+            "label": "Visit their Website",
+            "href": "https://www.searchmonster.io/"
+          }
+        },
+        {
+          "title": "Like Media, Inc.",
+          "text": "<p><strong>Hayden, Idaho</strong></p><p>SEO, Digital Marketing, Website Development, Branding</p>",
+          "link": {
+            "label": "Visit their Website",
+            "href": "https://www.like-media.com/"
+          }
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "image": {
+        "src": "../../assets/uploads/2023/09/author-1024x955.webp",
+        "alt": "Kyle Duck, founder of Alli AI"
+      },
+      "title": "Our mission is simple:",
+      "quote": "We do everything we can to help businesses get their websites seen by AI and read by humans.",
+      "author": "Kyle Duck",
+      "role": "Founder at Alli AI",
+      "link": {
+        "label": "Follow Kyle on LinkedIn",
+        "href": "https://www.linkedin.com/in/kyleduck/",
+        "style": "outline"
+      }
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "image",
+      "src": "../../assets/uploads/2022/08/cms_compatible-a729238301d990d96c2505a6bc7d30812904cd7eaadc9a061f4af978050c47c9.webp",
+      "alt": "Alli AI works with WordPress, Shopify, Wix, Squarespace, Webflow, and any other CMS"
+    }
+  ]
+}

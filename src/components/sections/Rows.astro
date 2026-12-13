@@ -1,0 +1,144 @@
+---
+// Alternating image/text rows inside a soft rounded box. Optional intro and comparison table.
+import { Image } from 'astro:assets';
+import Badge from '../Badge.astro';
+import Button from '../Button.astro';
+import Heading from '../Heading.astro';
+import Check from '../Check.astro';
+import YouTube from '../YouTube.astro';
+import type { ComponentProps } from 'astro/types';
+type Tone = ComponentProps<typeof Badge>['tone'];
+type Img = { src: ImageMetadata; alt: string };
+interface Props {
+  badge?: ComponentProps<typeof Badge>;
+  title?: string;
+  text?: string;
+  table?: { head: string[]; rows: { feature: string; detail: string; cells: { ok: boolean; text: string }[] }[] };
+  rows: { badge?: ComponentProps<typeof Badge>; title: string; text?: string; html?: string; bullets: string[]; tone: Tone; image?: Img; overlay?: Img; youtube?: string; button?: ComponentProps<typeof Button>; reverse: boolean }[];
+}
+const { badge, title, text, table, rows } = Astro.props;
+---
+<section class="rows-section">
+  {(badge || text) && (
+    <header class="intro">
+      {badge && <Badge {...badge} />}
+      {title && <Heading text={title} />}
+      {text && <p>{text}</p>}
+    </header>
+  )}
+  <div class="box">
+    {title && !(badge || text) && <Heading text={title} class="box-title" />}
+    {table && (
+      <div class="table-wrap">
+        <table>
+          <thead><tr>{table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>
+            {table.rows.map((r) => (
+              <tr>
+                <th scope="row"><span class="name">{r.feature}</span><span class="detail">{r.detail}</span></th>
+                {r.cells.map((c) => (
+                  <td><span class:list={['mark', c.ok ? 'yes' : 'no']}>{c.ok ? '✓' : '✗'}<span class="sr">{c.ok ? 'Yes' : 'No'}</span></span><span class="detail">{c.text}</span></td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+    {rows.map((r) => (
+      <article class:list={['row', { reverse: r.reverse }]}>
+        {r.youtube && <div class="art"><YouTube id={r.youtube} title={r.title.replace(/[*_]/g, '')} /></div>}
+        {(r.image || r.overlay) && (
+          <figure class:list={['art', { solo: !r.image }]}>
+            {r.image && <Image src={r.image.src} alt={r.image.alt} widths={[400, 672]} sizes="(max-width: 767px) 100vw, 600px" />}
+            {r.overlay && <Image class="overlay" src={r.overlay.src} alt={r.overlay.alt} widths={[400, 800]} sizes="(max-width: 767px) 90vw, 500px" />}
+          </figure>
+        )}
+        <div class:list={['copy', r.tone]}>
+          {r.badge && <Badge {...r.badge} />}
+          <Heading as="h3" text={r.title} />
+          {r.text && <p>{r.text}</p>}
+          {r.html && <div class="html" set:html={r.html} />}
+          {r.bullets.length > 0 && <><hr /><ul>{r.bullets.map((b) => <li><Check />{b}</li>)}</ul></>}
+          {r.button && <div class="more"><Button {...r.button} /></div>}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .rows-section { padding: 25px 20px 100px; }
+  .intro { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 1150px; margin: 75px auto 64px; }
+  .intro :global(h2) { font-size: var(--fs-h2); max-width: 935px; margin: 0 0 22px; }
+  .intro p { font-size: var(--fs-lead); line-height: 1.5; margin: 0; }
+  .box { max-width: 1400px; margin: 0 auto; padding: 100px 20px 50px; border-radius: var(--radius-lg); background: linear-gradient(180deg, #f8f9fa, rgb(255 255 255 / 0)); }
+  .box > :global(.box-title) { font-size: var(--fs-h2); text-align: center; max-width: 935px; margin: 0 auto 22px; }
+  .row { display: flex; align-items: flex-start; max-width: 1200px; margin: var(--space-section) auto 0; }
+  .row > * { flex: 1 1 50%; min-width: 0; }
+  .art { position: relative; margin: 0; padding-right: 1%; }
+  .art img { display: block; width: 100%; height: auto; }
+  .art .overlay { position: absolute; left: 10%; bottom: 15%; width: min(500px, 80%); border-radius: 12px; box-shadow: 0 0 36px rgb(0 0 0 / 0.2); }
+  .art.solo .overlay { position: static; width: 100%; }
+  .copy { padding-left: 10%; display: flex; flex-direction: column; align-items: flex-start; }
+  .reverse { flex-direction: row-reverse; }
+  .reverse .art { padding: 0 0 0 1%; }
+  .reverse .copy { padding: 0 10% 0 0; }
+  .copy :global(h3) { font-size: var(--fs-h3); line-height: 1.22; margin: 12px 0 36px; }
+  .copy p, .html { font-size: var(--fs-lead); line-height: 1.5; color: var(--text); margin: 0 0 38px; }
+  .html :global(p) { margin: 0 0 16px; }
+  .html :global(ul) { padding-left: 1.2em; }
+  .html :global(a) { color: var(--blue); }
+  hr { width: 93px; margin: 0 0 20px; border: 0; border-top: 1px solid var(--line-tone); }
+  ul { list-style: none; padding: 4px 12px 4px 4px; display: flex; flex-direction: column; gap: 20px; }
+  li { display: flex; gap: 4px; font-size: 18px; line-height: 1.5; color: var(--ink); }
+  li :global(svg) { flex: none; fill: var(--icon); }
+  .more { margin-top: 20px; }
+  .green { --icon: #12b76a; --line-tone: #a6f4c5; }
+  .orange { --icon: #fb6514; --line-tone: #fddcab; }
+  .purple { --icon: #7a5af8; --line-tone: #c7d7fe; }
+  .blue { --icon: #0c7ff2; --line-tone: #b2ddff; }
+  .yellow { --icon: #e6b800; --line-tone: #fedf89; }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1025px) {
+    @supports (animation-timeline: view()) {
+      .art .overlay { animation: drift linear both; animation-timeline: view(); }
+      @keyframes drift { from { translate: 0 40px; } to { translate: 0 -40px; } }
+    }
+  }
+
+  .table-wrap { max-width: 1200px; margin: 32px auto 0; overflow-x: auto; border-radius: 12px; box-shadow: 0 8px 30px rgb(0 0 0 / 0.05); }
+  table { width: 100%; border-collapse: collapse; display: table; background: #fff; }
+  thead { background: var(--blue); color: #fff; }
+  thead th { padding: 20px 24px; font-size: 21px; font-weight: 600; text-align: center; border: 0; }
+  thead th:first-child { text-align: left; width: 30%; }
+  tbody th, td { padding: 16px 24px; border: 0; border-bottom: 1px solid #efefef; font-weight: 400; vertical-align: top; }
+  td { text-align: center; }
+  tbody th { text-align: left; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  tbody tr:hover > * { background: #f9f9fc; }
+  .name { font-weight: 600; font-size: 18px; color: #101828; }
+  .detail { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: #667085; }
+  .mark { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; font-size: 22px; }
+  .yes { color: #067647; background: rgb(18 183 106 / 0.1); }
+  .no { color: #d92d20; background: rgb(240 68 56 / 0.1); }
+
+  @media (max-width: 1024px) {
+    .box { padding: 100px 20px; }
+    .copy { padding-left: 5%; }
+    .reverse .copy { padding-right: 5%; }
+  }
+  @media (max-width: 767px) {
+    .rows-section { padding: 0 0 60px; }
+    .box { padding: 100px 10px 60px; }
+    .row, .reverse { flex-direction: column; }
+    .art, .reverse .art { padding: 0; margin-bottom: 50px; width: 100%; }
+    .art .overlay { width: 90%; }
+    .copy, .reverse .copy { padding: 0 0 0 10px; }
+    .copy :global(h3) { margin: 12px 0 28px; }
+    li { font-size: 14px; }
+    ul { gap: 13px; }
+    thead th, tbody th, td { padding: 12px 14px; }
+    thead th { font-size: 16px; }
+    .name { font-size: 16px; }
+  }
+</style>

@@ -1,7 +1,9 @@
 ---
-// Serves every migrated post, category archive, and imported Elementor page at its original WordPress path.
+// Serves every blog post, category archive, landing page, and comparison page at its original WordPress path.
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Landing from '../layouts/Landing.astro';
+import Versus from '../layouts/Versus.astro';
 import PostList from '../components/PostList.astro';
 import categories from '../data/categories.json';
 
@@ -9,7 +11,8 @@ type Category = (typeof categories)[number];
 type Props =
   | { post: CollectionEntry<'posts'> }
   | { category: Category; posts: CollectionEntry<'posts'>[] }
-  | { page: CollectionEntry<'pages'> };
+  | { landing: CollectionEntry<'landings'> }
+  | { versus: CollectionEntry<'versus'> };
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date);
@@ -18,27 +21,21 @@ export async function getStaticPaths() {
     .map((category) => ({ category, posts: posts.filter((p) => p.data.categories.includes(category.slug)) }))
     .filter((c) => c.posts.length)
     .map((props) => ({ params: { path: props.category.path.slice(1) }, props }));
-  const pagePaths = (await getCollection('pages')).map((page) => ({ params: { path: page.data.path.slice(1) }, props: { page } }));
-  return [...postPaths, ...catPaths, ...pagePaths];
+  const landingPaths = (await getCollection('landings')).map((landing) => ({ params: { path: landing.data.path.slice(1) }, props: { landing } }));
+  const versusPaths = (await getCollection('versus')).map((versus) => ({ params: { path: versus.data.path.slice(1) }, props: { versus } }));
+  return [...postPaths, ...catPaths, ...landingPaths, ...versusPaths];
 }
 
 const props = Astro.props as Props;
 const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });
 const post = 'post' in props ? props.post : undefined;
 const { Content } = post ? await render(post) : { Content: undefined };
-// Elementor templates shared by many pages (see scripts/import-pages.mjs).
-const templates = import.meta.glob<string>('../templates/*.html', { query: '?raw', import: 'default', eager: true });
-const html = 'page' in props ? props.page.data.html.replace(/<!--template:(\d+)-->/g, (_, id) => {
-  const t = templates[`../templates/${id}.html`];
-  if (t === undefined) throw new Error(`Missing src/templates/${id}.html: run scripts/import-pages.mjs`);
-  return t;
-}) : '';
 ---
 
-{'page' in props ? (
-  <Base wide title={props.page.data.title} description={props.page.data.description} image={props.page.data.image} noindex={props.page.data.noindex} bare={props.page.data.canvas} styles={props.page.data.css}>
-    {props.page.data.css.length ? <Fragment set:html={html} /> : <div class="page" set:html={html} />}
-  </Base>
+{'versus' in props ? (
+  <Versus page={props.versus} />
+) : 'landing' in props ? (
+  <Landing {...props.landing.data} />
 ) : post && Content ? (
   <Base title={post.data.title} description={post.data.description} image={post.data.image} type="article">
     <article>

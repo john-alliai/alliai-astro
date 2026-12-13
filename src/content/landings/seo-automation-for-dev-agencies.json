@@ -1,0 +1,235 @@
+{
+  "title": "SEO Automation For Dev Agencies – Alli AI",
+  "description": "Discover how Alli AI empowers web development agencies to seamlessly integrate advanced SEO strategies into their workflows. Simplify SEO implementation, overcome technical challenges, and deliver optimized websites that drive client success.",
+  "path": "/seo-automation-for-dev-agencies",
+  "sections": [
+    {
+      "type": "hero",
+      "badge": {
+        "text": "Attention Dev Agencies",
+        "tone": "green"
+      },
+      "title": "Empower Your *Dev Agency*, Dominate the Search Rankings",
+      "text": "Alli AI is designed for web development agencies that want to seamlessly integrate top-tier SEO strategies into their workflow. Our platform empowers you to implement advanced SEO techniques without the need for specialized knowledge, ensuring every website you build is optimized for success.",
+      "buttons": [
+        {
+          "label": "Get started for free",
+          "href": "/pricing",
+          "style": "primary"
+        },
+        {
+          "label": "Request a Demo",
+          "href": "/demo",
+          "style": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "youtube": "oDsoVZW-lcI"
+    },
+    {
+      "type": "rows",
+      "title": "Overcoming *Enterprise SEO* in Web Development",
+      "rows": [
+        {
+          "badge": {
+            "text": "Bridging the Development - SEO Gap",
+            "tone": "orange"
+          },
+          "title": "Balancing Priorities, Not Sacrificing Quality",
+          "text": "Development teams often prioritize functionality and aesthetics, while SEO demands technical attention. Aligning these objectives can be challenging, leading to missed opportunities and subpar rankings.",
+          "bullets": [
+            "Limited SEO Knowledge Can Hinder Your Client's Success",
+            "Miscommunication With Your SEO Team Can Lead to Missed Opportunities",
+            "Fixing SEO Issues After Launch Can Be Costly And Time Consuming"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/15.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Scaling SEO for Growth",
+            "tone": "green"
+          },
+          "title": "Overcoming Resource and Time Constraints",
+          "text": "As your agency expands, managing and scaling SEO efforts for multiple clients becomes increasingly difficult. Limited resources and time constraints can hinder growth and client satisfaction.",
+          "bullets": [
+            "Manual SEO Slows Us Down And Limits Our Project Capacity",
+            "Keeping Up With Search Engines Is A Constant Challenge",
+            "Small Teams Mean SEO Often Falls On Busy Developers"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/22-1.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Adapting to SEO's Ever-Changing Landscape",
+            "tone": "purple"
+          },
+          "title": "Don't Let Algorithm Changes Hurt Your Business",
+          "text": "Search engine algorithms are constantly evolving, making SEO a challenging field to master. Agencies must be agile and proactive to keep their clients' websites at the top of search results.",
+          "bullets": [
+            "Difficulty Staying Current With Frequent Algorithm Updates",
+            "Outdated Practices Can Negatively Impact Client Rankings",
+            "Reacting To Changes Rather Than Proactively Optimizing"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/13.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "title": "Empowering Your *Dev Agency's* SEO Capabilities",
+      "rows": [
+        {
+          "badge": {
+            "text": "Bridging the Expertise Gap",
+            "tone": "orange"
+          },
+          "title": "Automated, No-Code SEO Changes",
+          "text": "Alli AI simplifies SEO tasks, enabling your team to implement advanced SEO strategies without needing deep SEO expertise or additional resources.",
+          "bullets": [
+            "AI Powered SEO Analyzer",
+            "Centralized Live Editing Platform",
+            "Edit Directly On Your Browser"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/1.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/07/21.webp",
+            "alt": "Automating SEO Agency"
+          },
+          "reverse": false,
+          "tone": "orange"
+        },
+        {
+          "badge": {
+            "text": "Scaling SEO for Growth",
+            "tone": "green"
+          },
+          "title": "Efficiency and Automation at Scale",
+          "text": "Alli AI empowers agencies to effortlessly manage and scale SEO efforts for multiple clients, optimizing resources and driving growth.",
+          "bullets": [
+            "Automated Onpage SEO Automation",
+            "Nocode SEO A/B Testing",
+            "Website Site Speed Optimizer"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/2.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/5.webp",
+            "alt": ""
+          },
+          "reverse": true,
+          "tone": "green"
+        },
+        {
+          "badge": {
+            "text": "Staying Ahead of Algorithm Changes",
+            "tone": "purple"
+          },
+          "title": "Proactive SEO Management",
+          "text": "Alli AI keeps your agency ahead of the curve with continuous updates and AI-powered tools, allowing you to adapt to algorithm changes swiftly and effectively.",
+          "bullets": [
+            "Shareable Intuitive SEO Reports",
+            "Smarter Schema Markup Automation",
+            "AI Driven Internal Linking"
+          ],
+          "image": {
+            "src": "../../assets/uploads/2023/09/3.svg",
+            "alt": ""
+          },
+          "overlay": {
+            "src": "../../assets/uploads/2024/08/1.webp",
+            "alt": ""
+          },
+          "reverse": false,
+          "tone": "purple"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "badge": {
+        "text": "Used By More Than 10,000 Websites",
+        "tone": "blue"
+      },
+      "title": "Frequently Asked Questions",
+      "text": "Don’t see your question? Just hit the chat box on the bottom right of the screen and let us know. We’ll get back to you within one business day.",
+      "items": [
+        {
+          "q": "We're a small agency with limited resources. Is Alli AI affordable, and will it provide a good return on investment?",
+          "a": "<p>Alli AI offers flexible pricing plans designed to cater to agencies of all sizes. By automating tasks, improving efficiency, and helping you attract more clients, Alli AI can deliver a significant return on investment, freeing up your team to focus on high-value activities and growing your business.</p>"
+        },
+        {
+          "q": "Our team has limited SEO expertise. How difficult will it be to get started with Alli AI?",
+          "a": "<p>Alli AI is designed with simplicity in mind, offering a no-code platform that allows anyone on your team to implement SEO changes without needing deep SEO knowledge. The AI-driven recommendations and user-friendly interface ensure that even those with minimal SEO experience can make impactful optimizations quickly.</p>"
+        },
+        {
+          "q": "We are concerned about staying updated with frequent search engine algorithm changes. Can Alli AI help us keep up?",
+          "a": "<p><em>Absolutely. Alli AI continuously updates its algorithms and provides real-time alerts to keep your strategies aligned with the latest search engine requirements. The platform’s AI-driven tools ensure your SEO practices remain cutting-edge, helping you stay ahead of competitors and maintain strong search rankings.</em></p>"
+        },
+        {
+          "q": "Our agency manages multiple clients with varying SEO needs. Can Alli AI handle this level of complexity?",
+          "a": "<p>Yes, Alli AI is designed to scale with your agency’s needs, allowing you to manage multiple clients and projects efficiently. The centralized dashboard offers an organized view of all your SEO tasks, and the ability to make bulk changes ensures consistent optimization across all clients, regardless of the complexity or size of their projects.</p>"
+        },
+        {
+          "q": "Will we have full control over the SEO strategies and changes implemented by Alli AI?",
+          "a": "<p>Alli AI provides a balance of automation and control. You can customize SEO strategies, set preferences, and review and approve all changes before they’re implemented, ensuring you maintain oversight and align with your clients’ goals.</p>"
+        }
+      ]
+    },
+    {
+      "type": "testimonials"
+    },
+    {
+      "type": "asSeenOn"
+    },
+    {
+      "type": "cta",
+      "badge": {
+        "text": "Get Started Today",
+        "tone": "yellow"
+      },
+      "title": "Transform Your _Web Development_ Services with Alli AI",
+      "text": "Unlock the full potential of your agency’s SEO capabilities with Alli AI’s seamless integration, AI-driven recommendations, and scalable solutions. Schedule a demo today to discover how our platform can elevate your SEO offerings and drive measurable success for your clients.",
+      "buttons": [
+        {
+          "label": "Schedule A Demo",
+          "href": "/demo",
+          "style": "primary"
+        }
+      ]
+    }
+  ]
+}

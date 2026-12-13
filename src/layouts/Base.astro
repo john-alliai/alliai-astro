@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import Tracking from '../components/Tracking.astro';
 import TrackingFooter from '../components/TrackingFooter.astro';
 interface Props {
@@ -12,10 +13,8 @@ interface Props {
   noindex?: boolean;
   /** No site header or footer, like the WordPress "Elementor Canvas" template (ad landing pages). */
   bare?: boolean;
-  /** Extra stylesheets (the copied Elementor CSS of an imported page). */
-  styles?: string[];
 }
-const { title, description = '', image, type = 'website', wide = false, noindex = false, bare = false, styles = [] } = Astro.props;
+const { title, description = '', image, type = 'website', wide = false, noindex = false, bare = false } = Astro.props;
 // build.format 'file' makes the build-time pathname end in .html (and "/" is /index.html).
 // The public URL has no extension, so strip it.
 const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/', Astro.site);
@@ -99,10 +98,7 @@ const footer: [string, [string, string][]][] = [
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    {styles.map((href) => <link rel="stylesheet" href={href} />)}
+    <Font cssVariable="--font-inter" preload={[{ subset: 'latin', style: 'normal' }]} />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
@@ -190,7 +186,24 @@ const footer: [string, [string, string][]][] = [
 </html>
 
 <style is:global>
+  /* Design tokens, from the Elementor kit (post-554.css). Breakpoints: 1024px and 767px, like Elementor. */
   :root {
+    --font: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --blue: #0c7ff2;
+    --blue-hover: #0a70d6;
+    --blue-soft: #ecf6ff;
+    --gray-btn: #eeeeee;
+    --gray-btn-hover: #e3e3e3;
+    --yellow-soft: #fff6d4;
+    --radius-lg: 32px;
+    --radius: 16px;
+    --radius-sm: 8px;
+    --container: 1260px;
+    --fs-h1: 80px;
+    --fs-h2: 64px;
+    --fs-h3: 36px;
+    --fs-lead: 24px;
+    --space-section: 128px;
     --ink: #060606;
     --text: #18232a;
     --muted: #626262;
@@ -204,11 +217,13 @@ const footer: [string, [string, string][]][] = [
     --green-ink: #027a48;
     --dark: #0b1220;
     color-scheme: light;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font);
     line-height: 1.6;
     color: var(--text);
     background: var(--bg);
   }
+  @media (max-width: 1024px) { :root { --fs-h1: 64px; --fs-h2: 48px; --fs-h3: 32px; --fs-lead: 20px; --radius-lg: 16px; } }
+  @media (max-width: 767px) { :root { --fs-h1: 38px; --fs-h2: 38px; --fs-h3: 32px; --fs-lead: 18px; --space-section: 80px; } }
   * { box-sizing: border-box; }
   body { margin: 0; }
   a { color: var(--accent-ink); }
@@ -270,9 +285,6 @@ const footer: [string, [string, string][]][] = [
   .platforms img { height: 36px; }
   .chip { color: var(--ink); font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; height: 56px; }
   .cta { text-align: center; padding: 4rem 1.5rem; background: linear-gradient(180deg, #fffbec, #fff); }
-
-  /* Imported embed pages (src/content/pages). The embeds bring their own scoped CSS. */
-  .page { overflow-x: clip; }
 
   /* Header */
   .site-header { position: sticky; top: 0; z-index: 5; background: rgb(255 255 255 / 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }

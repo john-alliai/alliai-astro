@@ -1,0 +1,488 @@
+---
+// Autopto Flow – Qualification. Hand-written HTML and CSS, ported from the WordPress custom HTML embed.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Autopto Flow – Qualification – Alli AI" description="Answer four quick questions about how your agency sells and keeps clients, and Alli AI shapes your white-label AEO/SEO platform around it." wide>
+<div class="p-autopto-flow-qualification">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+
+<div class="aab">
+  <div class="aab-blob"></div>
+
+  <div class="aab-wrap">
+
+    <!-- STEP -->
+    <div class="aab-step">
+      <div class="aab-step-label">Step 2 of 3</div>
+      <div class="aab-step-bar"><div></div><div></div><div class="off"></div></div>
+    </div>
+
+    <!-- HEADLINE -->
+    <h1 class="aab-h1">Four Quick Questions to Tailor <span class="hl"><span data-aab-agency="">Your</span> Platform<svg viewBox="0 0 600 14" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 9C120 4 300 2 596 7" stroke="#2F6FE8" stroke-width="6" stroke-linecap="round"></path></svg></span></h1>
+
+    <p class="aab-sub">Tell us how your agency sells and keeps clients, and we’ll shape your white-label AEO/SEO platform around it.</p>
+
+    <!-- QUALIFICATION FORM (HubSpot portal 23539997) -->
+    <aside class="aab-formcard">
+      <div id="aab-hs-form"></div>
+      <p class="aab-formfallback">The form loads here in a moment. If it doesn’t appear, refresh the page or check that JavaScript is enabled.</p>
+      <p class="aab-assure" hidden="">Takes about 30 seconds &nbsp;·&nbsp; No card &nbsp;·&nbsp; No call required</p>
+    </aside>
+
+    <!-- ALT CTA -->
+    <p class="aab-alt">Rather talk it through first? <a href="https://meetings.hubspot.com/alli-ai" data-aab-book="">Book a 15 minute launch session</a> — see your platform, your launch plan, pay-per-close pricing, live in 30 days guaranteed.</p>
+  </div>
+</div>
+
+<script is:inline>
+  // Personalization: reads ?email= and ?company= from the squeeze-form
+  // redirect URL: /thank-you?email={{ contact.email }}&company={{ contact.company }}
+  // Harmless if the params aren't there.
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var email = p.get('email'), company = p.get('company');
+    if (email) {
+      document.querySelectorAll('[data-aab-email]').forEach(function (el) { el.textContent = email; });
+      var g = document.querySelector('.aab-mail-btn[href*="mail.google.com"]');
+      if (g) g.href = 'https://mail.google.com/mail/u/?authuser=' + encodeURIComponent(email) + '#search/from%3Aalliai.com+newer_than%3A1d';
+      var b = document.querySelector('[data-aab-book]');
+      if (b) b.href += '?email=' + encodeURIComponent(email);
+    }
+    if (company) document.querySelectorAll('[data-aab-agency]').forEach(function (el) { el.textContent = company + "'s"; });
+
+    // Point at your endpoint that re-issues the magic link for this email.
+    var RESEND_URL = '/api/platform-preview/resend';
+    var btn = document.querySelector('[data-aab-resend]'), ok = document.querySelector('[data-aab-resent]');
+    if (btn) btn.addEventListener('click', function () {
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch(RESEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
+        .catch(function () {}).finally(function () { btn.hidden = true; if (ok) ok.hidden = false; });
+    });
+
+    // Video: starts ~1.5s AFTER the window 'load' event (fonts, images and
+    // scripts settle first) and only if the player is on screen, so the
+    // download never competes with the initial page load. Muted +
+    // playsinline so browsers allow autoplay; visitors can unmute via the
+    // controls. Falls back to the tap-to-play cover if autoplay is blocked.
+    var vid = document.querySelector('.aab-video-el');
+    var cover = document.querySelector('.aab-video-cover');
+    if (vid && cover) {
+      var started = false;
+      var inView = false;
+      var startPlayback = function () {
+        if (started) return;
+        started = true;
+        vid.muted = true; // Safari ignores the attribute in some cases
+        vid.src = vid.getAttribute('data-src');
+        vid.preload = 'metadata';
+        cover.hidden = true;
+        var pp = vid.play();
+        if (pp && pp.catch) pp.catch(function () {
+          // Autoplay blocked: restore the tap-to-play cover.
+          started = false;
+          vid.removeAttribute('src');
+          vid.preload = 'none';
+          cover.hidden = false;
+        });
+      };
+      var io = 'IntersectionObserver' in window
+        ? new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { inView = e.isIntersecting; if (inView) startPlayback(); });
+          }, { threshold: 0.25 })
+        : null;
+      var arm = function () {
+        setTimeout(function () {
+          if (io) { io.observe(vid); } else { startPlayback(); }
+        }, 1500);
+      };
+      if (document.readyState === 'complete') { arm(); } else { window.addEventListener('load', arm); }
+      cover.addEventListener('click', startPlayback);
+    }
+  })();
+</script>
+
+<script is:inline charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/embed/v2.js"></script>
+<script is:inline>
+(function () {
+  var TARGET = '#aab-hs-form';
+  function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+  ready(function () {
+    var host = document.querySelector(TARGET);
+    if (!host || host.getAttribute('data-hs-built')) return;
+    var fallback = document.querySelector('.aab-formfallback');
+    var tries = 0;
+    (function attempt() {
+      if (window.hbspt && window.hbspt.forms) {
+        host.setAttribute('data-hs-built', '1');
+        window.hbspt.forms.create({
+          portalId: "23539997",
+          formId: "1ea87b51-b071-402f-8ee2-bfc38b31e32f",
+          region: "na1",
+          target: TARGET,
+          css: "",
+          onFormReady: function () {
+            if (fallback) fallback.hidden = true;
+            var btn = host.querySelector('input.hs-button[type="submit"], .hs-button');
+            if (btn) { if ('value' in btn) btn.value = 'Build My Platform'; else btn.textContent = 'Build My Platform'; }
+            var assure = document.querySelector('.aab-assure');
+            if (assure) assure.hidden = false;
+          }
+        });
+        return;
+      }
+      if (++tries > 60) {
+        if (fallback) fallback.textContent = 'The form could not load. Please refresh the page and try again.';
+        return;
+      }
+      setTimeout(attempt, 150);
+    })();
+  });
+})();
+</script>
+</div>
+</Base>
+
+<style is:global>
+.p-autopto-flow-qualification { overflow-x: clip; }
+@scope (.p-autopto-flow-qualification) {
+.aab, .aab *, .aab *::before, .aab *::after { box-sizing: border-box; }
+.aab {
+  
+  --blue: #2F6FE8;
+  --blue-dark: #1F55BF;
+  --blue-tint: #EAF1FE;
+  --blue-line: #C9D6F3;
+  --yellow: #F8C93C;
+  --green: #12B76A;
+  --ink: #101828;
+  --ink-2: #475467;
+  --ink-3: #667085;
+  --ink-4: #98A2B3;
+  --line: #E4E7EC;
+  --bg: #F7F8FC;
+
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.aab {
+  isolation: isolate;
+  position: relative;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  -webkit-text-size-adjust: 100%;
+}
+.aab h1,
+.aab h2,
+.aab h3,
+.aab h4,
+.aab h5,
+.aab h6 {
+  margin: 0 !important;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-transform: none;
+}
+.aab p,
+.aab ul,
+.aab ol,
+.aab li,
+.aab figure,
+.aab blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-transform: none;
+  text-decoration: none;
+  list-style: none;
+  font-family: inherit;
+}
+.aab a {
+  color: var(--blue);
+  text-decoration: none !important;
+  box-shadow: none;
+}
+.aab a:hover,
+.aab a:focus {
+  color: var(--blue-dark);
+  text-decoration: none;
+}
+.aab img,
+.aab svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border: 0;
+  box-shadow: none;
+}
+.aab button,
+.aab input,
+.aab textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+}
+.aab button {
+  cursor: pointer;
+}
+.aab ::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.aab .aab-blob {
+  position: absolute;
+  top: -140px;
+  right: 12%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: #F6F0DA;
+  opacity: .9;
+  pointer-events: none;
+  z-index: 0;
+}
+.aab .aab-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+.aab .aab-step { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.aab .aab-step-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.aab .aab-step-bar { display: flex; gap: 6px; width: 200px; }
+.aab .aab-step-bar div { flex: 1; height: 6px; border-radius: 3px; background: var(--blue); }
+.aab .aab-step-bar div.off { background: var(--blue-line); }
+.aab .aab-h1 {
+  font-size: clamp(30px, 4.5vw, 50px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  text-wrap: balance;
+}
+.aab .aab-h1 .hl { position: relative; display: inline-block; color: var(--blue); }
+.aab .aab-h1 .hl svg { position: absolute; left: 0; right: 0; bottom: -.18em; width: 100%; height: .26em; }
+.aab .aab-sub {
+  margin: -8px 0 0;
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 560px;
+}
+.aab .aab-sub strong { color: var(--ink); }
+.aab .aab-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0F1B3D;
+  box-shadow: 0 24px 60px rgba(16,24,40,.12);
+}
+.aab .aab-video video,
+.aab .aab-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.aab .aab-video-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #fff;
+  background: radial-gradient(circle at 30% 30%, rgba(47,111,232,.35), transparent 60%);
+}
+.aab .aab-video-play {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 32px rgba(248,201,60,.35);
+}
+.aab .aab-video-t { font-size: 14px; font-weight: 700; letter-spacing: .4px; }
+.aab .aab-video-cover[hidden] { display: none; }
+.aab .aab-mail-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+}
+.aab .aab-mail-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 60px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(16,24,40,.06);
+  transition: border-color .15s, box-shadow .15s;
+}
+.aab .aab-mail-btn:hover {
+  border-color: var(--blue);
+  box-shadow: 0 10px 28px rgba(47,111,232,.14);
+  color: var(--ink);
+}
+.aab .aab-mail-btn svg { flex: none; }
+.aab .aab-fine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.aab .aab-fine button {
+  color: var(--blue);
+  font-weight: 700;
+}
+.aab .aab-fine button:hover { text-decoration: underline; }
+.aab .aab-alt {
+  margin-top: 20px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.aab .aab-alt a { font-weight: 700; }
+@media (max-width: 600px) {
+  .aab .aab-wrap { padding: 32px 20px 48px; gap: 22px; }
+  .aab .aab-step-label { font-size: 12px; }
+  .aab .aab-mail-btns { grid-template-columns: minmax(0, 1fr); }
+  .aab .aab-video-play { width: 56px; height: 56px; }
+  .aab .aab-blob { width: 260px; height: 260px; right: -80px; top: -120px; }
+}
+.aab .aab-formcard {
+  width: 100%;
+  max-width: 680px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 36px;
+  text-align: left;
+  box-shadow: 0 20px 24px -4px rgba(16,24,40,.08), 0 8px 8px -4px rgba(16,24,40,.03);
+}
+.aab .aab-formfallback { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-3); text-align: center; }
+.aab #aab-hs-form:has(.hbspt-form) + .aab-formfallback { display: none; }
+.aab .aab-assure { margin: 14px 0 0; text-align: center; font-size: 13px; line-height: 1.5; font-weight: 600; color: var(--ink-3); }
+.aab .aab-assure[hidden] { display: none; }
+.aab .hbspt-form, .aab .hs-form { font-family: inherit; font-size: 16px; }
+.aab .hs-form fieldset { max-width: none !important; width: 100% !important; margin: 0; padding: 0; border: 0; display: block; }
+.aab .hs-form .hs-form-field { margin: 0 0 26px; width: 100% !important; float: none !important; }
+.aab .hs-form .hs-form-field > label {
+  display: block; margin: 0 0 12px;
+  font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--ink);
+}
+.aab .hs-form .hs-form-required { color: #D92D20; margin-left: 2px; }
+.aab .hs-form .hs-field-desc { display: block; margin: 0 0 8px; font-size: 13px; line-height: 1.45; color: var(--ink-3); }
+.aab .hs-form .input { margin: 0 !important; }
+.aab .hs-form .inputs-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.aab .hs-form .inputs-list > li { margin: 0; padding: 0; }
+.aab .hs-form .inputs-list > li > label,
+.aab .hs-form .hs-form-field .inputs-list label {
+  display: flex; align-items: center; gap: 12px; width: 100%; height: 100%;
+  margin: 0; padding: 14px 16px; cursor: pointer;
+  font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ink);
+  background: #F7F9FC; border: 1.5px solid var(--line); border-radius: 12px;
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+.aab .hs-form .inputs-list label:hover { border-color: var(--blue-line); background: #fff; }
+.aab .hs-form .inputs-list label:has(input:checked) {
+  border-color: var(--blue); background: var(--blue-tint); box-shadow: 0 0 0 3px rgba(47,111,232,.14);
+}
+.aab .hs-form .inputs-list label:has(input:focus-visible) { outline: 3px solid rgba(47,111,232,.45); outline-offset: 2px; }
+.aab .hs-form .inputs-list label > span { flex: 1 1 auto; }
+.aab .hs-form .hs-input[type="radio"],
+.aab .hs-form .hs-input[type="checkbox"] {
+  -webkit-appearance: none; appearance: none;
+  flex: none; display: inline-block; width: 20px !important; height: 20px; min-height: 0 !important;
+  margin: 0 !important; padding: 0 !important; cursor: pointer;
+  background: #fff; border: 2px solid #C5CCD8; border-radius: 9999px;
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+.aab .hs-form .hs-input[type="checkbox"] { border-radius: 6px; }
+.aab .hs-form .hs-input[type="radio"]:checked,
+.aab .hs-form .hs-input[type="checkbox"]:checked {
+  border-color: var(--blue); background: var(--blue); box-shadow: inset 0 0 0 3px #fff;
+}
+.aab .hs-form .hs-input:not([type="radio"]):not([type="checkbox"]) {
+  box-sizing: border-box; display: block; width: 100% !important; max-width: 100%;
+  padding: 13px 15px !important; min-height: 0 !important;
+  font-family: inherit; font-size: 15px; line-height: 1.4; color: var(--ink);
+  background-color: #F7F9FC; border: 1px solid var(--line); border-radius: 8px; outline: none;
+}
+.aab .hs-form .hs-input:not([type="radio"]):not([type="checkbox"]):focus {
+  background-color: #fff; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,111,232,.16);
+}
+.aab .hs-form select.hs-input.hs-input {
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  padding-right: 40px !important; background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 8px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23626262' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.aab .hs-form .hs-error-msgs { list-style: none; margin: 8px 0 0; padding: 0; }
+.aab .hs-form .hs-error-msgs label, .aab .hs-form .hs-error-msg { font-size: 13px; font-weight: 600; color: #D92D20; }
+.aab .hs-form .hs_error_rollup { margin: 0 0 10px; }
+.aab .hs-form .hs-richtext, .aab .hs-form .legal-consent-container { margin: 0 0 16px; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+.aab .hs-form .hs_submit { margin: 8px 0 0; }
+.aab .hs-form .actions { margin: 0; padding: 0; }
+.aab .hs-form .hs-button {
+  -webkit-appearance: none; appearance: none;
+  display: block; width: 100%; margin: 0; cursor: pointer;
+  font-family: inherit; font-size: 16px; font-weight: 800; line-height: 1.2; letter-spacing: .01em;
+  color: var(--ink); background: var(--yellow); border: 0; border-radius: 10px; padding: 17px 42px;
+  box-shadow: none;
+  transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.aab .hs-form .hs-button:hover { background: #EDBA1F; transform: translateY(-1px); box-shadow: 0 8px 16px -6px rgba(16,24,40,.28); }
+.aab .hs-form .hs-button:active { transform: none; }
+.aab .hs-form .hs-button:focus-visible { outline: 3px solid rgba(47,111,232,.45); outline-offset: 2px; }
+.aab .submitted-message, .aab .hs-form .submitted-message { font-size: 16px; line-height: 1.55; color: var(--ink); text-align: center; }
+@media (max-width: 600px) {
+  .aab .aab-formcard { padding: 26px 20px; border-radius: 18px; }
+  .aab .hs-form .inputs-list { grid-template-columns: minmax(0, 1fr); }
+}
+}
+</style>
