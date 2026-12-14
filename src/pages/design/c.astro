@@ -1,37 +1,32 @@
 ---
-// Design C, "Product": a dark, product-led page. A terminal hero, a bento grid of features, and a changelog list.
-// The format of developer-tool sites; it shows the product instead of describing it.
+// Design C, "Product": a dark, product-led page, visual first. A terminal hero, a bento of product views, short copy.
 // Reviewed against Impeccable (github.com/pbakaus/impeccable): no gradient text, no eyebrow labels,
 // no hero-metric strip, monospace only for code, no endless motion, SVG icons only.
 import { Font, Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
+import Stars from '../../components/Stars.astro';
 import { markup, plain } from '../../lib/markup';
-import { sample, fmt } from './_data';
-const { hero, video, problems, solutions, faq, cta, reviews, posts } = await sample();
-const [deploy, stack, ai] = solutions.rows;
-const cms = [['wordpress', 'WordPress'], ['shopify', 'Shopify'], ['webflow', 'Webflow'], ['javascript', 'JavaScript'], ['php', 'PHP'], ['rails', 'Rails']];
+import { sample, copy, sites, reviewSites } from './_data';
+import FanOut from './_FanOut.astro';
+import TimeBars from './_TimeBars.astro';
+import AiView from './_AiView.astro';
+const { hero, video, faq, cta, reviews } = await sample();
+const cms = [['wordpress', 'WordPress'], ['shopify', 'Shopify'], ['webflow', 'Webflow'], ['javascript', 'React and JS'], ['php', 'PHP'], ['rails', 'Rails']];
 const bots = [['openai', 'ChatGPT'], ['claude', 'Claude'], ['perplexity', 'Perplexity'], ['gemini', 'Gemini'], ['copilot', 'Copilot'], ['google', 'Google']];
-// Example terminal output for the mock only. The totals follow the page copy (100+ sites, 10,000+ pages, under 60 s).
+// Example terminal output for the mock only. The totals follow the page copy (100+ sites, under 60 s).
 const term = [
-  ['<span class="p">$</span> alli deploy --rule title-tags --sites all'],
-  ['<span class="d">matched 112 client sites, 10,482 pages</span>'],
-  ['<span class="ok">✓</span> wordpress   <span class="d">48 sites</span>   <span class="ok">deployed</span>'],
-  ['<span class="ok">✓</span> shopify     <span class="d">31 sites</span>   <span class="ok">deployed</span>'],
-  ['<span class="ok">✓</span> webflow     <span class="d">19 sites</span>   <span class="ok">deployed</span>'],
-  ['<span class="ok">✓</span> custom js   <span class="d">14 sites</span>   <span class="ok">deployed</span>'],
-  ['<span class="y">●</span> pre-rendered for 50+ AI crawlers'],
-  ['<span class="d">done in</span> <span class="y">57.8s</span>'],
+  '<span class="p">$</span> alli deploy --rule title-tags --sites all',
+  '<span class="d">matched 112 client sites, 10,482 pages</span>',
+  '<span class="ok">✓</span> wordpress   <span class="d">48 sites</span>   <span class="ok">deployed</span>',
+  '<span class="ok">✓</span> shopify     <span class="d">31 sites</span>   <span class="ok">deployed</span>',
+  '<span class="ok">✓</span> webflow     <span class="d">19 sites</span>   <span class="ok">deployed</span>',
+  '<span class="ok">✓</span> custom js   <span class="d">14 sites</span>   <span class="ok">deployed</span>',
+  '<span class="d">done in</span> <span class="y">57.8s</span>',
 ];
-const short = (q: string) => (q.length > 200 ? q.slice(0, 200).replace(/\s\S*$/, '') + '…' : q);
 ---
 <Base bare wide noindex title="Design C: Product – Alli AI" description="Design sample C: the Agency solution page as a dark, product-led bento layout.">
 <Font slot="head" cssVariable="--font-mono" />
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="c-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></symbol>
-  <symbol id="c-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
-  <symbol id="c-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
-</svg>
 <div class="dc">
   <header class="topbar">
     <div class="wrap topbar__in">
@@ -44,95 +39,60 @@ const short = (q: string) => (q.length > 200 ? q.slice(0, 200).replace(/\s\S*$/,
   <section class="hero">
     <div class="wrap center">
       <h1 set:html={markup(hero.title, 'und')} />
-      <p class="lead">{hero.text}</p>
+      <p class="lead">{copy.sub}</p>
       <div class="ctas">{hero.buttons.map((b, i) => <a class:list={['btn', { 'btn--ghost': i }]} href={b.href}>{b.label}</a>)}</div>
+      <div class="rating"><Stars size={96} label="Rated 5 out of 5" /><ul>{reviewSites.map(([f, n]) => <li><img src={`/wp-content/uploads/2024/09/${f}.svg`} alt={n} height="18" loading="lazy" /></li>)}</ul></div>
     </div>
     <div class="wrap">
       <figure class="term" aria-label="Example: one command deploys a title-tag rule to every client site">
         <div class="term__bar"><span class="dots"><i></i><i></i><i></i></span><span class="mono">alli · portfolio</span></div>
-        <pre class="mono"><code>{term.map(([l], i) => <span class="line" style={`--i:${i}`} set:html={l} />)}<span class="cursor" aria-hidden="true"></span></code></pre>
+        <pre class="mono"><code>{term.map((l, i) => <span class="line" style={`--i:${i}`} set:html={l} />)}<span class="cursor" aria-hidden="true"></span></code></pre>
       </figure>
     </div>
   </section>
 
-  <section class="wrap sec problems">
-    <h2 set:html={markup(problems.title!, 'und')} />
-    <div>
-      {problems.rows.map((r) => (
-        <div class="prob">
-          <h3>{r.title}</h3>
-          <p>{r.text}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
   <section class="wrap sec">
-    <h2 class="h2--gap" set:html={markup(solutions.title!, 'und')} />
+    <h2 class="h2--gap">{copy.time}</h2>
     <div class="bento">
-      <div class="tile t-deploy">
-        <h3>{deploy.title}</h3>
-        <p>{deploy.text}</p>
-        <pre class="mono diff" aria-label="Example: a title tag before and after the rule"><code><span class="del">- &lt;title&gt;Home | North Bakery&lt;/title&gt;</span>
-<span class="add">+ &lt;title&gt;Fresh Sourdough Bread &amp; Pastries | North Bakery&lt;/title&gt;</span></code></pre>
-        <ul class="ticks">{deploy.bullets.map((b) => <li><svg><use href="#c-check" /></svg>{b}</li>)}</ul>
-      </div>
+      <div class="tile t-bars"><TimeBars /></div>
+      <div class="tile t-fan"><h3>One rule, every client site</h3><FanOut sites={sites.slice(0, 5)} rule="Title tags" label="One rule deploys to five example client sites at once" /></div>
       <div class="tile t-stack">
-        <h3>{stack.title}</h3>
+        <h3>{copy.stack[0]}</h3>
         <ul class="logos">{cms.map(([f, n]) => <li><span class="chip"><img src={`/logos/${f}.svg`} alt="" width="24" height="24" loading="lazy" /></span>{n}</li>)}</ul>
-        <ul class="ticks">{stack.bullets.map((b) => <li><svg><use href="#c-check" /></svg>{b}</li>)}</ul>
       </div>
       <div class="tile t-ai">
-        <div>
-          <h3>{ai.title}</h3>
-          <p>{ai.text}</p>
-          <ul class="ticks">{ai.bullets.map((b) => <li><svg><use href="#c-check" /></svg>{b}</li>)}</ul>
+        <div class="t-ai__head">
+          <div><h3>{copy.ai[0]}</h3><p>{copy.ai[1]}</p></div>
+          <ul class="logos logos--row" aria-label="AI crawlers">{bots.map(([f, n]) => <li><span class="chip"><img src={`/logos/${f}.svg`} alt="" width="22" height="22" loading="lazy" /></span>{n}</li>)}</ul>
         </div>
-        <ul class="logos logos--grid">{bots.map(([f, n]) => <li><span class="chip"><img src={`/logos/${f}.svg`} alt="" width="24" height="24" loading="lazy" /></span>{n}</li>)}</ul>
+        <AiView site="northbakery.example" />
       </div>
       <div class="tile t-video"><YouTube id={video.youtube} title="Alli AI for agencies" /></div>
     </div>
   </section>
 
-  <section class="sec reviews">
-    <div class="wrap"><h2 class="h2--gap">Agencies ship more with Alli AI</h2></div>
-    <div class="wrap">
-      <div class="strip" tabindex="0" role="region" aria-label="Customer reviews, scroll sideways for more">
-        {reviews.map((r) => (
-          <figure class="rev">
-            <blockquote><p class="q">“{r.title}”</p><p>{short(r.quote)}</p></blockquote>
-            <figcaption><Image src={r.image} alt="" width={32} height={32} /><span>{r.name}<em>{r.role}</em></span></figcaption>
-          </figure>
-        ))}
-      </div>
+  <section class="wrap sec">
+    <h2 class="h2--gap">{copy.proof}</h2>
+    <div class="quotes">
+      {reviews.map((r) => (
+        <figure>
+          <Stars size={80} label="5 out of 5" />
+          <blockquote>“{r.title}”</blockquote>
+          <figcaption><Image src={r.image} alt="" width={36} height={36} /><span>{r.name}<em>{r.role}</em></span></figcaption>
+        </figure>
+      ))}
     </div>
   </section>
 
   <section class="wrap sec faqsplit">
     <h2>{plain(faq.title)}</h2>
-    <div class="faq">{faq.items.map((f) => <details><summary>{f.q}<svg aria-hidden="true"><use href="#c-plus" /></svg></summary><div set:html={f.a} /></details>)}</div>
-  </section>
-
-  <section class="wrap sec">
-    <div class="row-head"><h2>Latest from Alli AI</h2><a class="link" href="/blog">All posts<svg aria-hidden="true"><use href="#c-arrow" /></svg></a></div>
-    <ol class="changelog">
-      {posts.map((p) => (
-        <li>
-          <a href={p.path}>
-            <time datetime={p.date.toISOString()}>{fmt.format(p.date)}</time>
-            <span class="t">{p.title}</span>
-            {p.image && <img src={p.image} alt="" loading="lazy" />}
-          </a>
-        </li>
-      ))}
-    </ol>
+    <div class="faq">{faq.items.map((f) => <details><summary>{f.q}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><div set:html={f.a} /></details>)}</div>
   </section>
 
   <section class="wrap sec">
     <div class="final">
       <h2 set:html={markup(cta.title, 'und')} />
-      <p class="lead">{cta.text}</p>
-      <div class="ctas">{cta.buttons.map((b) => <a class="btn btn--y" href={b.href}>{b.label}</a>)}<a class="btn btn--ghost" href="/pricing">See pricing</a></div>
+      <div class="ctas">{cta.buttons.map((b) => <a class="btn btn--y" href={b.href}>{b.label}</a>)}<a class="btn btn--ghost" href="/pricing">Start free trial</a></div>
     </div>
   </section>
   <footer class="wrap foot">© Alli AI · <a href="/design">Back to the design samples</a></footer>
@@ -142,11 +102,12 @@ const short = (q: string) => (q.length > 200 ? q.slice(0, 200).replace(/\s\S*$/,
 <style>
   .dc { --bg: #070b11; --panel: #0d141e; --panel-2: #121b27; --line: #1d2836; --text: #e7ebf0; --mute: #93a1b2; --blue: #5aa9ff; --yellow: #ffce00; --green: #4ade9a; --red: #ff8a8a;
     --mono: var(--font-mono), ui-monospace, Menlo, monospace; --ease: cubic-bezier(0.16, 1, 0.3, 1);
-    background: var(--bg); color: var(--text); overflow-x: clip; color-scheme: dark; caret-color: var(--yellow); font-variant-numeric: tabular-nums; }
+    background: var(--bg); color: var(--text); overflow-x: clip; color-scheme: dark;
+    --v-panel: #0a1018; --v-soft: #172231; --v-line: #223042; --v-text: #e7ebf0; --v-mute: #93a1b2; --v-accent: #5aa9ff; --v-on-accent: #070b11;
+    --v-ok: #4ade9a; --v-on-ok: #052e1a; --v-ok-soft: rgb(74 222 154 / 0.14); --v-ok-text: #6ee7b0; --v-bad: #ff8a5c; --v-bad-soft: rgb(255 138 92 / 0.14); --v-bad-text: #ffb08f; caret-color: var(--yellow); font-variant-numeric: tabular-nums; }
   .dc ::selection { background: var(--yellow); color: #070b11; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
   .mono { font-family: var(--mono); }
-  svg { width: 1em; height: 1em; flex: none; }
 
   .topbar { position: sticky; top: 0; z-index: 10; background: rgb(7 11 17 / 0.82); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
   .topbar__in { display: flex; align-items: center; gap: 32px; height: 60px; }
@@ -156,7 +117,7 @@ const short = (q: string) => (q.length > 200 ? q.slice(0, 200).replace(/\s\S*$/,
   .topbar nav a:hover { color: #fff; background: var(--panel); }
   .topbar nav a[aria-current] { color: #fff; }
   @media (max-width: 767px) { .topbar nav { display: none; } .topbar .btn { margin-left: auto; } }
-  .dc a:focus-visible, .dc summary:focus-visible, .strip:focus-visible, .dc :global(yt-facade button:focus-visible) { outline: 2px solid var(--yellow); outline-offset: 3px; }
+  .dc a:focus-visible, .dc summary:focus-visible, .dc :global(yt-facade button:focus-visible) { outline: 2px solid var(--yellow); outline-offset: 3px; }
 
   .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 10px; background: #fff; color: #070b11; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform 0.15s var(--ease), background-color 0.15s ease; }
   .btn:hover { background: #dfe6ee; } .btn:active { transform: scale(0.97); }
@@ -189,61 +150,45 @@ const short = (q: string) => (q.length > 200 ? q.slice(0, 200).replace(/\s\S*$/,
   .sec { padding-top: 128px; }
   @media (max-width: 767px) { .sec { padding-top: 88px; } }
 
-  .problems { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; }
-  @media (max-width: 1024px) { .problems { grid-template-columns: 1fr; gap: 32px; } }
-  .prob { padding: 28px 0; border-top: 1px solid var(--line); }
-  .prob:first-child { border-top: 0; padding-top: 0; }
-  .prob p { color: var(--mute); margin: 0; line-height: 1.65; max-width: 62ch; }
-
-  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
   .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 32px; overflow: hidden; }
-  .tile > p, .tile > div > p { color: var(--mute); margin: 0 0 20px; line-height: 1.6; }
-  .t-deploy { grid-column: span 4; }
-  .t-stack { grid-column: span 2; }
-  .t-ai { grid-column: span 6; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .t-bars { grid-column: span 6; padding: clamp(24px, 4vw, 48px); }
+  .t-fan { grid-column: span 3; }
+  .t-stack { grid-column: span 3; }
+  .t-ai { grid-column: span 6; display: grid; gap: 28px; }
+  .t-ai__head { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+  .t-ai__head p { color: var(--mute); margin: 0; line-height: 1.6; max-width: 46ch; }
   .t-video { grid-column: span 6; padding: 0; }
-  @media (max-width: 1024px) { .t-deploy, .t-stack { grid-column: span 6; } .t-ai { grid-template-columns: 1fr; } }
-  .diff { margin: 0 0 24px; padding: 16px 18px; border-radius: 10px; background: #070b11; border: 1px solid var(--line); font-size: 13px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .del { color: var(--red); } .add { color: var(--green); }
-  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15px; }
-  .ticks li { display: flex; gap: 10px; align-items: baseline; }
-  .ticks svg { color: var(--green); transform: translateY(0.15em); }
+  @media (max-width: 1024px) { .t-fan, .t-stack { grid-column: span 6; } .t-ai__head { grid-template-columns: 1fr; } }
+  .tile h3 { margin-bottom: 20px; }
   .logos { list-style: none; margin: 20px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; }
+  .logos--row { margin: 0; grid-template-columns: repeat(6, auto); gap: 8px 14px; }
+  .logos--row .chip { width: 44px; height: 44px; }
+  @media (max-width: 600px) { .logos--row { grid-template-columns: repeat(3, 1fr); } }
   .logos li { display: grid; justify-items: center; gap: 8px; font-size: 13px; color: var(--mute); }
-  .logos--grid { margin: 0; }
   .chip { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 12px; background: #fff; }
 
-  .strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 360px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; scrollbar-color: #2c3a4c transparent; border-radius: 16px; }
-  .rev { margin: 0; scroll-snap-align: start; padding: 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); display: grid; gap: 20px; align-content: space-between; }
-  .rev blockquote { margin: 0; }
-  .rev .q { font-size: 1.15rem; font-weight: 600; color: #fff; line-height: 1.35; margin: 0 0 10px; }
-  .rev p { color: var(--mute); margin: 0; font-size: 15px; line-height: 1.55; }
-  .rev figcaption { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-  .rev img { border-radius: 50%; } .rev span { display: grid; } .rev em { font-style: normal; color: var(--mute); font-size: 13px; }
-
+  .rating { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 20px; margin-top: 28px; }
+  .rating ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; align-items: center; }
+  .rating ul img { height: 18px; width: auto; display: block; filter: brightness(0) invert(1); opacity: 0.8; }
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 1024px) { .quotes { grid-template-columns: 1fr; } }
+  .quotes figure { margin: 0; padding: 28px; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); display: grid; gap: 20px; align-content: space-between; }
+  .quotes blockquote { margin: 0; font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; color: #fff; }
+  .quotes figcaption { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .quotes figcaption img { border-radius: 50%; } .quotes figcaption span { display: grid; } .quotes em { font-style: normal; color: var(--mute); font-size: 13px; }
   .faqsplit { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; }
   @media (max-width: 1024px) { .faqsplit { grid-template-columns: 1fr; gap: 32px; } }
   .faq details { border-top: 1px solid var(--line); } .faq details:last-child { border-bottom: 1px solid var(--line); }
   .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 0; font-weight: 500; font-size: 1.05rem; color: #fff; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary svg { width: 20px; height: 20px; color: var(--mute); transition: transform 0.25s var(--ease); }
+  .faq summary svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--mute); stroke-width: 2; stroke-linecap: round; transition: transform 0.25s var(--ease); }
   .faq details[open] summary svg { transform: rotate(45deg); }
   .faq div { color: var(--mute); padding-bottom: 20px; max-width: 65ch; }
   .faq div :global(a) { color: var(--blue); text-underline-offset: 3px; }
 
-  .row-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
-  .link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--blue); text-decoration: none; font-weight: 500; }
-  .link:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .changelog { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .changelog a { display: grid; grid-template-columns: 140px 1fr 160px; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
-  .changelog a:hover .t { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-  .changelog time { font-size: 14px; color: var(--mute); }
-  .changelog .t { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; }
-  .changelog img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
-  @media (max-width: 700px) { .changelog a { grid-template-columns: 1fr; gap: 8px; } .changelog img { display: none; } }
-
   .final { text-align: center; display: grid; justify-items: center; padding: clamp(48px, 8vw, 96px) 24px; border-radius: 24px; border: 1px solid var(--line); background: radial-gradient(60% 80% at 50% 100%, rgb(255 206 0 / 0.14), transparent 70%), var(--panel); }
-  .final h2 { margin-bottom: 20px; max-width: 20ch; }
+  .final h2 { margin-bottom: 32px; max-width: 20ch; }
   .final .ctas { justify-content: center; }
   .foot { padding-top: 48px; padding-bottom: 48px; font-size: 13px; color: var(--mute); } .foot a { color: inherit; text-underline-offset: 3px; }
 

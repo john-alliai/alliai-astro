@@ -1,0 +1,47 @@
+---
+// Visual: one rule fans out to every client site. Colors come from the page (--v-* custom properties).
+interface Props { sites: string[]; rule: string; label: string }
+const { sites, rule, label } = Astro.props;
+const ys = sites.map((_, i) => ((i + 0.5) / sites.length) * 100);
+---
+<figure class="fan" aria-label={label}>
+  <div class="rule">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></svg>
+    <b>1 rule</b>
+    <span>{rule}</span>
+  </div>
+  <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    {ys.map((y, i) => <path d={`M0 50 C 55 50, 45 ${y}, 100 ${y}`} pathLength="1" style={`--i:${i}`} />)}
+  </svg>
+  <ul>
+    {sites.map((s, i) => (
+      <li style={`--i:${i}`}>
+        <span class="fav" aria-hidden="true">{s[0].toUpperCase()}</span>
+        <span class="name">{s}</span>
+        <svg class="ok" viewBox="0 0 24 24" aria-label="Deployed"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+      </li>
+    ))}
+  </ul>
+</figure>
+
+<style>
+  .fan { margin: 0; display: grid; grid-template-columns: auto minmax(32px, 1fr) minmax(0, 1.5fr); align-items: stretch; --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+  .rule { align-self: center; display: grid; justify-items: center; gap: 4px; padding: 20px 18px; border-radius: 16px; background: var(--v-accent); color: var(--v-on-accent); text-align: center; box-shadow: 0 12px 28px -12px var(--v-accent); }
+  .rule svg { width: 26px; height: 26px; fill: currentColor; }
+  .rule b { font-size: 1.25rem; letter-spacing: -0.02em; }
+  .rule span { font-size: 12px; opacity: 0.85; max-width: 10ch; line-height: 1.3; }
+  .lines { width: 100%; height: 100%; overflow: visible; }
+  .lines path { fill: none; stroke: var(--v-accent); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.55;
+    animation: draw 0.9s var(--ease) forwards; animation-delay: calc(var(--i) * 90ms + 200ms); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; }
+  li { display: flex; align-items: center; gap: 10px; padding: 5px 0; min-width: 0; }
+  li > * { flex: none; }
+  .fav { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; background: var(--v-soft); color: var(--v-text); font-weight: 700; font-size: 13px; border: 1px solid var(--v-line); }
+  .name { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; color: var(--v-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ok { width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: var(--v-ok); fill: none; stroke: var(--v-on-ok); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+    animation: pop 0.45s var(--ease) both; animation-delay: calc(var(--i) * 90ms + 800ms); }
+  @keyframes pop { from { opacity: 0; transform: scale(0.4); } }
+  @media (max-width: 480px) { .fan { grid-template-columns: auto 28px minmax(0, 1fr); } .rule { padding: 14px 10px; } .rule span, .fav { display: none; } .name { font-size: 13px; } }
+  @media (prefers-reduced-motion: reduce) { .lines path { animation: none; stroke-dashoffset: 0; } .ok { animation: none; } }
+</style>

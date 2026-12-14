@@ -1,0 +1,43 @@
+---
+// Visual: what an AI crawler gets from a JavaScript site, before and after Alli AI.
+interface Props { site: string }
+const { site } = Astro.props;
+---
+<div class="ai" role="img" aria-label={`Before: an AI crawler sees a blank page on ${site}. With Alli AI: it reads the full page, with title, schema, and content.`}>
+  <div class="win before">
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>{site}</span><span class="tag bad">Blank to AI</span></div>
+    <div class="body empty"><code>&lt;div id="root"&gt;&lt;/div&gt;</code></div>
+  </div>
+  <div class="win after">
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>{site}</span><span class="tag good">Full HTML</span></div>
+    <div class="body">
+      <i class="l l--h"></i><i class="l"></i><i class="l l--s"></i>
+      <div class="card"><i class="img"></i><div><i class="l"></i><i class="l l--s"></i></div></div>
+      <div class="chips"><span>Title</span><span>Schema</span><span>Meta</span><span>Links</span></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ai { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .ai { grid-template-columns: 1fr; } }
+  .win { border: 1px solid var(--v-line); border-radius: 14px; background: var(--v-panel); overflow: hidden; }
+  .before { opacity: 0.85; }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--v-line); font-size: 12px; color: var(--v-mute); }
+  .bar > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dots { display: flex; gap: 5px; } .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--v-line); }
+  .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .bad { background: var(--v-bad-soft); color: var(--v-bad-text); }
+  .good { background: var(--v-ok-soft); color: var(--v-ok-text); }
+  .body { padding: 20px; display: grid; gap: 10px; min-height: 220px; align-content: start; }
+  .empty { place-content: center; background: repeating-linear-gradient(135deg, transparent 0 10px, var(--v-soft) 10px 11px); }
+  .empty code { font-size: 13px; color: var(--v-mute); padding: 6px 10px; border-radius: 6px; background: var(--v-panel); border: 1px dashed var(--v-line); }
+  .l { display: block; height: 9px; border-radius: 5px; background: var(--v-soft); width: 85%; }
+  .l--h { height: 16px; width: 60%; background: var(--v-text); opacity: 0.85; }
+  .l--s { width: 55%; }
+  .card { background: none; box-shadow: none; display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; padding: 10px; border-radius: 10px; border: 1px solid var(--v-line); }
+  .card > div { display: grid; gap: 8px; }
+  .img { display: block; height: 48px; border-radius: 8px; background: linear-gradient(135deg, var(--v-accent), var(--v-ok)); opacity: 0.8; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chips span { font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: var(--v-ok-soft); color: var(--v-ok-text); }
+</style>

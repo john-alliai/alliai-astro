@@ -1,0 +1,38 @@
+---
+// Visual: the time one fix costs by hand versus with one rule. Numbers from the Agency page copy.
+// The bars grow as they scroll into view (scroll-driven animation); browsers without it show them complete.
+---
+<figure class="bars" aria-label="Manual work: 60+ hours a month. With Alli AI: under 60 seconds per rule.">
+  <div class="row manual">
+    <p class="who"><b>By hand</b><span>2–5 min per page, site by site</span></p>
+    <div class="track"><i></i></div>
+    <p class="val">60+ h<span>every month</span></p>
+  </div>
+  <div class="row alli">
+    <p class="who"><b>With Alli AI</b><span>One rule for every client site</span></p>
+    <div class="track"><i></i></div>
+    <p class="val">&lt;60 s<span>per rule</span></p>
+  </div>
+</figure>
+
+<style>
+  .bars { margin: 0; display: grid; gap: 28px; }
+  .row { display: grid; grid-template-columns: 190px 1fr 120px; gap: 24px; align-items: center; }
+  @media (max-width: 767px) { .row { grid-template-columns: 1fr auto; gap: 10px 16px; } .track { grid-column: 1 / -1; grid-row: 2; } }
+  .who { margin: 0; display: grid; gap: 2px; }
+  .who b { font-size: 1.05rem; color: var(--v-text); }
+  .who span { font-size: 13px; color: var(--v-mute); }
+  .track { height: 44px; border-radius: 10px; background: var(--v-soft); overflow: hidden; }
+  .track i { display: block; height: 100%; border-radius: 10px; transform-origin: left; }
+  .manual i { width: 100%; background: repeating-linear-gradient(90deg, var(--v-bad) 0 10px, color-mix(in srgb, var(--v-bad) 75%, transparent) 10px 12px); }
+  .alli i { width: 12px; background: var(--v-ok); }
+  .val { margin: 0; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--v-text); text-align: right; }
+  .val span { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--v-mute); margin-top: 4px; }
+  .alli .val { color: var(--v-ok-text); }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .manual i { animation: grow linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+    }
+  }
+  @keyframes grow { from { transform: scaleX(0.02); } }
+</style>
