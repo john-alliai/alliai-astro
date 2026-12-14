@@ -1,22 +1,19 @@
 ---
-// Index of the three design samples. Each renders the same Agency page content (see _data.ts).
+// Index of the design samples. Each renders the same Agency page content (see _data.ts).
 import Base from '../../layouts/Base.astro';
 const samples = [
   { href: '/design/a', name: 'A. Evolve', format: 'Landing page', bg: '#fff', fg: '#060606', accent: '#ffce00',
     idea: 'Carry the new homepage to every page. Left-aligned type, pill labels, the yellow marker, and product UI drawn in HTML instead of cartoon illustrations.',
     fits: 'Lowest risk. The homepage already sets the look, so the whole site becomes one system.' },
-  { href: '/design/b', name: 'B. Editorial', format: 'Long-read', bg: '#fbf8f2', fg: '#14110f', accent: '#14110f',
-    idea: 'Treat each page as an article. Serif display type, numbered chapters, a sticky table of contents, pull quotes, and a text-first blog index.',
-    fits: 'Built for content. The same layout carries the blog, guides, and case studies, where most search traffic lands.' },
   { href: '/design/c', name: 'C. Product', format: 'Bento grid', bg: '#05080d', fg: '#e7ebf0', accent: '#3b9bff',
     idea: 'Dark and product-led, like developer tools. A terminal hero, a numbers strip, a bento grid of features, and a review marquee.',
     fits: 'Shows the product instead of describing it. Strongest for technical buyers. The biggest change from the current brand.' },
 ];
 ---
-<Base wide noindex title="Design samples – Alli AI" description="Three design directions for the Alli AI website, shown on the Agency solution page.">
+<Base wide noindex title="Design samples – Alli AI" description="Two design directions for the Alli AI website, shown on the Agency solution page.">
   <section class="wrap intro">
     <p class="eyebrow">Design samples · internal</p>
-    <h1>Three directions for the new site</h1>
+    <h1>Two directions for the new site</h1>
     <p>Every sample uses the same content: the <a href="/agency-seo-tool">Agency solution page</a>, six reviews, and the three newest posts. Only the design changes. The pages are hidden from search engines.</p>
   </section>
   <section class="wrap grid">
@@ -37,7 +34,7 @@ const samples = [
   .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -0.03em; margin: 8px 0 20px; color: var(--ink); }
   .intro p { font-size: 1.1rem; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-bottom: 96px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding-bottom: 96px; }
   @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; } }
   .card { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 24px; border: 1px solid var(--line); border-radius: 20px; color: var(--text); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
   .card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgb(16 24 40 / 0.25); }

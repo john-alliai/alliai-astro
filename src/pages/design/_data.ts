@@ -1,4 +1,4 @@
-// The content that all three design samples render: the live Agency page (/agency-seo-tool),
+// The content that the design samples render: the live Agency page (/agency-seo-tool),
 // 6 reviews, and the 3 newest posts. Same words everywhere, so only the design differs.
 // ponytail: sample pages for a design decision. Delete src/pages/design/ when a direction is chosen.
 import { getCollection, getEntry } from 'astro:content';

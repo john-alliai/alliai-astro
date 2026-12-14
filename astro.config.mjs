@@ -21,7 +21,6 @@ export default defineConfig({
   fonts: [
     { provider: fontProviders.google(), name: 'Inter', cssVariable: '--font-inter', weights: ['400 800'], styles: ['normal', 'italic'], subsets: ['latin'], fallbacks: ['sans-serif'] },
     // Design samples (/design/*) only. A page downloads a font only if it renders its <Font> tag.
-    { provider: fontProviders.google(), name: 'Instrument Serif', cssVariable: '--font-serif', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'], fallbacks: ['serif'] },
     { provider: fontProviders.google(), name: 'JetBrains Mono', cssVariable: '--font-mono', weights: ['400 600'], styles: ['normal'], subsets: ['latin'], fallbacks: ['monospace'] },
   ],
   // /design/* are internal design samples (noindex).

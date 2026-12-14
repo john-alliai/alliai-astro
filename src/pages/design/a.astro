@@ -1,6 +1,8 @@
 ---
 // Design A, "Evolve": the homepage design system on a solution page.
-// Left-aligned type, pill eyebrows, the yellow marker underline, and product UI drawn in HTML instead of cartoon illustrations.
+// Left-aligned type, the yellow marker underline, and product UI drawn in HTML instead of cartoon illustrations.
+// Reviewed against Impeccable (github.com/pbakaus/impeccable): no eyebrow labels, no section numbers,
+// no equal card grid, SVG icons only, AA contrast, one authored motion moment (the hero deploy).
 import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
 import CrawlerWall from '../../components/alli/CrawlerWall.astro';
@@ -9,15 +11,30 @@ import { markup, plain } from '../../lib/markup';
 import { sample, fmt } from './_data';
 import '../../styles/home.css';
 const { hero, video, problems, solutions, faq, cta, reviews, posts } = await sample();
-// Example client domains (reserved .example TLD), for the UI mock only.
-const sites = ['northbakery.example', 'lakeside-dental.example', 'urbanloft.example', 'greenleaf-hvac.example', 'mesa-realty.example'];
+const [deploy, stack, ai] = solutions.rows;
+const [featured, ...more] = posts;
+// Example output for the UI mocks only (reserved .example domains).
+const sites = [
+  ['northbakery.example/menu', 'Fresh Sourdough Bread & Pastries | North Bakery'],
+  ['lakeside-dental.example/implants', 'Dental Implants and Same-Week Consults | Lakeside Dental'],
+  ['urbanloft.example/lofts', 'Loft Apartments for Rent Downtown | Urban Loft'],
+  ['greenleaf-hvac.example/repair', '24/7 AC and Furnace Repair | Greenleaf HVAC'],
+];
+const cms = [['wordpress', 'WordPress'], ['shopify', 'Shopify'], ['webflow', 'Webflow'], ['javascript', 'JavaScript apps'], ['php', 'PHP'], ['rails', 'Ruby on Rails']];
+const bots = [['openai', 'GPTBot', 'ChatGPT'], ['claude', 'ClaudeBot', 'Claude'], ['perplexity', 'PerplexityBot', 'Perplexity'], ['gemini', 'Google-Extended', 'Gemini']];
+const short = (q: string) => (q.length > 220 ? q.slice(0, 220).replace(/\s\S*$/, '') + '…' : q);
 ---
 <Base bare wide noindex title="Design A: Evolve – Alli AI" description="Design sample A: the homepage design system applied to the Agency solution page.">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="a-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+  <symbol id="a-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+  <symbol id="a-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+</svg>
 <div class="da">
-  <header class="nav">
-    <div class="wrap nav__in">
+  <header class="topbar">
+    <div class="wrap topbar__in">
       <a href="/design"><img src="/wp-content/uploads/2022/08/Alli-AI-logo.svg" alt="Alli AI" width="100" height="32" /></a>
-      <nav aria-label="Main"><a href="/features">Features</a><a href="/agency-seo-tool">Solutions</a><a href="/pricing">Pricing</a><a href="/blog">Updates</a></nav>
+      <nav aria-label="Main"><a href="/features">Features</a><a href="/agency-seo-tool" aria-current="page">Solutions</a><a href="/pricing">Pricing</a><a href="/blog">Updates</a></nav>
       <a class="btn btn--dark" href="/pricing">Start free trial</a>
     </div>
   </header>
@@ -25,20 +42,22 @@ const sites = ['northbakery.example', 'lakeside-dental.example', 'urbanloft.exam
   <section class="hero">
     <div class="wrap hero__grid">
       <div>
-        <span class="tag"><i class="dot"></i>{hero.badge?.text}</span>
         <h1 set:html={markup(hero.title, 'und')} />
         <p class="lead">{hero.text}</p>
         <div class="ctas">{hero.buttons.map((b, i) => <a class:list={['btn', i ? 'btn--ghost' : 'btn--blue']} href={b.href}>{b.label}</a>)}</div>
       </div>
-      <figure class="ui" aria-label="Example: one rule deployed to five client sites">
-        <div class="ui__bar"><span class="dots"><i></i><i></i><i></i></span><span class="ui__url">app.alliai.com / rules / title-tags</span><span class="pill pill--live">Live</span></div>
-        <div class="ui__body">
-          <p class="ui__label">Rule: rewrite title tags for local intent</p>
-          <ul class="sites">
-            {sites.map((s, i) => <li style={`--i:${i}`}><span>{s}</span><span class="meter"><i></i></span><span class="pill">Deployed</span></li>)}
-          </ul>
-          <p class="ui__foot"><b>10,000+</b> pages updated · <b>58 s</b></p>
-        </div>
+      <figure class="ui" aria-label="Example: one title-tag rule deployed to four client sites">
+        <div class="ui__bar"><span class="dots"><i></i><i></i><i></i></span><span class="ui__url">Rule · Title tags for local intent</span><span class="pill pill--live">Live</span></div>
+        <ol class="log">
+          {sites.map(([url, title], i) => (
+            <li style={`--i:${i}`}>
+              <span class="log__url">{url}</span>
+              <span class="log__title">{title}</span>
+              <span class="pill"><svg><use href="#a-check" /></svg>Deployed</span>
+            </li>
+          ))}
+        </ol>
+        <figcaption>One rule, every client site. Deployed in under 60 seconds.</figcaption>
       </figure>
     </div>
   </section>
@@ -48,49 +67,78 @@ const sites = ['northbakery.example', 'lakeside-dental.example', 'urbanloft.exam
   </div>
 
   <section class="sec">
-    <div class="wrap">
-      <div class="head"><span class="tag"><i class="dot dot--orange"></i>The problem</span><h2 set:html={markup(problems.title!, 'und')} /></div>
-      <ol class="cards">
-        {problems.rows.map((r, i) => (
-          <li class="card">
-            <span class="num">0{i + 1}</span>
-            <p class="kicker">{r.badge?.text}</p>
+    <div class="wrap problems">
+      <h2 set:html={markup(problems.title!, 'und')} />
+      <div class="plist">
+        {problems.rows.map((r) => (
+          <div class="prob">
             <h3>{r.title}</h3>
-            <p>{r.text}</p>
-            <ul class="x">{r.bullets.map((b) => <li>{b}</li>)}</ul>
-          </li>
+            <div>
+              <p>{r.text}</p>
+              <ul>{r.bullets.map((b) => <li>{b}</li>)}</ul>
+            </div>
+          </div>
         ))}
-      </ol>
+      </div>
     </div>
   </section>
 
   <section class="sec sec--soft">
     <div class="wrap">
-      <div class="head"><span class="tag"><i class="dot"></i>The platform</span><h2 set:html={markup(solutions.title!, 'und')} /></div>
-      {solutions.rows.map((r, i) => (
-        <div class:list={['row', { 'row--rev': i % 2 }]}>
-          <div>
-            <p class="kicker kicker--blue">{r.badge?.text}</p>
-            <h3 class="h3">{r.title}</h3>
-            <p class="lead lead--sm">{r.text}</p>
-          </div>
-          <div class="ui ui--sm" aria-hidden="true">
-            <div class="ui__bar"><span class="dots"><i></i><i></i><i></i></span><span class="ui__url">{r.badge?.text}</span></div>
-            <ul class="checks">{r.bullets.map((b) => <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg>{b}<span class="pill">On</span></li>)}</ul>
-          </div>
+      <h2 class="h2--gap" set:html={markup(solutions.title!, 'und')} />
+
+      <div class="row">
+        <div class="copy">
+          <h3 class="h3">{deploy.title}</h3>
+          <p class="lead lead--sm">{deploy.text}</p>
+          <ul class="ticks">{deploy.bullets.map((b) => <li><svg><use href="#a-check" /></svg>{b}</li>)}</ul>
         </div>
-      ))}
+        <figure class="ui" aria-label="Example: a rule that writes title tags for every product page">
+          <div class="ui__bar"><span class="dots"><i></i><i></i><i></i></span><span class="ui__url">New rule</span></div>
+          <dl class="rule">
+            <div><dt>Pages</dt><dd><code>Product pages</code> on <code>All client sites</code></dd></div>
+            <div><dt>Write</dt><dd><code>&lt;title&gt;</code> = <code>{'{product}'} | {'{brand}'}</code></dd></div>
+            <div><dt>Result</dt><dd><b>10,000+</b> pages updated across the portfolio</dd></div>
+          </dl>
+        </figure>
+      </div>
+
+      <div class="row row--rev">
+        <div class="copy">
+          <h3 class="h3">{stack.title}</h3>
+          <p class="lead lead--sm">{stack.text}</p>
+          <ul class="ticks">{stack.bullets.map((b) => <li><svg><use href="#a-check" /></svg>{b}</li>)}</ul>
+        </div>
+        <ul class="ui cms" aria-label="Platforms that work the same way">
+          {cms.map(([f, n]) => <li><img src={`/logos/${f}.svg`} alt="" width="32" height="32" loading="lazy" />{n}</li>)}
+        </ul>
+      </div>
+
+      <div class="row">
+        <div class="copy">
+          <h3 class="h3">{ai.title}</h3>
+          <p class="lead lead--sm">{ai.text}</p>
+          <ul class="ticks">{ai.bullets.map((b) => <li><svg><use href="#a-check" /></svg>{b}</li>)}</ul>
+        </div>
+        <figure class="ui" aria-label="Example: AI crawlers that read the full page">
+          <div class="ui__bar"><span class="dots"><i></i><i></i><i></i></span><span class="ui__url">Crawler access · northbakery.example</span></div>
+          <ul class="bots">
+            {bots.map(([f, bot, n]) => <li><img src={`/logos/${f}.svg`} alt="" width="24" height="24" loading="lazy" /><span><b>{bot}</b>{n}</span><span class="pill"><svg><use href="#a-check" /></svg>Reads full HTML</span></li>)}
+          </ul>
+        </figure>
+      </div>
+
       <div class="video"><YouTube id={video.youtube} title="Alli AI for agencies" /></div>
     </div>
   </section>
 
   <section class="sec sec--dark">
     <div class="wrap">
-      <div class="head"><span class="tag tag--dark"><i class="dot dot--yellow"></i>Reviews</span><h2>Agencies run their clients on Alli AI</h2></div>
+      <h2 class="h2--gap">Agencies run their clients on Alli AI</h2>
       <div class="reviews">
         {reviews.map((r) => (
           <figure>
-            <blockquote><p class="q">“{r.title}”</p><p>{r.quote.length > 220 ? r.quote.slice(0, 220).replace(/\s\S*$/, '') + '…' : r.quote}</p></blockquote>
+            <blockquote><p class="q">“{r.title}”</p><p>{short(r.quote)}</p></blockquote>
             <figcaption><Image src={r.image} alt="" width={40} height={40} /><span><b>{r.name}</b>{r.role}</span></figcaption>
           </figure>
         ))}
@@ -100,22 +148,28 @@ const sites = ['northbakery.example', 'lakeside-dental.example', 'urbanloft.exam
 
   <section class="sec">
     <div class="wrap faqgrid">
-      <div class="head"><span class="tag"><i class="dot"></i>FAQ</span><h2>{plain(faq.title)}</h2><p class="muted">{faq.text}</p></div>
-      <div class="faq">{faq.items.map((f) => <details><summary>{f.q}</summary><div set:html={f.a} /></details>)}</div>
+      <div class="faqhead"><h2>{plain(faq.title)}</h2><p class="muted">{faq.text}</p></div>
+      <div class="faq">{faq.items.map((f) => <details><summary>{f.q}<svg aria-hidden="true"><use href="#a-plus" /></svg></summary><div set:html={f.a} /></details>)}</div>
     </div>
   </section>
 
   <section class="sec sec--soft">
     <div class="wrap">
-      <div class="head head--row"><h2>From the blog</h2><a class="link" href="/blog">All updates →</a></div>
+      <div class="head--row"><h2>From the blog</h2><a class="link" href="/blog">All updates<svg aria-hidden="true"><use href="#a-arrow" /></svg></a></div>
       <div class="posts">
-        {posts.map((p) => (
-          <a class="post" href={p.path}>
-            {p.image && <img src={p.image} alt="" loading="lazy" />}
-            <time datetime={p.date.toISOString()}>{fmt.format(p.date)}</time>
-            <h3>{p.title}</h3>
-          </a>
-        ))}
+        <a class="post post--big" href={featured.path}>
+          {featured.image && <img src={featured.image} alt="" loading="lazy" />}
+          <time datetime={featured.date.toISOString()}>{fmt.format(featured.date)}</time>
+          <h3>{featured.title}</h3>
+        </a>
+        <div class="posts__side">
+          {more.map((p) => (
+            <a class="post post--row" href={p.path}>
+              {p.image && <img src={p.image} alt="" loading="lazy" />}
+              <span><time datetime={p.date.toISOString()}>{fmt.format(p.date)}</time><h3>{p.title}</h3></span>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -123,7 +177,6 @@ const sites = ['northbakery.example', 'lakeside-dental.example', 'urbanloft.exam
   <section class="sec">
     <div class="wrap">
       <div class="final">
-        <span class="tag tag--dark"><i class="dot dot--yellow"></i>{cta.badge?.text}</span>
         <h2 set:html={markup(cta.title, 'und')} />
         <p>{cta.text}</p>
         <div class="ctas">{cta.buttons.map((b) => <a class="btn btn--yellow" href={b.href}>{b.label}</a>)}<a class="btn btn--line" href="/pricing">See pricing</a></div>
@@ -136,118 +189,147 @@ const sites = ['northbakery.example', 'lakeside-dental.example', 'urbanloft.exam
 </Base>
 
 <style>
-  .da { --ink: #060606; --mute: #5b6470; --line: #e8eaee; --blue: #047bf8; --yellow: #ffce00; --soft: #f6f7f9; --navy: #001426; color: var(--ink); background: #fff; overflow-x: clip; }
+  .da { --ink: #060606; --mute: #5b6470; --line: #e6e8ec; --blue: #0366d6; --blue-hover: #0255b3; --yellow: #ffce00; --soft: #f6f7f9; --navy: #001426; --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    color: var(--ink); background: #fff; overflow-x: clip; caret-color: var(--blue); font-variant-numeric: tabular-nums; }
+  .da ::selection { background: var(--yellow); color: var(--ink); }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  .nav { position: sticky; top: 0; z-index: 10; background: rgb(255 255 255 / 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-  .nav__in { display: flex; align-items: center; gap: 32px; height: 64px; }
-  .nav nav { display: flex; gap: 24px; margin-left: auto; }
-  .nav nav a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
-  .nav nav a:hover { color: var(--blue); }
-  @media (max-width: 767px) { .nav nav { display: none; } .nav .btn { margin-left: auto; } }
+  svg { width: 1em; height: 1em; flex: none; }
 
-  .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
-  .tag--dark { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.14); color: #fff; }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
-  .dot--orange { background: #f79009; } .dot--yellow { background: var(--yellow); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s ease, background-color .15s ease; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: rgb(255 255 255 / 0.9); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+  .topbar__in { display: flex; align-items: center; gap: 32px; height: 64px; }
+  .topbar nav { display: flex; gap: 8px; margin-left: auto; }
+  .topbar nav a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 12px; border-radius: 8px; }
+  .topbar nav a:hover { background: var(--soft); }
+  .topbar nav a[aria-current] { color: var(--blue); }
+  @media (max-width: 767px) { .topbar nav { display: none; } .topbar .btn { margin-left: auto; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform 0.15s var(--ease), background-color 0.15s ease; }
   .btn:active { transform: scale(0.97); }
-  .btn--blue { background: var(--blue); color: #fff; } .btn--blue:hover { background: #0366d6; }
-  .btn--dark { background: var(--ink); color: #fff; min-height: 40px; font-size: 14px; }
-  .btn--ghost { background: #eef0f3; color: var(--ink); } .btn--ghost:hover { background: #e3e6ea; }
-  .btn--yellow { background: var(--yellow); color: var(--ink); } .btn--yellow:hover { background: #f5c400; }
-  .btn--line { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); }
-  .btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .btn--blue { background: var(--blue); color: #fff; } .btn--blue:hover { background: var(--blue-hover); }
+  .btn--dark { background: var(--ink); color: #fff; min-height: 44px; font-size: 14px; } .btn--dark:hover { background: #2a2f36; }
+  .btn--ghost { background: #eef0f3; color: var(--ink); } .btn--ghost:hover { background: #e2e5e9; }
+  .btn--yellow { background: var(--yellow); color: var(--ink); } .btn--yellow:hover { background: #f2c200; }
+  .btn--line { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); } .btn--line:hover { background: rgb(255 255 255 / 0.08); }
+  .da a:focus-visible, .da summary:focus-visible, .da :global(yt-facade button:focus-visible) { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .sec--dark a:focus-visible, .final a:focus-visible { outline-color: var(--yellow); }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 
-  h1, h2, h3 { margin: 0; color: inherit; letter-spacing: -0.03em; text-wrap: balance; }
-  h1 { font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: 700; line-height: 1.03; margin: 28px 0 24px; }
-  h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 700; line-height: 1.08; }
-  :global(.da .hl), :global(.da .und) { background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 88% / 100% 0.32em; }
-  .lead { font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--mute); max-width: 52ch; margin: 0 0 36px; line-height: 1.55; }
-  .lead--sm { font-size: 1.05rem; margin: 0; }
+  h1, h2, h3 { margin: 0; color: inherit; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: 700; line-height: 1.03; letter-spacing: -0.035em; margin: 0 0 24px; }
+  h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
+  .h2--gap { margin-bottom: 56px; max-width: 18ch; }
+  :global(.da .hl), :global(.da .und) { background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 88% / 100% 0.3em; }
+  .lead { font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--mute); max-width: 52ch; margin: 0 0 36px; line-height: 1.55; text-wrap: pretty; }
+  .lead--sm { font-size: 1.05rem; margin: 0 0 20px; }
   .muted { color: var(--mute); }
 
-  .hero { padding: 72px 0 56px; background: radial-gradient(60% 60% at 85% 20%, #fff6d4 0%, transparent 70%); }
+  .hero { padding: 88px 0 64px; background: radial-gradient(60% 60% at 85% 20%, #fff6d4 0%, transparent 70%); }
   .hero__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
-  @media (max-width: 1024px) { .hero__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 1024px) { .hero__grid { grid-template-columns: 1fr; } .hero { padding-top: 56px; } }
 
-  .ui { margin: 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 24px 48px -12px rgb(16 24 40 / 0.12); overflow: hidden; }
+  .ui { margin: 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 20px 40px -16px rgb(16 24 40 / 0.16); overflow: hidden; }
   .ui__bar { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: #fafbfc; }
-  .dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: #e3e6ea; }
-  .ui__url { font-size: 12px; color: var(--mute); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ui__body { padding: 20px; }
-  .ui__label { margin: 0 0 14px; font-size: 13px; font-weight: 600; }
-  .ui__foot { margin: 14px 0 0; font-size: 13px; color: var(--mute); }
-  .pill { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #ecfdf3; color: #027a48; white-space: nowrap; }
-  .pill--live { background: #fff6d4; color: #7a5a00; }
-  .sites { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .sites li { display: grid; grid-template-columns: 9.5rem 1fr auto; align-items: center; gap: 12px; font-size: 13px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
-  .sites span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .meter { height: 6px; border-radius: 3px; background: #eef0f3; overflow: hidden; }
-  .meter i { display: block; height: 100%; background: var(--blue); border-radius: 3px; transform-origin: left; animation: fill 1.2s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i) * 120ms + 200ms); }
-  @keyframes fill { from { transform: scaleX(0); } }
-  @media (max-width: 480px) { .sites li { grid-template-columns: 1fr auto; } .meter { display: none; } }
+  .dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: #dfe3e8; }
+  .ui__url { font-size: 12px; font-weight: 500; color: var(--mute); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ui figcaption { padding: 0 20px 18px; font-size: 13px; color: var(--mute); }
+  .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: #ecfdf3; color: #05603a; white-space: nowrap; }
+  .pill--live { background: #fff6d4; color: #6b4e00; }
+
+  .log { list-style: none; margin: 0; padding: 16px; display: grid; gap: 8px; }
+  .log li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+    animation: rise 0.7s var(--ease) both; animation-delay: calc(var(--i) * 140ms + 150ms); }
+  .log li .pill { grid-column: 2; grid-row: 1 / 3; animation: fade 0.4s ease both; animation-delay: calc(var(--i) * 140ms + 550ms); }
+  .log__url { grid-column: 1; font-size: 12px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .log__title { grid-column: 1; font-size: 14px; font-weight: 600; line-height: 1.35; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); filter: blur(2px); } }
+  @keyframes fade { from { opacity: 0; transform: scale(0.9); } }
 
   .wall { padding: 8px 0 24px; }
 
-  .sec { padding: 112px 0; }
+  .sec { padding: 120px 0; }
   .sec--soft { background: var(--soft); }
   .sec--dark { background: var(--navy); color: #fff; }
-  @media (max-width: 767px) { .sec { padding: 72px 0; } }
-  .head { display: grid; gap: 18px; justify-items: start; margin-bottom: 56px; max-width: 760px; }
-  .head--row { display: flex; justify-content: space-between; align-items: end; max-width: none; }
-  .link { font-weight: 600; color: var(--blue); text-decoration: none; }
+  @media (max-width: 767px) { .sec { padding: 80px 0; } }
 
-  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  @media (max-width: 1024px) { .cards { grid-template-columns: 1fr; } }
-  .card { position: relative; padding: 32px 28px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
-  .num { position: absolute; top: 24px; right: 24px; font-size: 13px; font-weight: 600; color: #b0b6bf; }
-  .kicker { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: #b54708; }
-  .kicker--blue { color: var(--blue); }
-  .card h3 { font-size: 1.35rem; line-height: 1.25; margin-bottom: 12px; }
-  .card p { color: var(--mute); margin: 0 0 16px; }
-  .x { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 14px; }
-  .x li { padding-left: 22px; position: relative; } .x li::before { content: '–'; position: absolute; left: 4px; color: #b54708; }
+  .problems { display: grid; grid-template-columns: 0.9fr 1.3fr; gap: 64px; align-items: start; }
+  .problems > h2 { position: sticky; top: 104px; }
+  @media (max-width: 1024px) { .problems { grid-template-columns: 1fr; gap: 40px; } .problems > h2 { position: static; } }
+  .prob { padding: 32px 0; border-top: 1px solid var(--line); display: grid; gap: 14px; }
+  .prob:first-child { border-top: 0; padding-top: 0; }
+  .prob h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; }
+  .prob p { color: var(--mute); margin: 0 0 14px; max-width: 62ch; }
+  .prob ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
+  .prob li::marker { color: #b54708; }
 
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 40px 0; }
-  .row--rev > :first-child { order: 2; }
-  @media (max-width: 1024px) { .row { grid-template-columns: 1fr; gap: 28px; } .row--rev > :first-child { order: 0; } }
-  .h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.15; margin-bottom: 16px; }
-  .checks { list-style: none; margin: 0; padding: 18px; display: grid; gap: 10px; }
-  .checks li { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; background: #fafbfc; border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
-  .checks svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-  .checks .pill { margin-left: auto; }
-  .video { margin-top: 56px; border-radius: 20px; overflow: hidden; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; padding: 48px 0; }
+  .row--rev > .copy { order: 2; }
+  @media (max-width: 1024px) { .row { grid-template-columns: 1fr; gap: 28px; } .row--rev > .copy { order: 0; } }
+  .h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 16px; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-weight: 500; }
+  .ticks li { display: flex; gap: 10px; align-items: baseline; }
+  .ticks svg { color: var(--blue); transform: translateY(0.15em); }
+
+  .rule { margin: 0; padding: 8px 20px 20px; }
+  .rule > div { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .rule > div:last-child { border-bottom: 0; }
+  .rule dt { font-size: 12px; font-weight: 600; color: var(--mute); }
+  .rule dd { margin: 0; font-size: 15px; line-height: 1.8; }
+  .rule code { font-family: inherit; font-size: 14px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #eef5ff; color: #024fa8; }
+
+  .cms { list-style: none; padding: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cms li { display: grid; justify-items: center; gap: 10px; padding: 20px 8px; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; font-weight: 600; text-align: center; }
+  @media (max-width: 480px) { .cms { grid-template-columns: repeat(2, 1fr); } }
+
+  .bots { list-style: none; margin: 0; padding: 16px; display: grid; gap: 8px; }
+  .bots li { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+  .bots span:nth-child(2) { display: grid; font-size: 12px; color: var(--mute); } .bots b { font-size: 14px; color: var(--ink); }
+  @media (max-width: 420px) { .bots li { grid-template-columns: 24px 1fr; } .bots .pill { grid-column: 2; justify-self: start; } }
+
+  .video { margin-top: 64px; border-radius: 20px; overflow: hidden; }
 
   .reviews { columns: 3 300px; column-gap: 20px; }
-  .reviews figure { break-inside: avoid; margin: 0 0 20px; padding: 24px; border-radius: 16px; background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.1); }
+  .reviews figure { break-inside: avoid; margin: 0 0 20px; padding: 24px; border-radius: 16px; background: #082036; border: 1px solid #12314f; }
   .reviews blockquote { margin: 0; }
   .reviews .q { font-weight: 600; font-size: 1.1rem; color: #fff; margin: 0 0 8px; }
-  .reviews p { color: #b8c2cf; margin: 0; font-size: 15px; }
-  .reviews figcaption { display: flex; gap: 12px; align-items: center; margin-top: 18px; font-size: 13px; color: #b8c2cf; }
+  .reviews p { color: #b9c8d8; margin: 0; font-size: 15px; }
+  .reviews figcaption { display: flex; gap: 12px; align-items: center; margin-top: 18px; font-size: 13px; color: #b9c8d8; }
   .reviews figcaption img { border-radius: 50%; }
   .reviews figcaption span { display: grid; } .reviews b { color: #fff; }
 
   .faqgrid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; }
-  @media (max-width: 1024px) { .faqgrid { grid-template-columns: 1fr; gap: 0; } }
+  .faqhead { display: grid; gap: 16px; align-content: start; }
+  @media (max-width: 1024px) { .faqgrid { grid-template-columns: 1fr; gap: 32px; } }
   .faq details { border-bottom: 1px solid var(--line); }
-  .faq summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; font-weight: 600; font-size: 1.1rem; position: relative; }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 22px 0; font-weight: 600; font-size: 1.1rem; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: '+'; position: absolute; right: 4px; top: 18px; font-size: 1.5rem; font-weight: 400; transition: transform .2s ease; }
-  .faq details[open] summary::after { transform: rotate(45deg); }
-  .faq div { color: var(--mute); padding-bottom: 20px; }
+  .faq summary svg { width: 20px; height: 20px; color: var(--mute); transition: transform 0.25s var(--ease); }
+  .faq details[open] summary svg { transform: rotate(45deg); }
+  .faq div { color: var(--mute); padding-bottom: 20px; max-width: 65ch; }
 
-  .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .head--row { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; }
+  .link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; color: var(--blue); text-decoration: none; }
+  .link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .posts { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
   @media (max-width: 1024px) { .posts { grid-template-columns: 1fr; } }
-  .post { display: grid; gap: 10px; padding: 12px 12px 24px; border-radius: 20px; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
-  .post:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -16px rgb(16 24 40 / 0.2); }
+  .posts__side { display: grid; gap: 20px; }
+  .post { display: grid; gap: 12px; padding: 12px; border-radius: 20px; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: box-shadow 0.25s var(--ease), border-color 0.25s ease; }
+  .post:hover { border-color: #d3d8df; box-shadow: 0 16px 32px -18px rgb(16 24 40 / 0.25); }
+  .post:hover h3 { color: var(--blue); }
   .post img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
-  .post time { font-size: 13px; color: var(--mute); padding: 0 8px; }
-  .post h3 { font-size: 1.15rem; line-height: 1.3; padding: 0 8px; letter-spacing: -0.01em; }
+  .post time { font-size: 13px; color: var(--mute); }
+  .post h3 { font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; transition: color 0.2s ease; }
+  .post--big { padding-bottom: 24px; } .post--big time, .post--big h3 { padding: 0 8px; } .post--big h3 { font-size: 1.5rem; }
+  .post--row { grid-template-columns: 200px 1fr; align-items: center; }
+  .post--row img { height: 100%; aspect-ratio: 4 / 3; }
+  .post--row span { display: grid; gap: 8px; padding-right: 8px; }
+  @media (max-width: 520px) { .post--row { grid-template-columns: 1fr; } .post--row img { aspect-ratio: 16 / 9; } }
 
   .final { padding: clamp(40px, 6vw, 80px); border-radius: 28px; background: var(--navy); color: #fff; display: grid; gap: 20px; justify-items: start; }
-  .final p { color: #b8c2cf; max-width: 60ch; margin: 0; }
-  .foot { padding: 32px 0 48px; color: var(--mute); font-size: 14px; } .foot a { color: inherit; }
+  .final p { color: #b9c8d8; max-width: 60ch; margin: 0 0 8px; }
+  .foot { padding: 32px 0 48px; color: var(--mute); font-size: 14px; } .foot a { color: inherit; text-underline-offset: 3px; }
 
-  @media (prefers-reduced-motion: reduce) { .meter i { animation: none; } .post, .btn { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .log li, .log li .pill { animation: none; }
+    .btn, .post, .post h3, .faq summary svg { transition: none; }
+  }
 </style>
