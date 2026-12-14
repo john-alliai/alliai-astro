@@ -18,6 +18,12 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   // Inter, downloaded at build time and served from this site (no Google Fonts request).
-  fonts: [{ provider: fontProviders.google(), name: 'Inter', cssVariable: '--font-inter', weights: ['400 800'], styles: ['normal', 'italic'], subsets: ['latin'], fallbacks: ['sans-serif'] }],
-  integrations: [sitemap({ filter: (page) => !noindex.has(page.replace(/\/$/, '')) })],
+  fonts: [
+    { provider: fontProviders.google(), name: 'Inter', cssVariable: '--font-inter', weights: ['400 800'], styles: ['normal', 'italic'], subsets: ['latin'], fallbacks: ['sans-serif'] },
+    // Design samples (/design/*) only. A page downloads a font only if it renders its <Font> tag.
+    { provider: fontProviders.google(), name: 'Instrument Serif', cssVariable: '--font-serif', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'], fallbacks: ['serif'] },
+    { provider: fontProviders.google(), name: 'JetBrains Mono', cssVariable: '--font-mono', weights: ['400 600'], styles: ['normal'], subsets: ['latin'], fallbacks: ['monospace'] },
+  ],
+  // /design/* are internal design samples (noindex).
+  integrations: [sitemap({ filter: (page) => !noindex.has(page.replace(/\/$/, '')) && !page.includes('alliai.com/design') })],
 });

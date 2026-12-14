@@ -106,6 +106,7 @@ const footer: [string, [string, string][]][] = [
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     {noindex && <meta name="robots" content="noindex" />}
+    <slot name="head" />
     <Tracking />
   </head>
   <body>

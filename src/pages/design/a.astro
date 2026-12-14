@@ -1,0 +1,253 @@
+---
+// Design A, "Evolve": the homepage design system on a solution page.
+// Left-aligned type, pill eyebrows, the yellow marker underline, and product UI drawn in HTML instead of cartoon illustrations.
+import Base from '../../layouts/Base.astro';
+import YouTube from '../../components/YouTube.astro';
+import CrawlerWall from '../../components/alli/CrawlerWall.astro';
+import { Image } from 'astro:assets';
+import { markup, plain } from '../../lib/markup';
+import { sample, fmt } from './_data';
+import '../../styles/home.css';
+const { hero, video, problems, solutions, faq, cta, reviews, posts } = await sample();
+// Example client domains (reserved .example TLD), for the UI mock only.
+const sites = ['northbakery.example', 'lakeside-dental.example', 'urbanloft.example', 'greenleaf-hvac.example', 'mesa-realty.example'];
+---
+<Base bare wide noindex title="Design A: Evolve – Alli AI" description="Design sample A: the homepage design system applied to the Agency solution page.">
+<div class="da">
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a href="/design"><img src="/wp-content/uploads/2022/08/Alli-AI-logo.svg" alt="Alli AI" width="100" height="32" /></a>
+      <nav aria-label="Main"><a href="/features">Features</a><a href="/agency-seo-tool">Solutions</a><a href="/pricing">Pricing</a><a href="/blog">Updates</a></nav>
+      <a class="btn btn--dark" href="/pricing">Start free trial</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="tag"><i class="dot"></i>{hero.badge?.text}</span>
+        <h1 set:html={markup(hero.title, 'und')} />
+        <p class="lead">{hero.text}</p>
+        <div class="ctas">{hero.buttons.map((b, i) => <a class:list={['btn', i ? 'btn--ghost' : 'btn--blue']} href={b.href}>{b.label}</a>)}</div>
+      </div>
+      <figure class="ui" aria-label="Example: one rule deployed to five client sites">
+        <div class="ui__bar"><span class="dots"><i></i><i></i><i></i></span><span class="ui__url">app.alliai.com / rules / title-tags</span><span class="pill pill--live">Live</span></div>
+        <div class="ui__body">
+          <p class="ui__label">Rule: rewrite title tags for local intent</p>
+          <ul class="sites">
+            {sites.map((s, i) => <li style={`--i:${i}`}><span>{s}</span><span class="meter"><i></i></span><span class="pill">Deployed</span></li>)}
+          </ul>
+          <p class="ui__foot"><b>10,000+</b> pages updated · <b>58 s</b></p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <div class="alli-homepage wall">
+    <CrawlerWall label="AI crawlers your clients' sites become visible to">Every client site, readable by <b>50+</b> AI crawlers and search engines</CrawlerWall>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head"><span class="tag"><i class="dot dot--orange"></i>The problem</span><h2 set:html={markup(problems.title!, 'und')} /></div>
+      <ol class="cards">
+        {problems.rows.map((r, i) => (
+          <li class="card">
+            <span class="num">0{i + 1}</span>
+            <p class="kicker">{r.badge?.text}</p>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+            <ul class="x">{r.bullets.map((b) => <li>{b}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--soft">
+    <div class="wrap">
+      <div class="head"><span class="tag"><i class="dot"></i>The platform</span><h2 set:html={markup(solutions.title!, 'und')} /></div>
+      {solutions.rows.map((r, i) => (
+        <div class:list={['row', { 'row--rev': i % 2 }]}>
+          <div>
+            <p class="kicker kicker--blue">{r.badge?.text}</p>
+            <h3 class="h3">{r.title}</h3>
+            <p class="lead lead--sm">{r.text}</p>
+          </div>
+          <div class="ui ui--sm" aria-hidden="true">
+            <div class="ui__bar"><span class="dots"><i></i><i></i><i></i></span><span class="ui__url">{r.badge?.text}</span></div>
+            <ul class="checks">{r.bullets.map((b) => <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></svg>{b}<span class="pill">On</span></li>)}</ul>
+          </div>
+        </div>
+      ))}
+      <div class="video"><YouTube id={video.youtube} title="Alli AI for agencies" /></div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark">
+    <div class="wrap">
+      <div class="head"><span class="tag tag--dark"><i class="dot dot--yellow"></i>Reviews</span><h2>Agencies run their clients on Alli AI</h2></div>
+      <div class="reviews">
+        {reviews.map((r) => (
+          <figure>
+            <blockquote><p class="q">“{r.title}”</p><p>{r.quote.length > 220 ? r.quote.slice(0, 220).replace(/\s\S*$/, '') + '…' : r.quote}</p></blockquote>
+            <figcaption><Image src={r.image} alt="" width={40} height={40} /><span><b>{r.name}</b>{r.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap faqgrid">
+      <div class="head"><span class="tag"><i class="dot"></i>FAQ</span><h2>{plain(faq.title)}</h2><p class="muted">{faq.text}</p></div>
+      <div class="faq">{faq.items.map((f) => <details><summary>{f.q}</summary><div set:html={f.a} /></details>)}</div>
+    </div>
+  </section>
+
+  <section class="sec sec--soft">
+    <div class="wrap">
+      <div class="head head--row"><h2>From the blog</h2><a class="link" href="/blog">All updates →</a></div>
+      <div class="posts">
+        {posts.map((p) => (
+          <a class="post" href={p.path}>
+            {p.image && <img src={p.image} alt="" loading="lazy" />}
+            <time datetime={p.date.toISOString()}>{fmt.format(p.date)}</time>
+            <h3>{p.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="final">
+        <span class="tag tag--dark"><i class="dot dot--yellow"></i>{cta.badge?.text}</span>
+        <h2 set:html={markup(cta.title, 'und')} />
+        <p>{cta.text}</p>
+        <div class="ctas">{cta.buttons.map((b) => <a class="btn btn--yellow" href={b.href}>{b.label}</a>)}<a class="btn btn--line" href="/pricing">See pricing</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot"><div class="wrap">© Alli AI · <a href="/design">Back to the design samples</a></div></footer>
+</div>
+</Base>
+
+<style>
+  .da { --ink: #060606; --mute: #5b6470; --line: #e8eaee; --blue: #047bf8; --yellow: #ffce00; --soft: #f6f7f9; --navy: #001426; color: var(--ink); background: #fff; overflow-x: clip; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .nav { position: sticky; top: 0; z-index: 10; background: rgb(255 255 255 / 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav__in { display: flex; align-items: center; gap: 32px; height: 64px; }
+  .nav nav { display: flex; gap: 24px; margin-left: auto; }
+  .nav nav a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav nav a:hover { color: var(--blue); }
+  @media (max-width: 767px) { .nav nav { display: none; } .nav .btn { margin-left: auto; } }
+
+  .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+  .tag--dark { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.14); color: #fff; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+  .dot--orange { background: #f79009; } .dot--yellow { background: var(--yellow); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s ease, background-color .15s ease; }
+  .btn:active { transform: scale(0.97); }
+  .btn--blue { background: var(--blue); color: #fff; } .btn--blue:hover { background: #0366d6; }
+  .btn--dark { background: var(--ink); color: #fff; min-height: 40px; font-size: 14px; }
+  .btn--ghost { background: #eef0f3; color: var(--ink); } .btn--ghost:hover { background: #e3e6ea; }
+  .btn--yellow { background: var(--yellow); color: var(--ink); } .btn--yellow:hover { background: #f5c400; }
+  .btn--line { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  h1, h2, h3 { margin: 0; color: inherit; letter-spacing: -0.03em; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: 700; line-height: 1.03; margin: 28px 0 24px; }
+  h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 700; line-height: 1.08; }
+  :global(.da .hl), :global(.da .und) { background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 88% / 100% 0.32em; }
+  .lead { font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--mute); max-width: 52ch; margin: 0 0 36px; line-height: 1.55; }
+  .lead--sm { font-size: 1.05rem; margin: 0; }
+  .muted { color: var(--mute); }
+
+  .hero { padding: 72px 0 56px; background: radial-gradient(60% 60% at 85% 20%, #fff6d4 0%, transparent 70%); }
+  .hero__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  @media (max-width: 1024px) { .hero__grid { grid-template-columns: 1fr; } }
+
+  .ui { margin: 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 24px 48px -12px rgb(16 24 40 / 0.12); overflow: hidden; }
+  .ui__bar { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: #fafbfc; }
+  .dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: #e3e6ea; }
+  .ui__url { font-size: 12px; color: var(--mute); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ui__body { padding: 20px; }
+  .ui__label { margin: 0 0 14px; font-size: 13px; font-weight: 600; }
+  .ui__foot { margin: 14px 0 0; font-size: 13px; color: var(--mute); }
+  .pill { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #ecfdf3; color: #027a48; white-space: nowrap; }
+  .pill--live { background: #fff6d4; color: #7a5a00; }
+  .sites { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .sites li { display: grid; grid-template-columns: 9.5rem 1fr auto; align-items: center; gap: 12px; font-size: 13px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+  .sites span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meter { height: 6px; border-radius: 3px; background: #eef0f3; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--blue); border-radius: 3px; transform-origin: left; animation: fill 1.2s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i) * 120ms + 200ms); }
+  @keyframes fill { from { transform: scaleX(0); } }
+  @media (max-width: 480px) { .sites li { grid-template-columns: 1fr auto; } .meter { display: none; } }
+
+  .wall { padding: 8px 0 24px; }
+
+  .sec { padding: 112px 0; }
+  .sec--soft { background: var(--soft); }
+  .sec--dark { background: var(--navy); color: #fff; }
+  @media (max-width: 767px) { .sec { padding: 72px 0; } }
+  .head { display: grid; gap: 18px; justify-items: start; margin-bottom: 56px; max-width: 760px; }
+  .head--row { display: flex; justify-content: space-between; align-items: end; max-width: none; }
+  .link { font-weight: 600; color: var(--blue); text-decoration: none; }
+
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 1024px) { .cards { grid-template-columns: 1fr; } }
+  .card { position: relative; padding: 32px 28px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+  .num { position: absolute; top: 24px; right: 24px; font-size: 13px; font-weight: 600; color: #b0b6bf; }
+  .kicker { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: #b54708; }
+  .kicker--blue { color: var(--blue); }
+  .card h3 { font-size: 1.35rem; line-height: 1.25; margin-bottom: 12px; }
+  .card p { color: var(--mute); margin: 0 0 16px; }
+  .x { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 14px; }
+  .x li { padding-left: 22px; position: relative; } .x li::before { content: '–'; position: absolute; left: 4px; color: #b54708; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 40px 0; }
+  .row--rev > :first-child { order: 2; }
+  @media (max-width: 1024px) { .row { grid-template-columns: 1fr; gap: 28px; } .row--rev > :first-child { order: 0; } }
+  .h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.15; margin-bottom: 16px; }
+  .checks { list-style: none; margin: 0; padding: 18px; display: grid; gap: 10px; }
+  .checks li { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; background: #fafbfc; border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
+  .checks svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .checks .pill { margin-left: auto; }
+  .video { margin-top: 56px; border-radius: 20px; overflow: hidden; }
+
+  .reviews { columns: 3 300px; column-gap: 20px; }
+  .reviews figure { break-inside: avoid; margin: 0 0 20px; padding: 24px; border-radius: 16px; background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.1); }
+  .reviews blockquote { margin: 0; }
+  .reviews .q { font-weight: 600; font-size: 1.1rem; color: #fff; margin: 0 0 8px; }
+  .reviews p { color: #b8c2cf; margin: 0; font-size: 15px; }
+  .reviews figcaption { display: flex; gap: 12px; align-items: center; margin-top: 18px; font-size: 13px; color: #b8c2cf; }
+  .reviews figcaption img { border-radius: 50%; }
+  .reviews figcaption span { display: grid; } .reviews b { color: #fff; }
+
+  .faqgrid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; }
+  @media (max-width: 1024px) { .faqgrid { grid-template-columns: 1fr; gap: 0; } }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; font-weight: 600; font-size: 1.1rem; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; position: absolute; right: 4px; top: 18px; font-size: 1.5rem; font-weight: 400; transition: transform .2s ease; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq div { color: var(--mute); padding-bottom: 20px; }
+
+  .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 1024px) { .posts { grid-template-columns: 1fr; } }
+  .post { display: grid; gap: 10px; padding: 12px 12px 24px; border-radius: 20px; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+  .post:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -16px rgb(16 24 40 / 0.2); }
+  .post img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+  .post time { font-size: 13px; color: var(--mute); padding: 0 8px; }
+  .post h3 { font-size: 1.15rem; line-height: 1.3; padding: 0 8px; letter-spacing: -0.01em; }
+
+  .final { padding: clamp(40px, 6vw, 80px); border-radius: 28px; background: var(--navy); color: #fff; display: grid; gap: 20px; justify-items: start; }
+  .final p { color: #b8c2cf; max-width: 60ch; margin: 0; }
+  .foot { padding: 32px 0 48px; color: var(--mute); font-size: 14px; } .foot a { color: inherit; }
+
+  @media (prefers-reduced-motion: reduce) { .meter i { animation: none; } .post, .btn { transition: none; } }
+</style>
