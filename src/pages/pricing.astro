@@ -1,6 +1,7 @@
 ---
 // Pricing. The plans table is rendered in the browser from api.alliai.com (prices, add-ons, checkout forms).
 // The crawler wall, solution overview, and plans table are hand-written widgets ported from WordPress as-is.
+import MarqueePause from '../components/alli/MarqueePause.astro';
 import Landing from '../layouts/Landing.astro';
 import Hero from '../components/sections/Hero.astro';
 import Faq from '../components/sections/Faq.astro';
@@ -41,7 +42,7 @@ const faq = [
 
 
 
-<section class="alli-crawlerwall" aria-label="AI crawlers and search engines you become visible to">
+<section class="alli-crawlerwall" aria-label="AI crawlers and search engines you become visible to" data-marquee>
   <div class="alli-crawlerwall__inner">
     <div class="alli-crawlerwall__wrap">
       <p class="alli-crawlerwall__label">
@@ -87,6 +88,7 @@ const faq = [
         </div>
       </div>
     </div>
+    <MarqueePause />
   </div>
 </section>
 <!-- Alli AI solution overview — standalone section -->

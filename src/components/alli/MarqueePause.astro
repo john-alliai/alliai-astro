@@ -1,0 +1,36 @@
+---
+// Pause button for an endless logo strip (WCAG 2.2.2: motion longer than 5 s must be pausable).
+// Put it inside the element that has `data-marquee`. It pauses every animation in that element.
+// With reduced motion the strip is static, so the button hides.
+---
+<div class="marquee-pause">
+  <button type="button" data-marquee-toggle aria-label="Pause the logo animation">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" /><path class="i-play" d="M8 5.5v13l10.5-6.5z" /></svg>
+    <span>Pause</span>
+  </button>
+</div>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-marquee-toggle]')) {
+    btn.addEventListener('click', () => {
+      const strip = btn.closest<HTMLElement>('[data-marquee]')!;
+      const paused = strip.toggleAttribute('data-paused');
+      btn.querySelector('span')!.textContent = paused ? 'Play' : 'Pause';
+      btn.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the logo animation`);
+    });
+  }
+</script>
+
+<style is:global>
+  [data-marquee][data-paused] * { animation-play-state: paused !important; }
+  /* The attribute in each button selector outranks the scoped button resets in home.css and versus.css. */
+  .marquee-pause { display: flex; justify-content: center; margin-top: 16px; }
+  .marquee-pause button[data-marquee-toggle] { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 1px solid currentColor; border-radius: 999px; background: none; color: #5b6470; font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1; cursor: pointer; }
+  .marquee-pause button[data-marquee-toggle]:hover { color: #060606; }
+  .marquee-pause button[data-marquee-toggle]:focus-visible { outline: 2px solid #0366d6; outline-offset: 2px; }
+  .marquee-pause svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .marquee-pause .i-play { display: none; fill: currentColor; stroke: none; }
+  [data-paused] .marquee-pause .i-pause { display: none; }
+  [data-paused] .marquee-pause .i-play { display: block; }
+  @media (prefers-reduced-motion: reduce) { .marquee-pause { display: none; } }
+</style>

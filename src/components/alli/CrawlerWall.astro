@@ -1,7 +1,8 @@
 ---
-// Endless row of AI crawler and search engine logos (homepage and comparison pages).
+// Endless row of AI crawler and search engine logos (homepage and comparison pages), with a pause button.
 // Styles come from the "alli-homepage" design system (home.css / versus.css). The label goes in the slot.
 interface Props { bing?: boolean; label: string }
+import MarqueePause from './MarqueePause.astro';
 const { bing = true, label } = Astro.props;
 const logos = [
   ['openai', 'OpenAI / ChatGPT'], ['claude', 'Claude'], ['gemini', 'Google Gemini'], ['perplexity', 'Perplexity'],
@@ -9,7 +10,7 @@ const logos = [
   ['apple', 'Apple / Applebot'], ['duckduckgo', 'DuckDuckGo'], ['mistral', 'Mistral AI'], ['grok', 'Grok / xAI'], ['deepseek', 'DeepSeek'],
 ];
 ---
-<div class="hero__crawlerwall" aria-label={label}>
+<div class="hero__crawlerwall" aria-label={label} data-marquee>
   <div class="wrap"><p class="crawlerwall__label"><slot /></p></div>
   <div class="crawlerwall__viewport">
     <div class="crawlerwall__track">
@@ -20,4 +21,5 @@ const logos = [
       ))}
     </div>
   </div>
+  <MarqueePause />
 </div>
